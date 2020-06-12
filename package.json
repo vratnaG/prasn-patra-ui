@@ -1,0 +1,49 @@
+{
+  "name": "pras-patra",
+  "version": "1.0.0",
+  "description": "pras-patra",
+  "main": "index.js",
+  "scripts": {
+    "start": "webpack-dev-server --mode development --open --hot",
+    "build": "webpack --mode production"
+  },
+  "author": "Anand Ratna",
+  "license": "ISC",
+  "dependencies": {
+    "@jsonforms/core": "^2.3.2",
+    "@jsonforms/material-renderers": "^2.3.2",
+    "@jsonforms/react": "^2.3.2",
+    "@material-ui/core": "^4.7.0",
+    "@material-ui/icons": "^4.5.1",
+    "@react-keycloak/web": "^2.1.1",
+    "@types/jest": "^24.0.23",
+    "@types/lodash": "^4.14.149",
+    "@types/node": "^12.12.14",
+    "@types/react": "^16.9.13",
+    "@types/react-dom": "^16.9.4",
+    "@types/react-redux": "^7.1.5",
+    "jsonforms": "^1.4.4",
+    "keycloak-js": "^10.0.2",
+    "react": "^16.13.1",
+    "react-dom": "^16.13.1",
+    "react-keycloak": "^8.0.1-191210",
+    "react-redux": "^7.1.3",
+    "redux": "^4.0.4",
+    "redux-devtools-extension": "^2.13.8",
+    "typescript": "^3.7.2",
+    "uuid": "^8.0.0"
+  },
+  "devDependencies": {
+    "babel-core": "^6.26.3",
+    "babel-env": "^2.4.1",
+    "babel-loader": "7",
+    "babel-preset-react": "^6.24.1",
+    "css-loader": "^3.5.3",
+    "extract-text-webpack-plugin": "^3.0.2",
+    "html-webpack-plugin": "^4.3.0",
+    "style-loader": "^1.2.1",
+    "webpack": "^4.43.0",
+    "webpack-cli": "^3.3.11",
+    "webpack-dev-server": "^3.11.0"
+  }
+}

@@ -1,0 +1,315 @@
+{
+    "definitions": {},
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://example.com/object1591461947.json",
+    "title": "Root",
+    "type": "object",
+    "properties": {
+      "quiz": {
+        "$id": "#root/quiz",
+        "title": "Quiz",
+        "type": "object",
+        "properties": {
+          "language": {
+            "$id": "#root/quiz/language",
+            "title": "Language",
+            "type": "string",
+            "default": "",
+            "pattern": "^.*$"
+          },
+          "logo": {
+            "$id": "#root/quiz/logo",
+            "title": "Logo",
+            "type": "string",
+            "default": "",
+            "pattern": "^.*$"
+          },
+          "title": {
+            "$id": "#root/quiz/title",
+            "title": "Title",
+            "type": "string",
+            "default": "",
+            "pattern": "^.*$"
+          },
+          "subtitle": {
+            "$id": "#root/quiz/subtitle",
+            "title": "Subtitle",
+            "type": "string",
+            "default": "",
+            "pattern": "^.*$"
+          },
+          "type": {
+            "$id": "#root/quiz/type",
+            "title": "Type",
+            "type": "string",
+            "default": "",
+            "pattern": "^.*$"
+          },
+          "maxTimeSec": {
+            "$id": "#root/quiz/maxTimeSec",
+            "title": "Maxtimesec",
+            "type": "integer",
+            "default": 0
+          },
+          "protected": {
+            "$id": "#root/quiz/protected",
+            "title": "Protected",
+            "type": "string",
+            "default": "",
+            "pattern": "^.*$"
+          },
+          "shuffle": {
+            "$id": "#root/quiz/shuffle",
+            "title": "Shuffle",
+            "type": "boolean",
+            "default": true
+          },
+          "autoEvaluate": {
+            "$id": "#root/quiz/autoEvaluate",
+            "title": "Autoevaluate",
+            "type": "boolean",
+            "default": true
+          },
+          "sections": {
+            "$id": "#root/quiz/sections",
+            "title": "Sections",
+            "type": "array",
+            "default": [],
+            "items": {
+              "$id": "#root/quiz/sections/items",
+              "title": "Items",
+              "type": "object",
+              "properties": {
+                "id": {
+                  "$id": "#root/quiz/sections/items/id",
+                  "title": "Id",
+                  "type": "integer",
+                  "default": 0
+                },
+                "description": {
+                  "$id": "#root/quiz/sections/items/description",
+                  "title": "Description",
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "$id": "#root/quiz/sections/items/description/text",
+                      "title": "Text",
+                      "type": "string",
+                      "default": "",
+                      "pattern": "^.*$"
+                    },
+                    "attachments": {
+                      "$id": "#root/quiz/sections/items/description/attachments",
+                      "title": "Attachments",
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "$id": "#root/quiz/sections/items/description/attachments/items",
+                        "title": "Items",
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "$id": "#root/quiz/sections/items/description/attachments/items/type",
+                            "title": "Type",
+                            "type": "string",
+                            "default": "",
+                            "pattern": "^.*$"
+                          },
+                          "data": {
+                            "$id": "#root/quiz/sections/items/description/attachments/items/data",
+                            "title": "Data",
+                            "type": "string",
+                            "default": "",
+                            "pattern": "^.*$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "questions": {
+                  "$id": "#root/quiz/sections/items/questions",
+                  "title": "Questions",
+                  "type": "array",
+                  "default": [],
+                  "items": {
+                    "$id": "#root/quiz/sections/items/questions/items",
+                    "title": "Items",
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "$id": "#root/quiz/sections/items/questions/items/id",
+                        "title": "Id",
+                        "type": "integer",
+                        "default": 0
+                      },
+                      "type": {
+                        "$id": "#root/quiz/sections/items/questions/items/type",
+                        "title": "Type",
+                        "type": "string",
+                        "default": "",
+                        "pattern": "^.*$"
+                      },
+                      "questionDescription": {
+                        "$id": "#root/quiz/sections/items/questions/items/questionDescription",
+                        "title": "Questiondescription",
+                        "type": "object",
+                        "properties": {
+                          "text": {
+                            "$id": "#root/quiz/sections/items/questions/items/questionDescription/text",
+                            "title": "Text",
+                            "type": "string",
+                            "default": "",
+                            "pattern": "^.*$"
+                          },
+                          "attchments": {
+                            "$id": "#root/quiz/sections/items/questions/items/questionDescription/attchments",
+                            "title": "Attchments",
+                            "type": "array",
+                            "default": [],
+                            "items": {
+                              "$id": "#root/quiz/sections/items/questions/items/questionDescription/attchments/items",
+                              "title": "Items",
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "$id": "#root/quiz/sections/items/questions/items/questionDescription/attchments/items/type",
+                                  "title": "Type",
+                                  "type": "string",
+                                  "default": "",
+                                  "pattern": "^.*$"
+                                },
+                                "data": {
+                                  "$id": "#root/quiz/sections/items/questions/items/questionDescription/attchments/items/data",
+                                  "title": "Data",
+                                  "type": "string",
+                                  "default": "",
+                                  "pattern": "^.*$"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "options": {
+                        "$id": "#root/quiz/sections/items/questions/items/options",
+                        "title": "Options",
+                        "type": "array",
+                        "default": [],
+                        "items": {
+                          "$id": "#root/quiz/sections/items/questions/items/options/items",
+                          "title": "Items",
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "$id": "#root/quiz/sections/items/questions/items/options/items/id",
+                              "title": "Id",
+                              "type": "integer",
+                              "default": 0
+                            },
+                            "optionDescription": {
+                              "$id": "#root/quiz/sections/items/questions/items/options/items/optionDescription",
+                              "title": "Optiondescription",
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "$id": "#root/quiz/sections/items/questions/items/options/items/optionDescription/text",
+                                  "title": "Text",
+                                  "type": "string",
+                                  "default": "",
+                                  "pattern": "^.*$"
+                                },
+                                "attachments": {
+                                  "$id": "#root/quiz/sections/items/questions/items/options/items/optionDescription/attachments",
+                                  "title": "Attachments",
+                                  "type": "array",
+                                  "default": [],
+                                  "items": {
+                                    "$id": "#root/quiz/sections/items/questions/items/options/items/optionDescription/attachments/items",
+                                    "title": "Items",
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "$id": "#root/quiz/sections/items/questions/items/options/items/optionDescription/attachments/items/type",
+                                        "title": "Type",
+                                        "type": "string",
+                                        "default": "",
+                                        "pattern": "^.*$"
+                                      },
+                                      "data": {
+                                        "$id": "#root/quiz/sections/items/questions/items/options/items/optionDescription/attachments/items/data",
+                                        "title": "Data",
+                                        "type": "string",
+                                        "default": "",
+                                        "pattern": "^.*$"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "correctAnswer": {
+                              "$id": "#root/quiz/sections/items/questions/items/options/items/correctAnswer",
+                              "title": "Correctanswer",
+                              "type": "string",
+                              "default": "",
+                              "pattern": "^.*$"
+                            },
+                            "optionSpeech": {
+                              "$id": "#root/quiz/sections/items/questions/items/options/items/optionSpeech",
+                              "title": "Optionspeech",
+                              "type": "string",
+                              "default": "",
+                              "pattern": "^.*$"
+                            }
+                          }
+                        }
+                      },
+                      "evaluationScheme": {
+                        "$id": "#root/quiz/sections/items/questions/items/evaluationScheme",
+                        "title": "Evaluationscheme",
+                        "type": "object",
+                        "properties": {
+                          "negMarkingFraction": {
+                            "$id": "#root/quiz/sections/items/questions/items/evaluationScheme/negMarkingFraction",
+                            "title": "Negmarkingfraction",
+                            "type": "integer",
+                            "default": 0
+                          },
+                          "partialScore": {
+                            "$id": "#root/quiz/sections/items/questions/items/evaluationScheme/partialScore",
+                            "title": "Partialscore",
+                            "type": "boolean",
+                            "default": true
+                          },
+                          "maxScore": {
+                            "$id": "#root/quiz/sections/items/questions/items/evaluationScheme/maxScore",
+                            "title": "Maxscore",
+                            "type": "integer",
+                            "default": 0
+                          },
+                          "maxTimeSec": {
+                            "$id": "#root/quiz/sections/items/questions/items/evaluationScheme/maxTimeSec",
+                            "title": "Maxtimesec",
+                            "type": "integer",
+                            "default": 0
+                          }
+                        }
+                      },
+                      "questionSpeech": {
+                        "$id": "#root/quiz/sections/items/questions/items/questionSpeech",
+                        "title": "Questionspeech",
+                        "type": "string",
+                        "default": "",
+                        "pattern": "^.*$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
