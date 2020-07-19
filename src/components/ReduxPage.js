@@ -6,6 +6,7 @@ import QcStart from "./quiz_create/QcStart";
 import QcSection from "./quiz_create/QcSection";
 import QcQuestion from "./quiz_create/QcQuestion";
 import { qcDeleteQuestion, qcDeleteSection } from "./Qcutils";
+import QcOption from "./quiz_create/QcOption";
 
 const initialState = {
   nav: {
@@ -103,6 +104,15 @@ function ReduxPage() {
       )}
       {state.nav.page == "add_question" && (
         <QcQuestion
+          dispatch={dispatch}
+          nav={state.nav}
+          quizdata={state.quizdata}
+          onDelete={deleteQuestion}
+        />
+        // <button onClick={() => dispatch({ type: "PAGE_TWO" })}>two</button>
+      )}
+      {state.nav.page == "option" && (
+        <QcOption
           dispatch={dispatch}
           nav={state.nav}
           quizdata={state.quizdata}

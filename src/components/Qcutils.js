@@ -1,3 +1,5 @@
+import qcQuizData from "../mocs/quizsample.json";
+
 export function qcDeleteQuestion(questionId, sectionId, quizdata) {
   let sections = quizdata.quiz.sections;
   let questions = sections[sectionId].questions.filter(
@@ -24,4 +26,71 @@ export function qcDeleteSection(sectionId, quizdata) {
   let newquizdata = quizdata;
   newquizdata.quiz.sections = sections;
   return newquizdata;
+}
+
+export function qcAddSection(quizdata) {
+  const section = {
+    id: quizdata.quiz.sections.length,
+    description: {
+      text: "Section Title",
+      attachments: [],
+    },
+    questions: [],
+  };
+  let newquizdata = quizdata;
+  newquizdata.quiz.sections.push(section);
+  return newquizdata;
+}
+
+export function qcAddQuestion(sectionId, quizdata) {
+  const question = {
+    id: 1,
+    type: "single-select-mcq",
+    questionDescription: {
+      text: "",
+      attachments: [],
+    },
+    options: [],
+    answerDescription: [],
+    evaluationScheme: {
+      negMarkFraction: 0,
+      partialScore: false,
+      maxScore: 1,
+    },
+  };
+  let newquizdata = quizdata;
+  newquizdata.quiz.sections[sectionId].questions.push(question);
+  return newquizdata;
+}
+
+export function qcAddOption(questionId, sectionId, quizdata) {
+  console.log("qd-1", quizdata)
+  const option = {
+    id: quizdata.quiz.sections[sectionId].questions[questionId].options.length,
+    optionDescription: { text: "option text", attachments: [] },
+    correctAnswer: "no",
+    optionSpeech: null,
+    answerDescription: [],
+  };
+  let newquizdata = quizdata;
+  newquizdata.quiz.sections[sectionId].questions[questionId].options.push(option);
+  return newquizdata;
+}
+
+export function qcState(
+  displayPage = "home",
+  secId = "NA",
+  quesId = "NA",
+  optionId = "NA",
+  quizdata = qcQuizData
+) {
+  return {
+    nav: {
+      page: displayPage,
+      sectionId: secId,
+      questionId: quesId,
+      optionId: optionId,
+    },
+    quizdata: quizdata,
+  };
 }

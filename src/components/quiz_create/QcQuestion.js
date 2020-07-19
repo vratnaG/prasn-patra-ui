@@ -1,21 +1,8 @@
 import React from "react";
+import { qcAddOption, qcState } from "../Qcutils";
+import Description from "./Description";
 
 function QcQuestion(props) {
-  let question = {
-    id: "",
-    type: "single-select-mcq",
-    questionDescription: {
-      text: "",
-      attachments: [],
-    },
-    options: [],
-    answerDescription: [],
-    evaluationScheme: {
-      negMarkFraction: 0,
-      partialScore: false,
-      maxScore: 1,
-    },
-  };
   function back() {
     console.log("back to section");
     props.dispatch({
@@ -27,6 +14,35 @@ function QcQuestion(props) {
       quizdata: props.quizdata,
     });
   }
+function editOption(optionId){
+  const newState = qcState(
+    "option",
+    props.nav.sectionId,
+    props.nav.questionId,
+    optionId,
+    props.quizdata
+  );
+  props.dispatch(newState);
+}
+  function addOption() {
+    console.log("qd-0", props.quizdata);
+    const newquizdata = qcAddOption(
+      props.nav.questionId,
+      props.nav.sectionId,
+      props.quizdata
+    );
+    const newState = qcState(
+      "option",
+      props.nav.sectionId,
+      props.nav.questionId,
+      props.quizdata.quiz.sections[props.nav.sectionId].questions[
+        props.nav.questionId
+      ].options.length,
+      newquizdata
+    );
+    props.dispatch(newState);
+  }
+
   return (
     <div>
       <button onClick={() => back()}>Done</button>
@@ -39,7 +55,29 @@ function QcQuestion(props) {
       >
         Delete
       </button>
-      <button>Add option</button>
+      <hr></hr>
+      <Description data={props.quizdata.quiz.sections[props.nav.sectionId].questions[props.nav.questionId].questionDescription}/>
+      <hr></hr>
+      {props.quizdata.quiz.sections[props.nav.sectionId].questions[
+        props.nav.questionId
+      ].options.map((item, index) => (
+        <div>
+          {"Option " + (index + 1)}{" "}
+          <button onClick={() => editOption(index)}>Edit</button>
+          <button
+            onClick={() =>
+              props.deleteOption(
+                index,
+                props.nav.questionId,
+                props.nav.sectionId
+              )
+            }
+          >
+            Delete
+          </button>
+        </div>
+      ))}
+      <button onClick={() => addOption()}>Add option</button>
     </div>
   );
 }

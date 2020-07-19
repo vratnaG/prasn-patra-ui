@@ -1,28 +1,21 @@
 import React, { useState } from "react";
 import "../../styles/qcstartpage.css";
+import { qcAddSection } from "../Qcutils";
 
 function QcStart(props) {
   console.log("start", props.quizdata);
+  
   function addSection() {
-    const section = {
-      id: props.quizdata.quiz.sections.length,
-      description: {
-        text: "Section Title",
-        attachments: [],
-      },
-      questions: [],
-    };
-    let newquizdata = props.quizdata;
-    newquizdata.quiz.sections.push(section);
     props.dispatch({
       nav: {
         page: "add_section",
-        sectionId: section.id,
+        sectionId: props.quizdata.quiz.sections.length,
         questionId: "NA",
       },
-      quizdata: newquizdata,
+      quizdata: qcAddSection(props.quizdata),
     });
   }
+
   function editSection(index) {
     props.dispatch({
       nav: {
@@ -33,6 +26,7 @@ function QcStart(props) {
       quizdata: props.quizdata,
     });
   }
+  
   return (
     <div>
       <button id="back_button">Back</button>
