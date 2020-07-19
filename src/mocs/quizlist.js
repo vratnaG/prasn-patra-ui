@@ -1,0 +1,43 @@
+const quizList = [
+  {
+    id: "5ee3360fec1ecabafc022ab1",
+    code: "41b3877e-0893-4274-8ff1-b23a0e76ba75",
+    logo: "https://picsum.photos/100",
+    title: "Quiz 1",
+    language: "English",
+    published: false,
+    expire: null,
+    scheduledResult: null,
+  },
+  {
+    id: "5ee33f2fec1ecabafc022ab3",
+    code: "4cf2e72f-a21d-4bbc-a6ff-7bcd41e3891c",
+    logo: "https://picsum.photos/100",
+    title: "Quiz 2",
+    language: "English",
+    published: false,
+    expire: null,
+    scheduledResult: null,
+  },
+  {
+    id: "5ee33f33ec1ecabafc022ab5",
+    code: "4a4f4fe1-2fce-4401-a4a9-b49f3d05c58f",
+    logo: "https://picsum.photos/100",
+    title: "Quiz 2",
+    language: "English",
+    published: false,
+    expire: null,
+    scheduledResult: null,
+  },
+  {
+    id: "5ee33fedec1ecabafc022ab7",
+    code: "f5f34ed1-ad83-45c8-90d3-459d9a028146",
+    logo: "https://picsum.photos/100",
+    title: "Quiz 2",
+    language: "English",
+    published: false,
+    expire: null,
+    scheduledResult: null,
+  },
+];
+export default quizList;
