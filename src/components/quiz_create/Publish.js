@@ -50,11 +50,11 @@ function Publish(props) {
         onUpdate={updateTags}
         />
       <hr />
-      publish: <input type="checkbox" onClick={(e)=>setPublish("publish", e.target.checked)} checked={props.quizdata.publish}/>
+      publish: <input type="checkbox" onClick={(e)=>setPublish("published", e.target.checked)} checked={props.quizdata.published}/>
       <br />
-      expire: <input type="text" onClick={(e)=>setPublish("expire", e.target.value)} value={props.quizdata.expire}/>
+      expire: <input type="text" onChange={(e)=>setPublish("expire", e.target.value)} value={props.quizdata.expire}/>
       <br />
-      result: <input type="text" onClick={(e)=>setPublish("scheduledResult", e.target.value)} value={props.quizdata.scheduledResult}/>
+      result: <input type="text" onChange={(e)=>setPublish("scheduledResult", e.target.value)} value={props.quizdata.scheduledResult}/>
       <br />
   <button onClick={()=>syncQuiz()}>{props.quizdata.publish?"Publish":"Save as draft"}</button>
     </div>
