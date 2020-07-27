@@ -2,15 +2,16 @@ import React, { useState } from "react";
 import "../../styles/qcstartpage.css";
 import "../../styles/popup.css";
 import { qcAddSection } from "../Qcutils";
-import CONF from '../../config.json';
-import Loading from '../Loading';
+import CONF from "../../config.json";
+import Loading from "../Loading";
+import { useHistory } from "react-router-dom";
 
 function QcStart(props) {
   console.log("start", props.quizdata);
-  const [logo, setLogo] = useState(false)
-  const [loading, setLoading] = useState(false)
-  var logoUrl=props.quizdata.logo
-
+  const [logo, setLogo] = useState(false);
+  const [loading, setLoading] = useState(false);
+  var logoUrl = props.quizdata.logo;
+  const history = useHistory();
 
   function updateQuiz(attr, value) {
     let quizdata = props.quizdata;
@@ -47,8 +48,8 @@ function QcStart(props) {
     });
   }
 
-  function publish_init(){
-    setLoading(true)
+  function publish_init() {
+    setLoading(true);
     // if(! props.quizdata.id ){
     //   fetch(CONF.basURL+"/quizbank",{
     //     method: 'POST',
@@ -65,22 +66,23 @@ function QcStart(props) {
     //   });
     // }
     props.dispatch({
-      nav: { page: "publish", sectionId: "NA", questionId: "NA", optionId: "NA"  },
+      nav: {
+        page: "publish",
+        sectionId: "NA",
+        questionId: "NA",
+        optionId: "NA",
+      },
       quizdata: props.quizdata,
-    })
+    });
   }
 
   return (
     <div>
-      {loading && <Loading/>}
-      <button id="back_button">Back</button>
-      <button
-        onClick={() =>
-          publish_init()
-        }
-      >
-        publish
+      {loading && <Loading />}
+      <button id="back_button" onClick={() => history.push("/")}>
+        Back
       </button>
+      <button onClick={() => publish_init()}>publish</button>
       <div>
         <img
           id="title_logo"
@@ -93,22 +95,29 @@ function QcStart(props) {
         <button id="edit_logo" onClick={() => setLogo(true)}>
           Edit
         </button>
-        { logo &&
+        {logo && (
           <div className={"popup"}>
-            <button onClick={()=>setLogo(false)} >cancle</button>
-          <input
-            type="text"
-            placeholder={"enter URL" }
-            onChange={(e)=>{logoUrl=e.target.value}}
-          />
+            <button onClick={() => setLogo(false)}>cancle</button>
+            <input
+              type="text"
+              placeholder={"enter URL"}
+              onChange={(e) => {
+                logoUrl = e.target.value;
+              }}
+            />
             <div>
               <br /> {"or"} <br />
               <input type="file" />
             </div>
-          <button onClick={()=>{setLogo(false), updateQuiz("logo", logoUrl)}} >update</button>
-        </div>
-        
-        }
+            <button
+              onClick={() => {
+                setLogo(false), updateQuiz("logo", logoUrl);
+              }}
+            >
+              update
+            </button>
+          </div>
+        )}
       </div>
       <div>
         <input

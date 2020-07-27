@@ -4,10 +4,11 @@ import {
   Switch,
   Route,
   useParams,
-  useHistory
+  useHistory,
 } from "react-router-dom";
 import ReduxPage from "./components/ReduxPage";
 import QcPage from "./components/quiz_create/QcPage";
+import TabsView from "./components/home/TabsView";
 
 function BlogPost() {
   let { slug } = useParams();
@@ -26,19 +27,19 @@ function BlogPost() {
 function AppRouter() {
   return (
     <Router>
-    <Switch>
-      <Route exact path="/">
-        <ReduxPage/>
-      </Route>
-      <Route path="/create/">
-        <QcPage/>
-      </Route>
-      <Route path="/edit/:quizId">
-        <ReduxPage />
-      </Route>
-    </Switch>
-  </Router>
-  )
+      <Switch>
+        <Route exact path="/">
+          <TabsView />
+        </Route>
+        <Route path="/create/">
+          <QcPage />
+        </Route>
+        <Route path="/edit/:quizId">
+          <ReduxPage />
+        </Route>
+      </Switch>
+    </Router>
+  );
 }
 
-export default AppRouter
+export default AppRouter;

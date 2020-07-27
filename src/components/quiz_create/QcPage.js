@@ -4,24 +4,24 @@ import CONF from "../../config.json";
 import "../../styles/popup.css";
 
 const initialState = {
-    id: null,
-    quiz: {
-      type: "quiz",
-      language: "English",
-      logo: "http://picsum.photos/150",
-      title: "Quiz Title",
-      subTitle: "Sub Title",
-      sections: [],
-    },
-    published: false,
-    expire: new Date().toISOString(),
-    scheduledResult: new Date().toISOString(),
-  };
+  id: null,
+  quiz: {
+    type: "quiz",
+    language: "English",
+    logo: "http://picsum.photos/150",
+    title: "Quiz Title",
+    subTitle: "Sub Title",
+    sections: [],
+  },
+  published: false,
+  expire: new Date().toISOString(),
+  scheduledResult: new Date().toISOString(),
+};
 
-  const description = {
-    text: "Instructions",
-    attachments: [],
-  };
+const description = {
+  text: "Instructions",
+  attachments: [],
+};
 function QcPage() {
   let history = useHistory();
   const [quizdata, setQuizdata] = useState(initialState);
@@ -32,8 +32,8 @@ function QcPage() {
   var logoUrl = quizdata.quiz.logo;
 
   function updateQuiz(attr, value) {
-    console.log("updating")
-    let newquizdata = {...quizdata};
+    console.log("updating");
+    let newquizdata = { ...quizdata };
     newquizdata.quiz[attr] = value;
     setQuizdata(newquizdata);
   }
@@ -73,6 +73,9 @@ function QcPage() {
 
   return (
     <div>
+      <div>
+        <button onClick={() => history.push("/")}>Back</button>
+      </div>
       <div>
         <img
           id="title_logo"
