@@ -1,25 +1,44 @@
-import React from "react";
+import React, { useState } from "react";
 import { qcState } from "../Qcutils";
 import Description from "./Description";
+import Attachment from "./Attachment";
 
+const style = {
+  position: "fixed",
+  width: "90%",
+  height: "200px",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  backgroundColor: "red",
+};
 export default function QcOption(props) {
+    
+  const quesType=props.quizdata.quiz.sections[props.nav.sectionId].questions[props.nav.questionId].type;
+  const corrtAns = props.quizdata.quiz.sections[props.nav.sectionId].questions[props.nav.questionId].options[props.nav.optionId].correctAnswer
+  
   function back() {
-    const newState = qcState(
-      "add_question",
-      props.nav.sectionId,
-      props.nav.questionId,
-      "NA",
-      props.newquizdata
-    );
-    props.dispatch(newState);
+    let nav = {...props.nav}
+    nav.page = "question"
+    
+    props.dispatch({nav:nav, quizdata:props.quizdata});
+  }
+
+  function updateCorrectAns(value) {
+    props.quizdata.quiz.sections[props.nav.sectionId].questions[props.nav.questionId].options[props.nav.optionId].correctAnswer=value
+    props.dispatch({nav: props.nav, quizdata: props.quizdata});
+  }
+  function updateOptionDesc(value) {
+    props.quizdata.quiz.sections[props.nav.sectionId].questions[props.nav.questionId].options[props.nav.optionId].optionDescription=value
+    props.dispatch({nav: props.nav, quizdata: props.quizdata});
   }
   return (
-    <div>
+    <div disabled={true}>
       <button onClick={() => back()}>Done</button>
       Section {props.nav.sectionId + 1} {" > Question"}{" "}
       {props.nav.questionId + 1}
       {" > Option"}
-      {props.nav.optionId}
+      {props.nav.optionId+1} 
       <button
         onClick={() =>
           props.onDelete(props.nav.questionId, props.nav.sectionId)
@@ -29,12 +48,17 @@ export default function QcOption(props) {
       </button>
       <hr></hr>
       <Description
+        onUpdate ={updateOptionDesc}
         data={
           props.quizdata.quiz.sections[props.nav.sectionId].questions[
             props.nav.questionId
           ].options[props.nav.optionId].optionDescription
         }
       />
+      {quesType==='single-select-mcq' && <div>correct <input type="checkbox" onChange={(e)=>e.target.checked?updateCorrectAns("yes"):updateCorrectAns("no")} checked={corrtAns=="yes"}/></div>}
+      {quesType==='multi-select-mcq' && <div>correct <input type="checkbox" onChange={(e)=>e.target.checked?updateCorrectAns("yes"):updateCorrectAns("no")} checked={corrtAns=="yes"}/></div>}
+      {quesType==='input-text' && <div>correct <input type="text" value={corrtAns} onChange={(e)=>updateCorrectAns(e.target.value)}/></div>}
+      {quesType==='input-number' && <div>correct <input type="number" value={corrtAns} onChange={(e)=>updateCorrectAns(e.target.value)}/></div>}
     </div>
   );
 }

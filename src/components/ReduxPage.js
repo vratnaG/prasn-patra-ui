@@ -1,26 +1,38 @@
-import React, { useReducer, useEffect } from "react";
-import mocquiz from "../mocs/quizsample.json";
-// Page1 from "./Page1";
-//import Page2 from "./Page2";
+import React, { useReducer, useState, useEffect } from "react";
 import QcStart from "./quiz_create/QcStart";
 import QcSection from "./quiz_create/QcSection";
 import QcQuestion from "./quiz_create/QcQuestion";
 import { qcDeleteQuestion, qcDeleteSection } from "./Qcutils";
 import QcOption from "./quiz_create/QcOption";
+import Publish from "./quiz_create/Publish";
+import CONF from "../config.json";
+import Loading from "./Loading"
+import { useParams } from "react-router-dom";
 
 const initialState = {
   nav: {
-    page: "home",
+    page: "quiz",
     sectionId: "NA",
     questionId: "NA",
   },
   quizdata: {
     id: null,
-    quiz: mocquiz.quiz,
+    quiz: {
+      type: "quiz",
+    language : "English",
+    logo : "http://picsum.photos/150",
+    title : "Quiz Title",
+    subTitle : "Sub Title",
+    sections : []
+    },
     published: false,
-    expire: null,
-    scheduledResult: null,
+    expire: new Date().toISOString(),
+    scheduledResult: new Date().toISOString(),
   },
+};
+const description = {
+  text: "Instructions",
+  attachments: [],
 };
 
 const reducer = (state, action) => {
@@ -28,20 +40,10 @@ const reducer = (state, action) => {
   console.log(action);
   return action;
   //   switch (action.nav.page) {
-  //     case "create_quiz":
+  //     case "quiz":
   //       return {
   //         nav: action.nav,
   //         quizdata: state.quizdata,
-  //       };
-  //     case "add_section":
-  //       return {
-  //         nav: action.nav,
-  //         quizdata: action.quizdata,
-  //       };
-  //     case "add_question":
-  //       return {
-  //         nav: action.nav,
-  //         quizdata: action.quizdata,
   //       };
   //     default:
   //       return {
@@ -52,73 +54,125 @@ const reducer = (state, action) => {
 };
 
 function ReduxPage() {
+  
   const [state, dispatch] = useReducer(reducer, initialState);
+  const [instruction, setInstruction] = useState(description);
+  const [tags, setTags] = useState({ tags: ["mcq"] });
+  const [loading, setloading] = useState(false);
+  let { quizId } = useParams();
 
-  useEffect(() => {}, [state]);
+
+  useEffect(() => {
+    const nav= {
+      page: "quiz",
+      sectionId: "NA",
+      questionId: "NA",
+      optionId: "NA",
+    }
+    syncQuiz({ type: "download" }, quizId, nav);
+  }, []);
+
+  function syncQuiz(action, id, nav=state.nav) {
+    console.log("syncing.....");
+
+    if (action.type == "upload") {
+      fetch(CONF.basURL + "/quizbank/" + id, {
+        method: "PUT",
+        body: JSON.stringify(state.quizdata),
+      })
+        .then((response) => response.json())
+        .then((data) => console.log("synced: ", data));
+
+      fetch(CONF.basURL + "/quizbank/" + id + "/instructions", {
+        method: "PUT",
+        body: JSON.stringify(instruction),
+      })
+        .then((response) => response.json())
+        .then((data) => console.log("synced: ", data));
+
+      fetch(CONF.basURL + "/quizbank/" + id + "/tags", {
+        method: "PUT",
+        body: JSON.stringify(tags),
+      })
+        .then((response) => response.json())
+        .then((data) => console.log("synced: ", data));
+    }
+
+    if (action.type === "download") {
+      fetch(CONF.basURL + "/quizbank/" + id + "/instructions")
+        .then((response) => response.json())
+        .then((data) => setInstruction(data));
+      fetch(CONF.basURL + "/quizbank/" + id + "/tags")
+        .then((response) => response.json())
+        .then((data) => setTags(data));
+      fetch(CONF.basURL + "/quizbank/" + id)
+        .then((response) => response.json())
+        .then((data) => dispatch({ nav: nav, quizdata: data })); 
+    }
+  }
 
   function deleteSection(sectionId) {
     dispatch({
-      nav: { page: "create_quiz", sectionId: "NA", questionId: "NA" },
+      nav: { page: "quiz", sectionId: "NA", questionId: "NA" },
       quizdata: qcDeleteSection(sectionId, state.quizdata),
     });
   }
-  function deleteQuestion(questionId, sectionId) {
-    const newquizdata = qcDeleteQuestion(questionId, sectionId, state.quizdata);
-    dispatch({
-      nav: { page: "add_section", sectionId: sectionId, questionId: "NA" },
-      quizdata: newquizdata,
-    });
+
+  function deleteQuestion(index) {
+    const quizdata = qcDeleteQuestion(
+      index,
+      state.nav.sectionId,
+      state.quizdata
+    );
+    dispatch({ nav: state.nav, quizdata: quizdata });
   }
+ 
   console.log("redux", state);
   return (
     <div>
-      {state.nav.page == "home" && (
-        <button
-          onClick={() =>
-            dispatch({
-              nav: { page: "create_quiz", sectionId: "NA", questionId: "NA" },
-              quizdata: initialState.quizdata,
-            })
-          }
-        >
-          create quiz
-        </button>
-      )}
-      {state.nav.page == "create_quiz" && (
+      {state.nav.page == "quiz" && (
         <QcStart
           dispatch={dispatch}
           nav={state.nav}
           quizdata={state.quizdata}
           onDeleteSection={deleteSection}
         />
-        // <button onClick={() => dispatch({ type: "PAGE_ONE" })}>one</button>
       )}
-      {state.nav.page == "add_section" && (
+      {state.nav.page == "section" && (
         <QcSection
           dispatch={dispatch}
           nav={state.nav}
           quizdata={state.quizdata}
           onDelete={deleteSection}
+          deleteQuestion={deleteQuestion}
         />
-        // <button onClick={() => dispatch({ type: "PAGE_TWO" })}>two</button>
       )}
-      {state.nav.page == "add_question" && (
+      {state.nav.page == "question" && (
         <QcQuestion
           dispatch={dispatch}
           nav={state.nav}
           quizdata={state.quizdata}
           onDelete={deleteQuestion}
         />
-        // <button onClick={() => dispatch({ type: "PAGE_TWO" })}>two</button>
       )}
       {state.nav.page == "option" && (
         <QcOption
           dispatch={dispatch}
           nav={state.nav}
           quizdata={state.quizdata}
-          onDelete={deleteQuestion}
         />
-        // <button onClick={() => dispatch({ type: "PAGE_TWO" })}>two</button>
+      )}
+      {state.nav.page == "publish" && (
+        <Publish
+          dispatch={dispatch}
+          nav={state.nav}
+          quizdata={state.quizdata}
+          instruction={instruction}
+          tags={tags.tags}
+          setInstruction={setInstruction}
+          setTags={setTags}
+          syncQuiz={syncQuiz}
+        />
       )}
     </div>
   );

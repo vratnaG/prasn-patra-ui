@@ -1,4 +1,5 @@
 import qcQuizData from "../mocs/quizsample.json";
+import { Switch } from "react-router";
 
 export function qcDeleteQuestion(questionId, sectionId, quizdata) {
   let sections = quizdata.quiz.sections;
@@ -51,7 +52,7 @@ export function qcAddQuestion(sectionId, quizdata) {
       attachments: [],
     },
     options: [],
-    answerDescription: [],
+    answerDescription: {text:"answer description", attachments:[]},
     evaluationScheme: {
       negMarkFraction: 0,
       partialScore: false,
@@ -64,17 +65,19 @@ export function qcAddQuestion(sectionId, quizdata) {
 }
 
 export function qcAddOption(questionId, sectionId, quizdata) {
-  console.log("qd-1", quizdata)
+  console.log("qd-1", quizdata);
   const option = {
     id: quizdata.quiz.sections[sectionId].questions[questionId].options.length,
-    optionDescription: { text: "option text", attachments: [] },
+    optionDescription: { text: "option description text", attachments: [] },
     correctAnswer: "no",
     optionSpeech: null,
     answerDescription: [],
   };
-  let newquizdata = quizdata;
-  newquizdata.quiz.sections[sectionId].questions[questionId].options.push(option);
-  return newquizdata;
+  
+  quizdata.quiz.sections[sectionId].questions[questionId].options.push(
+    option
+  );
+  return quizdata;
 }
 
 export function qcState(

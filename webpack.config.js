@@ -5,6 +5,12 @@ module.exports = {
   output: {
     path: path.join(__dirname, "dist"),
     filename: "index_bundle.js",
+    publicPath: '/'
+  },
+  devServer: {
+    inline:false,
+    port: 8080,
+    historyApiFallback: true 
   },
   module: {
     rules: [
