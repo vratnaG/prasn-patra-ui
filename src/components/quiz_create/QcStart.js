@@ -50,21 +50,6 @@ function QcStart(props) {
 
   function publish_init() {
     setLoading(true);
-    // if(! props.quizdata.id ){
-    //   fetch(CONF.basURL+"/quizbank",{
-    //     method: 'POST',
-    //     body: JSON.stringify(props.quizdata)
-    //   }).then(response => response.json())
-    //   .then(data => {
-    //     console.log( "quiz created: ", data )
-    //     const quizdata = {...props.quizdata}
-    //     quizdata.id = data.id
-    //     props.dispatch({
-    //       nav: { page: "publish", sectionId: "NA", questionId: "NA", optionId: "NA"  },
-    //       quizdata: quizdata,
-    //     })
-    //   });
-    // }
     props.dispatch({
       nav: {
         page: "publish",

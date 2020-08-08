@@ -78,3 +78,10 @@ input {
 .section {
   font-size: 16;
 }
+.active {
+  background-color: deeppink;
+  padding: 10px;
+}
+.inactive {
+  padding: 10px;
+}

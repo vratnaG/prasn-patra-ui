@@ -2,11 +2,13 @@ import React, { useState } from "react";
 import "../../styles/search_display_card.css";
 import axios from "axios";
 import Conf from "../../config.json";
+import { useHistory } from "react-router";
 
 function SearchDisplayCard(props) {
   const [infoactive, setInfoActive] = useState(false);
-  const onClick = () => setInfoActive(true);
+  const onClick = () => history.push("detail/"+props.data.id);
   const onClickPop = () => setInfoActive(false);
+  const history = useHistory();
   function addToQuizshelf() {
     //console.log(props.data.id);
     axios
