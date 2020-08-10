@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useHistory } from "react-router-dom";
 import CONF from "../../config.json";
 import "../../styles/popup.css";
+import "../../styles/qc.css";
 
 const initialState = {
   id: null,
@@ -73,8 +74,10 @@ function QcPage() {
 
   return (
     <div>
-      <div>
-        <button onClick={() => history.push("/")}>Back</button>
+      <div className="top">
+        <button onClick={() => history.push("/")}>
+          <i class="fa fa-chevron-left" />
+        </button>
       </div>
       <div>
         <img

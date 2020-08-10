@@ -3,7 +3,7 @@ import { qcAddQuestion, qcDeleteQuestion } from "../Qcutils";
 import Description from "./Description";
 function QcSection(props) {
   
-  function onBack() {
+  function back() {
     props.dispatch({
       nav: { page: "quiz", sectionId: "NA", questionId: "NA" },
       quizdata: props.quizdata,
@@ -29,17 +29,6 @@ function QcSection(props) {
     })
   }
 
-  function numOfques() {
-    var count = 0;
-
-    for (var i = 0; i < props.quizdata.quiz.sections.length; i++) {
-      count +=
-        props.quizdata.quiz.sections[props.nav.sectionId].questions.length;
-      console.log("count", count);
-    }
-    return count;
-  }
-
   function addQuestion(sectionId){
     console.log("section", sectionId)
     props.dispatch({
@@ -55,11 +44,21 @@ function QcSection(props) {
 
   return (
     <div>
-      <button onClick={() => onBack()}>Done</button>
-      Section {props.nav.sectionId + 1}
-      <button onClick={() => props.onDelete(props.nav.sectionId)}>
-        Delete
-      </button>
+      <div className="top">
+        <button onClick={() => back()}>
+          <i class="fa fa-chevron-left" />
+        </button>
+        <button >
+          Section {props.nav.sectionId + 1} 
+        </button>
+        <button
+          onClick={() =>
+            props.onDelete(props.nav.sectionId)
+          }
+        >
+          <i class="fa fa-trash" />
+        </button>
+      </div>
       <hr></hr>
       <Description 
       onUpdate ={updateSecDesc}

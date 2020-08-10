@@ -34,18 +34,24 @@ export default function QcOption(props) {
   }
   return (
     <div disabled={true}>
-      <button onClick={() => back()}>Done</button>
-      Section {props.nav.sectionId + 1} {" > Question"}{" "}
-      {props.nav.questionId + 1}
-      {" > Option"}
-      {props.nav.optionId+1} 
-      <button
-        onClick={() =>
-          props.onDelete(props.nav.questionId, props.nav.sectionId)
-        }
-      >
-        Delete
-      </button>
+       <div className="top">
+        <button onClick={() => back()}>
+          <i class="fa fa-chevron-left" />
+        </button>
+        <button >
+          <span onClick={() => back()}> Section {props.nav.sectionId + 1}</span> 
+          <i class="fa fa-angle-right" /> <span onClick={() => back()}>Question {props.nav.questionId + 1}</span>
+          <i class="fa fa-angle-right" /> Option {props.nav.optionId+1} 
+        </button>
+
+        <button
+          onClick={() =>
+            props.onDelete(props.nav.questionId, props.nav.sectionId)
+          }
+        >
+          <i class="fa fa-trash" />
+        </button>
+      </div>
       <hr></hr>
       <Description
         onUpdate ={updateOptionDesc}

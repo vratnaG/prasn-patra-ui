@@ -39,7 +39,11 @@ function Publish(props) {
 
   return (
     <div>
-        <button onClick={()=>back()}> Back </button>
+      <div className="top">
+        <button id="back_button" onClick={() => back()}>
+          <i class="fa fa-chevron-left" />
+        </button>
+      </div>
       Instructions
         <Description
         data = {props.instruction}

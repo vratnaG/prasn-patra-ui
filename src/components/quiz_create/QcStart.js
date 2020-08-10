@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "../../styles/qcstartpage.css";
 import "../../styles/popup.css";
+import "../../styles/qc.css";
 import { qcAddSection } from "../Qcutils";
 import CONF from "../../config.json";
 import Loading from "../Loading";
@@ -64,10 +65,14 @@ function QcStart(props) {
   return (
     <div>
       {loading && <Loading />}
-      <button id="back_button" onClick={() => history.push("/")}>
-        Back
-      </button>
-      <button onClick={() => publish_init()}>publish</button>
+      <div className="top">
+        <button id="back_button" onClick={() => history.push("/")}>
+          <i class="fa fa-chevron-left" />
+        </button>
+        <button onClick={() => publish_init()}>Publish</button>
+      </div>
+      <hr/>
+      
       <div>
         <img
           id="title_logo"
