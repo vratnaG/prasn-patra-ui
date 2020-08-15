@@ -1,8 +1,40 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import { qcAddQuestion, qcDeleteQuestion } from "../Qcutils";
 import Description from "./Description";
+
+function QuestionList(props) {
+  return (
+    <div>
+      {props.data.map((item, index) => (
+        <div onClick={() => props.onEdit(index)}>
+          {index != 0 && (
+            <div className="li-sep-1">
+              <hr />
+            </div>
+          )}
+          <div className="li-body-1">
+            <div className="li-avatar-1">
+              <span>{"Q " + (index + 1)}</span>
+            </div>
+            <div className="li-content-1">
+              <div className="t4-3">{item.questionDescription.text}</div>
+              <div className="t4-4">{item.type}</div>
+            </div>
+            <div className="li-action-1">
+              <button onClick={() => props.onEdit(index)}>
+                <i className="fa fa-chevron-right" />
+              </button>
+              {/* <button onClick={() => props.onDeleteSection(index)}>
+              <i className="fa fa-trash" />
+              </button> */}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 function QcSection(props) {
-  
   function back() {
     props.dispatch({
       nav: { page: "quiz", sectionId: "NA", questionId: "NA" },
@@ -21,68 +53,56 @@ function QcSection(props) {
     });
   }
 
-  function updateSecDesc(data){
-    props.quizdata.quiz.sections[props.nav.sectionId].description = data
+  function updateSecDesc(data) {
+    props.quizdata.quiz.sections[props.nav.sectionId].description = data;
     props.dispatch({
       nav: props.nav,
-      quizdata: props.quizdata
-    })
+      quizdata: props.quizdata,
+    });
   }
 
-  function addQuestion(sectionId){
-    console.log("section", sectionId)
+  function addQuestion(sectionId) {
+    console.log("section", sectionId);
     props.dispatch({
       nav: {
         page: "question",
         sectionId: sectionId,
         questionId: props.quizdata.quiz.sections[sectionId].questions.length,
       },
-      quizdata: qcAddQuestion(sectionId, props.quizdata)
-    })
-
+      quizdata: qcAddQuestion(sectionId, props.quizdata),
+    });
   }
 
   return (
     <div>
-      <div className="top">
+      <div className="nav">
         <button onClick={() => back()}>
-          <i class="fa fa-chevron-left" />
+          <i className="fa fa-chevron-left" />
         </button>
-        <button >
-          Section {props.nav.sectionId + 1} 
-        </button>
-        <button
-          onClick={() =>
-            props.onDelete(props.nav.sectionId)
-          }
-        >
-          <i class="fa fa-trash" />
+        <button>Section {props.nav.sectionId + 1}</button>
+        <button onClick={() => props.onDelete(props.nav.sectionId)}>
+          <i className="fa fa-trash" />
         </button>
       </div>
-      <hr></hr>
-      <Description 
-      onUpdate ={updateSecDesc}
-      data={props.quizdata.quiz.sections[props.nav.sectionId].description}/>
-      <hr></hr>
-      {props.quizdata.quiz.sections[props.nav.sectionId].questions.map(
-        (item, index) => (
-          <div>
-            {"question " + (index + 1)}{" "}
-            <button onClick={() => editQuestion(index)}>Edit</button>
-            <button
-              onClick={() => props.deleteQuestion(index)}
-            >
-              Delete
-            </button>
-          </div>
-        )
-      )}
+
+      <div className="display-t4-1">Section Description</div>
+      <Description
+        onUpdate={updateSecDesc}
+        data={props.quizdata.quiz.sections[props.nav.sectionId].description}
+      />
+
+      <div className="display-t4-1">Questions</div>
+      <QuestionList
+        data={props.quizdata.quiz.sections[props.nav.sectionId].questions}
+        onEdit={editQuestion}
+      />
+
+      <div className="vspace-1" />
       <button
-        onClick={() =>
-          addQuestion(props.nav.sectionId)
-        }
+        className="btn-round-1"
+        onClick={() => addQuestion(props.nav.sectionId)}
       >
-        add question
+        Add Question
       </button>
     </div>
   );

@@ -21,13 +21,13 @@ function QuizDisplayCard(props) {
       });
   }
   return (
-    <div>
-      <div className="quiz-display-card " id={props.data.id}>
-        <img className="quiz-logo" src={props.data.logo} alt="" />
-
-        <div className="quiz-desc">
-          <div className="quiz-title">{props.data.title}</div>
-          <div className="quiz-subtitle">{props.data.subTitle}</div>
+      <div className="li-body-1 quiz-display-card" id={props.data.id}>
+        <div className="center-hv-1">
+        <img className="li-avatar-1" src={props.data.logo} alt="" />
+        </div>        
+        <div className="li-content-1">
+          <div className="t4-2">{props.data.title}</div>
+          <div className="t4-3">{props.data.subTitle}</div>
           <div className="quiz-lang">{props.data.language}</div>
           <div className="quiz-shelf-del">
             <button onClick={delFromQuizshelf}>Delete</button>
@@ -35,7 +35,6 @@ function QuizDisplayCard(props) {
           </div>
         </div>
       </div>
-    </div>
   );
 }
 

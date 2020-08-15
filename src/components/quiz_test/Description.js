@@ -3,12 +3,12 @@ import React from "react";
 function Description(props) {
   return (
     <div>
-      <span>{props.data.text}</span>
+      <p>{props.data.text}</p>
       {props.data.attachments.map((item, index) => (
         <div>
           {item.type == "text" && (
             <div width="100%">
-              <input type="text" value={item.data} width="100%" />
+              <p width="100%" >{item.data}</p>
               
             </div>
           )}

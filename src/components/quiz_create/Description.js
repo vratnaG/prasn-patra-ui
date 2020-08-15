@@ -1,8 +1,39 @@
 import React, { useState } from "react";
 import "../../styles/popup.css";
 import Attachment from "./Attachment";
+import TextArea from "./TextArea";
+import Popup from "reactjs-popup";
+
+function AttachmentList(props) {
+  return props.data.map((item, index) => (
+    <div>
+      {item.type == "text" && (
+        <div className="txt-wrap">
+          <button className="close" onClick={() => props.onDelete(index)}>
+            <i className="fa fa-trash" />
+          </button>
+          <TextArea
+            value={item.data}
+            updateText={(value) => {
+              console.log("text area", value), props.setAttchText(index, value);
+            }}
+          />
+        </div>
+      )}
+      {item.type == "image" && (
+        <div className="img-wrap">
+          <button className="close" onClick={() => props.onDelete(index)}>
+            <i className="fa fa-trash" />
+          </button>
+          <img className="attach-img-1" src={item.data} />
+          <span className="caption">{item.caption}</span>
+        </div>
+      )}
+    </div>
+  ));
+}
+
 function Description(props) {
-  const [attch, setAttch] = useState(false);
 
   function deleteAttch(pos) {
     console.log("deleting attch");
@@ -13,6 +44,12 @@ function Description(props) {
     data.attachments = attachments;
     props.onUpdate(data);
   }
+  function setAttchText(pos, val) {
+    console.log("deleting attch");
+    let data = { ...props.data };
+    data.attachments[pos].data = val;
+    props.onUpdate(data);
+  }
   function setDescText(value) {
     console.log("setting desc text");
     let data = { ...props.data };
@@ -20,44 +57,30 @@ function Description(props) {
     props.onUpdate(data);
     console.log("data", data);
   }
+
   return (
-    <div>
-      <input
-        type="text"
-        placeholder="Text"
+    <div className="desc-body-1">
+      <TextArea
         value={props.data.text}
-        onChange={(e) => setDescText(e.target.value)}
+        updateText={(value) => {
+          console.log("text area", value), setDescText(value);
+        }}
       />
-      {props.data.attachments.map((item, index) => (
-        <div>
-          {item.type == "text" && (
-            <div width="100%">
-              <input type="text" value={item.data} width="100%" />
-              <button onClick={() => deleteAttch(index)}>Delete</button>
-            </div>
-          )}
-          {item.type == "image" && (
-            <div>
-              <img src={item.data} width="300" />
-              <br />
-              <span>{item.caption}</span>
-              <button onClick={() => deleteAttch(index)}>Delete</button>
-            </div>
-          )}
-        </div>
-      ))}
       <br />
-      <button onClick={() => setAttch(true)}>Attachments</button>
-      {attch && (
-        <div className="popup">
-          <button onClick={() => setAttch(false)}>close</button>
-          <Attachment
-            data={props.data}
-            onUpdate={props.onUpdate}
-            display={setAttch}
-          />
-        </div>
-      )}
+      <AttachmentList
+        data={props.data.attachments}
+        onDelete={deleteAttch}
+        setAttchText={setAttchText}
+      />
+      <div className="vspace-0" />
+
+      <Popup
+        modal={true}
+        trigger={<button className="btn-round-1">Attachments</button>}
+        closeOnDocumentClick={true}
+      >
+        {close => <Attachment data={props.data} onUpdate={props.onUpdate} close={close}/>}
+      </Popup>
     </div>
   );
 }

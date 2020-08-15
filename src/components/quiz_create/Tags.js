@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 
 function Tags(props) {
-  console.log("tags",props.data);
-  const [tag, setTag] = useState("")
+  console.log("tags", props.data);
+  const [tag, setTag] = useState("");
   function deleteTag(index) {
-    let tags =  props.data.filter((_, pos)=>pos!=index)
+    let tags = props.data.filter((_, pos) => pos != index);
     props.onUpdate(tags);
   }
 
@@ -14,24 +14,24 @@ function Tags(props) {
     tags.push(data);
     props.onUpdate(tags);
     console.log(tags);
-    setTag("")
+    setTag("");
   }
   return (
-    <div>
-      Tags
-      <br />
-      {
-      
-      props.data.map((item, index) => 
-        <div>
-            {index}
-            {" "}
-            {item}
-          <button onClick={() => deleteTag(index)}>delete</button>
+    <div className="tag-body-1">
+      {props.data.map((item, index) => (
+        <div className="tag-item-1">
+          <label>{item}</label>
+          <button onClick={() => deleteTag(index)}>
+            <i className="fa fa-close" />
+          </button>
         </div>
-      )}
-      <input onChange={(e) => ( setTag(e.target.value))} value={tag}/>
-      <button onClick={() => addTag(tag)}>add</button>
+      ))}
+      <div className="tag-item-1">
+        <input onChange={(e) => setTag(e.target.value)} value={tag} />
+        <button className="btn-circle-1" onClick={() => addTag(tag)}>
+          <i className="fa fa-plus" />
+        </button>
+      </div>
     </div>
   );
 }

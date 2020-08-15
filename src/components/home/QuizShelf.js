@@ -28,8 +28,10 @@ function QuizShelf() {
   // ,[])
 
   return (
-    <div>
-      <button onClick={()=>history.push("/discover")}>Discover</button>
+    <div className="center-hv-1">
+       <div className="vspace-0"/>
+      <button className="btn-round-1" onClick={()=>history.push("/discover")}>Discover</button>
+      <div className="vspace-0"/>
       {state.loading ? (
         <div className="quiz-item-loading-container">
           <div className="quiz-item-loading">{PpLogo()}</div>

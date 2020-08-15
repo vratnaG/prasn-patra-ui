@@ -5,7 +5,45 @@ import "../../styles/popup.css";
 import "../../styles/qc.css";
 import Attachment from "./Attachment";
 import Evaluation from "./Evaluation";
+
+function OptionList(props) {
+  return (
+    <div onClick={() => props.onEdit(index)}>
+      {props.data.map((item, index) => (
+        <div>
+          {index != 0 && (
+            <div className="li-sep-1">
+              <hr />
+            </div>
+          )}
+          <div className="li-body-1">
+            <div className="li-avatar-1">
+              <span>{"O " + (index + 1)}</span>
+            </div>
+            <div className="li-content-1">
+              <div className="t4-3">{item.optionDescription.text}</div>
+              <div className="t4-4">{"Option " + (index + 1)}</div>
+            </div>
+            <div className="li-action-1">
+              <button onClick={() => props.onEdit(index)}>
+                <i className="fa fa-chevron-right" />
+              </button>
+              {/* <button onClick={() => props.onDeleteSection(index)}>
+              <i className="fa fa-trash" />
+              </button> */}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 function QcQuestion(props) {
+  const questionType =
+    props.quizdata.quiz.sections[props.nav.sectionId].questions[
+      props.nav.questionId
+    ].type;
+
   function back() {
     console.log("back to section");
     props.dispatch({
@@ -51,18 +89,57 @@ function QcQuestion(props) {
   }
 
   function updateType(value) {
+    const optionsLen =
+      props.quizdata.quiz.sections[props.nav.sectionId].questions[
+        props.nav.questionId
+      ].length;
+    console.log("sub str", value.substring(0, 6));
+    // case1 : mcq -> mcq
+    // case2 : mcq -> input // delete all options and place a single option
+    if (questionType.endsWith("-mcq") && value.substring(0, 6) == "input-") {
+      let r = confirm("Type change will delete all your previous options");
+      if (r) {
+        // setquestionType(value);
+        let data = { ...props.quizdata };
+        data.quiz.sections[props.nav.sectionId].questions[
+          props.nav.questionId
+        ].options = [];
+
+        props.quizdata.quiz.sections[props.nav.sectionId].questions[
+          props.nav.questionId
+        ].type = value;
+        const newquizdata = qcAddOption(
+          props.nav.questionId,
+          props.nav.sectionId,
+          props.quizdata
+        );
+        props.dispatch({ nav: props.nav, quizdata: newquizdata });
+      }
+      return;
+    }
+    // case3 : input -> mcq  // delete all options
+    if (value.endsWith("-mcq") && questionType.substring(0, 6) == "input-") {
+      let r = confirm("Type change will delete all your previous options");
+      if (r) {
+        // setquestionType(value);
+        props.quizdata.quiz.sections[props.nav.sectionId].questions[
+          props.nav.questionId
+        ].type = value;
+        props.quizdata.quiz.sections[props.nav.sectionId].questions[
+          props.nav.questionId
+        ].options = [];
+
+        props.dispatch({ nav: props.nav, quizdata: props.quizdata });
+      }
+      return;
+    }
+    // setquestionType(currType);
     props.quizdata.quiz.sections[props.nav.sectionId].questions[
       props.nav.questionId
     ].type = value;
-    const newState = qcState(
-      props.nav.page,
-      props.nav.sectionId,
-      props.nav.questionId,
-      props.nav.optionId,
-      props.quizdata
-    );
-    props.dispatch(newState);
+    props.dispatch({ nav: props.nav, quizdata: props.quizdata });
   }
+
   function updateQuesDesc(data) {
     props.quizdata.quiz.sections[props.nav.sectionId].questions[
       props.nav.questionId
@@ -82,25 +159,40 @@ function QcQuestion(props) {
       quizdata: props.quizdata,
     });
   }
+
   return (
     <div>
-      <div className="top">
+      <div className="nav">
         <button onClick={() => back()}>
-          <i class="fa fa-chevron-left" />
+          <i className="fa fa-chevron-left" />
         </button>
-        <button >
-          <span onClick={() => back()}> Section {props.nav.sectionId + 1}</span> <i class="fa fa-angle-right" /> Question {props.nav.questionId + 1}
+        <button>
+          <span onClick={() => back()}> Section {props.nav.sectionId + 1}</span>{" "}
+          <i className="fa fa-angle-right" /> Question{" "}
+          {props.nav.questionId + 1}
         </button>
         <button
           onClick={() =>
             props.onDelete(props.nav.questionId, props.nav.sectionId)
           }
         >
-          <i class="fa fa-trash" />
+          <i className="fa fa-trash" />
         </button>
       </div>
-      <hr/>
+
+      <div className="display-t4-1">Question Description</div>
+      <Description
+        onUpdate={updateQuesDesc}
+        data={
+          props.quizdata.quiz.sections[props.nav.sectionId].questions[
+            props.nav.questionId
+          ].questionDescription
+        }
+      />
+
+      <div className="display-t4-1">Question Type</div>
       <select
+        className="btn-round-1"
         value={
           props.quizdata.quiz.sections[props.nav.sectionId].questions[
             props.nav.questionId
@@ -113,37 +205,25 @@ function QcQuestion(props) {
         <option value="input-text">input-text</option>
         <option value="input-number">input-number</option>
       </select>
-      <Description
-        onUpdate={updateQuesDesc}
+
+      <div className="display-t4-1">Options</div>
+      <OptionList
         data={
           props.quizdata.quiz.sections[props.nav.sectionId].questions[
             props.nav.questionId
-          ].questionDescription
+          ].options
         }
+        onEdit={editOption}
       />
-      <hr></hr>
-      {props.quizdata.quiz.sections[props.nav.sectionId].questions[
-        props.nav.questionId
-      ].options.map((item, index) => (
-        <div>
-          {"Option " + (index + 1)}{" "}
-          <button onClick={() => editOption(index)}>Edit</button>
-          <button
-            onClick={() =>
-              props.deleteOption(
-                index,
-                props.nav.questionId,
-                props.nav.sectionId
-              )
-            }
-          >
-            Delete
-          </button>
-        </div>
-      ))}
-      <button onClick={() => addOption()}>Add option</button>
-      <hr />
-      Answer Description
+
+      {questionType === "input-text" ||
+      questionType === "input-number" ? null : (
+        <button className="btn-round-1 vspace-1" onClick={() => addOption()}>
+          Add Option
+        </button>
+      )}
+
+      <div className="display-t4-1">Answer Description</div>
       <Description
         onUpdate={updateAnsDesc}
         data={
@@ -152,13 +232,13 @@ function QcQuestion(props) {
           ].answerDescription
         }
       />
-      <hr />
-      Evaluation Scheme
+
+      <div className="display-t4-1">Evaluation Scheme</div>
       <Evaluation
         dispatch={props.dispatch}
         nav={props.nav}
         quizdata={props.quizdata}
-      ></Evaluation>
+      />
     </div>
   );
 }

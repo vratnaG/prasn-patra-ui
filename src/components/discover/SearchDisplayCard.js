@@ -27,13 +27,15 @@ function SearchDisplayCard(props) {
 
   return (
     <div>
-      <div className="search-quiz-display-card " id={props.data.id}>
-        <img className="search-quiz-logo" src={props.data.logo} alt="" />
+      <div className="li-body-1 quiz-display-card" id={props.data.id}>
+      <div className="center-hv-1">
+        <img className="li-avatar-1" src={props.data.logo} alt="" />
+        </div> 
 
-        <div className="search-quiz-desc">
-          <div className="search-quiz-title">{props.data.title}</div>
-          <div className="search-quiz-subtitle">{props.data.subTitle}</div>
-          <div className="search-quiz-lang">{props.data.language}</div>
+        <div className="li-content-1">
+          <div className="t4-2">{props.data.title}</div>
+          <div className="t4-3">{props.data.subTitle}</div>
+          <div className="quiz-lang">{props.data.language}</div>
           <div className="search-add-info">
             <div className="search-add">
               <button onClick={addToQuizshelf}>Add</button>

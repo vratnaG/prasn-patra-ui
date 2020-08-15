@@ -1,10 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useHistory } from "react-router-dom";
 import QuizDisplayCardBank from "./QuizDisplayCardBank";
 import useHttpGet from "../../hooks/useHttpGet";
 import "../../styles/quizlist.css";
 import PpLogo from "../../assets/PpLogo";
-import "../../styles/buttons.css";
 import Conf from "../../config.json";
 // import QuizFullBody from "./QuizFullBody";
 
@@ -30,34 +29,25 @@ function QuizBank() {
   }
 
   return (
-    <div>
-      {/* <SearchBar /> */}
-      {addquizbutton ? (
-        <div>
-          <button className="button button4" onClick={() => addButtonStatus()}>
-            cancel
-          </button>
+    <div className="center-hv-1">
+      <div className="vspace-0"/>
+      <button
+        className="btn-round-1"
+        onClick={() => {
+          addButtonStatus(), history.push("/create");
+        }}
+      >
+        Create Quiz
+      </button>
+      <div className="vspace-0"/>
+      {state.loading ? (
+        <div className="quiz-item-loading-container">
+          <div className="quiz-item-loading">{PpLogo()}</div>
         </div>
       ) : (
-        <div>
-          <button
-            className="button button4"
-            onClick={() => {
-              addButtonStatus(), history.push("/create");
-            }}
-          >
-            create Quiz
-          </button>
-          {state.loading ? (
-            <div className="quiz-item-loading">{PpLogo()}</div>
-          ) : (
-            <div>
-              <div className="quiz-list-container">{mapItems(state.data)}</div>
-            </div>
-          )}
-          {state.error ? state.error : null}
-        </div>
+          <div className="quiz-list-container">{mapItems(state.data)}</div>
       )}
+      {state.error ? state.error : null}
     </div>
   );
 }

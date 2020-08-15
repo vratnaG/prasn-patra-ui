@@ -1,3 +1,4 @@
 {
-    "basURL" : "http://0.0.0.0:8001/user/2333222"
+    "basURL" : "http://3.129.62.77:8001/user/anand.ratna",
+    "defaultLogo": "http://picsum.photos/100"
 }

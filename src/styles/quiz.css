@@ -79,7 +79,7 @@ input {
   font-size: 16;
 }
 .active {
-  background-color: deeppink;
+  background-color: white;
   padding: 10px;
 }
 .inactive {

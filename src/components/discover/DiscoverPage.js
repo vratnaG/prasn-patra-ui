@@ -1,9 +1,7 @@
 import react, { useState, useEffect } from "react";
 import "../../styles/search_bar.css";
 import SearchResult from "./SearchResult";
-import "../../styles/buttons.css";
 import axios from "axios";
-import "../../styles/buttons.css";
 import Conf from "../../config.json";
 import { useHistory } from "react-router";
 
@@ -37,17 +35,18 @@ function DiscoverPage() {
   }
 
   return (
-    <div>
-        <button
-            className="button button4"
+    <div >
+      <div className="nav">
+      <button
             onClick={(e) => {
               history.push('/')
             }}
           >
-            Close
+            <i className="fa fa-chevron-left" />
           </button>
-          <hr/>
-      <div className="container">
+      </div>
+        
+      <div className="center-hv-1">
         <div className="search-form">
           <input
             type="text"
@@ -59,16 +58,16 @@ function DiscoverPage() {
               setSearchResult([]);
             }}
           />
-          <button className="button button4" onClick={(e) => getSearchResult()}>
+          <button className="btn-square-1" onClick={(e) => getSearchResult()}>
             search
           </button>
         </div>
       </div>
       {searchResult.length ? (
-        <div>
+        <div className="center-hv-1">
           <SearchResult data={searchResult} />
           <button
-            className="button button4"
+            className="btn-round-1"
             onClick={(e) => {
               setSkip(skip + 5);
             }}
