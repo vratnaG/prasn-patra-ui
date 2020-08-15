@@ -1,9 +1,11 @@
-import React from 'react'
+import React from "react";
 import "../styles/loading.css";
+import PpLogo from "../assets/PpLogo";
+
 export default function Loading() {
-    return (
-        <div className="loading">
-            <span>Loding .....</span>
-        </div>
-    )
+  return (
+    <div className="loader">
+      <PpLogo />
+    </div>
+  );
 }

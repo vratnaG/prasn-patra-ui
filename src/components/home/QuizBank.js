@@ -3,8 +3,8 @@ import { useHistory } from "react-router-dom";
 import QuizDisplayCardBank from "./QuizDisplayCardBank";
 import useHttpGet from "../../hooks/useHttpGet";
 import "../../styles/quizlist.css";
-import PpLogo from "../../assets/PpLogo";
 import Conf from "../../config.json";
+import Loading from "../Loading";
 // import QuizFullBody from "./QuizFullBody";
 
 function mapItems(data) {
@@ -30,7 +30,7 @@ function QuizBank() {
 
   return (
     <div className="center-hv-1">
-      <div className="vspace-0"/>
+      <div className="vspace-0" />
       <button
         className="btn-round-1"
         onClick={() => {
@@ -39,13 +39,13 @@ function QuizBank() {
       >
         Create Quiz
       </button>
-      <div className="vspace-0"/>
+      <div className="vspace-0" />
       {state.loading ? (
         <div className="quiz-item-loading-container">
-          <div className="quiz-item-loading">{PpLogo()}</div>
+          <Loading/>
         </div>
       ) : (
-          <div className="quiz-list-container">{mapItems(state.data)}</div>
+        <div className="quiz-list-container">{mapItems(state.data)}</div>
       )}
       {state.error ? state.error : null}
     </div>

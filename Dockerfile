@@ -11,10 +11,10 @@ RUN npm run build
 
 # production environment
 FROM nginx:stable-alpine
-COPY ./keycloak.json /app/dist
 RUN echo "dist"
 RUN echo $(ls -1 /app/dist)
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY keycloak.json /usr/share/nginx/html
+COPY favicon.svg /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
