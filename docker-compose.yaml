@@ -4,7 +4,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: infinityreg.azurecr.io/infintyreg/prasn-patra-ui:latest
+    image: prasn-patra-ui:latest
     environment:
       - BUILD_ENV=dev
     ports:
