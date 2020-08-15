@@ -1,2 +1,20 @@
-FROM nginx:1.17
-COPY dist/ /usr/share/nginx/html
+# build environment
+FROM node:13.12.0-alpine as build
+WORKDIR /app
+ENV PATH /app/node_modules/.bin:$PATH
+COPY package.json ./
+COPY package-lock.json ./
+RUN npm ci --silent
+RUN npm install react-scripts@3.4.1 -g --silent
+COPY . ./
+RUN npm run build
+
+# production environment
+FROM nginx:stable-alpine
+COPY ./keycloak.json /app/dist
+RUN echo "dist"
+RUN echo $(ls -1 /app/dist)
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY keycloak.json /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
