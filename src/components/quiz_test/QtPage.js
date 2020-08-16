@@ -134,7 +134,10 @@ function QtPage() {
           )}
           {started && nav.page === "question" && (
             <div>
-              <button onClick={() => submitQuiz()}>Submit</button>
+              <div className="nav">
+                <button className="btn-round-1" onClick={() => submitQuiz()}>Submit</button>
+              </div>
+              
               <QtQuestion
                 data={
                   quizdata.quiz.sections[nav.sectionId].questions[

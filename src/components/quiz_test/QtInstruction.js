@@ -5,7 +5,10 @@ function QtInstruction(props) {
     return (
         <div>
             <Description data= {props.data}/>
-            <button onClick={()=>props.start(true)}>Start</button>
+            <div className="vspace-1"/>
+            <div className="center-hv-1">
+                <button className="btn-round-1" onClick={()=>props.start(true)}>Start</button>
+            </div>
         </div>
     )
 }

@@ -5,7 +5,7 @@ import Options from "./Options";
 function QtQuestion(props) {
   return (
     <div>
-        Question {props.data.id}
+        <div className="display-t4-1">Question {props.data.id}</div>
       <Description data={props.data.questionDescription} />
       <div>
         <Options 
@@ -14,9 +14,14 @@ function QtQuestion(props) {
         response={props.response}
         saveResponse={props.saveResponse}
         questionId={props.data.id}
+        questionType={props.data.type}
         />
       </div>
-      <button onClick={()=>props.prev()}>Prev</button> <button onClick={()=>props.next()}>Next</button>
+      <div className="vspace-1"/>
+      <div className="nav">
+        <button className="btn-square-1" onClick={()=>props.prev()}><i className="fa fa-arrow-left"/>Prev</button>
+        <button className="btn-square-1" onClick={()=>props.next()}>Next<i className="fa fa-arrow-right"/></button>
+      </div>
     </div>
   );
 }

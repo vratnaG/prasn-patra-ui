@@ -4,10 +4,12 @@ import Description from "./Description";
 function QtSection(props) {
   return (
     <div>
-        Section {props.data.id}:
+        <div className="display-t4-1">Section {props.data.id}</div>
       <Description data={props.data.description} />
-      <button onClick={()=>props.prev()}>Prev</button>
-      <button onClick={()=>props.next()}>Next</button>
+      <div className="nav">
+        <button className="btn-square-1" onClick={()=>props.prev()}><i className="fa fa-arrow-left"/>Prev</button>
+        <button className="btn-square-1" onClick={()=>props.next()}>Next<i className="fa fa-arrow-right"/></button>
+      </div>
     </div>
   );
 }

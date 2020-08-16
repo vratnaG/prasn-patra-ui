@@ -1,7 +1,11 @@
+.root {
+    background-image: linear-gradient(to right, rgb(25, 119, 156) , rgb(14, 174, 248));
+}
 body{
     display: block;
     justify-content: center;
     padding: 0.2em;
+
 }
 
 input {
@@ -15,6 +19,7 @@ input {
   input:focus {
     border-color: black
   }
+
 textarea{
     border: none;
     background: none;
@@ -198,3 +203,13 @@ button{
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
   }
+
+.active-1{
+width: 10px;
+background-color: black;
+}
+.inactive-1{
+    width: 10px;
+    background-color: gray
+
+}
