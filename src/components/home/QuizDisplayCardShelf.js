@@ -32,6 +32,7 @@ function QuizDisplayCard(props) {
           <div className="quiz-shelf-del">
             <button onClick={delFromQuizshelf}>Delete</button>
             <button onClick={()=>history.push('/test/'+props.data.quizId)}>Take Test</button>
+            {props.data.completed && <button onClick={()=>history.push('/result/'+props.data.quizId)}>Reports</button>}
           </div>
         </div>
       </div>
