@@ -56,13 +56,14 @@ function TestResult(props) {
               <i className="fa fa-chevron-left" />
             </button>
 
-            <div className="t4-3">
+            <div className="li-content-1 t4-3">
               {new Date(result[reportCursor].datetime).toString()}
             </div>
             <button onClick={() => nextReport()}>
               <i className="fa fa-chevron-right" />
             </button>
           </div>
+          <div className="vspace-1"/>
           <div className="nav t4-3">
             <label>Times Attempted</label>
             <label>{result.length}</label>

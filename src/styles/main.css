@@ -219,3 +219,12 @@ background-color:black;
 .float-right{
     float: right;
 }
+.top-start {
+    position: fixed;
+    right: 0;
+    left: 0;
+    top: 0;
+    z-index:999;
+    background-color: white;
+    padding: 1em;
+}

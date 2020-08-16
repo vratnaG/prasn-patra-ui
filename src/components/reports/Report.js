@@ -1,9 +1,11 @@
-import React from "react";
+import React, {useState} from "react";
 import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
+import AnsDesc from "./AnsDesc";
 
-function Explorer(props) {
-  const history = useHistory()
+function ScoreCard(props) {
+  const history = useHistory();
   console.log("explorer", props.data);
+  const [detail, setdetail] = useState(false);
   function scoreClass(id) {
     if (!props.report.questionWise[id].attempted) return "un-attempted";
     if (
@@ -14,81 +16,93 @@ function Explorer(props) {
     if (props.report.questionWise[id].score > 0) return "p-correct";
     return "incorrect";
   }
-
+  function closeDetail() {
+    setdetail(false);
+  }
+  function showDetail(data) {
+    setdetail(data);
+  }
   return (
     <div>
-      <div className="nav t4-2">
-        <label>Marks Scored </label>
-        <label>{props.report.totalScore}</label>
-      </div>
-      <div className="nav t4-2">
-        <label>Maximum Score </label>
-        <label>{props.report.totalMaxScore}</label>
-      </div>
-      <div className="nav t4-2">
-        <label>Correct</label>
-        <label> {props.report.correct}</label>
-      </div>
-      <div className="nav t4-2">
-        <label>Partial Correct</label>
-        <label> {props.report.partialCorrect}</label>
-      </div>
-      {/* <div>Incorrect {props.report.attempted}</div> */}
-      <div className="nav t4-2">
-        <label>Attempted</label>
-        <label> {props.report.attempted}</label>
-      </div>
-      <div className="nav t4-2">
-        <label>Un-Attempted</label>
-        <label> {props.report.unAttempted}</label>
-      </div>
-      <div className="nav t4-2">
-        <label>Total Questions </label>
-        <label>{props.report.totalQuestion}</label>
-      </div>
-
-      <div className="display-t4-1">Question Wise</div>
-      {props.data.map((item, i) => (
+      {detail && <AnsDesc data={detail} close={closeDetail} />}
+      {!detail && (
         <div>
-          <div className="nav" onClick={() => props.navigate("section", i, 0)}>
-            <button>Section {item.id}</button>
+          <div className="nav t4-2">
+            <label>Marks Scored </label>
+            <label>{props.report.totalScore}</label>
+          </div>
+          <div className="nav t4-2">
+            <label>Maximum Score </label>
+            <label>{props.report.totalMaxScore}</label>
+          </div>
+          <div className="nav t4-2">
+            <label>Correct</label>
+            <label> {props.report.correct}</label>
+          </div>
+          <div className="nav t4-2">
+            <label>Partial Correct</label>
+            <label> {props.report.partialCorrect}</label>
+          </div>
+          {/* <div>Incorrect {props.report.attempted}</div> */}
+          <div className="nav t4-2">
+            <label>Attempted</label>
+            <label> {props.report.attempted}</label>
+          </div>
+          <div className="nav t4-2">
+            <label>Un-Attempted</label>
+            <label> {props.report.unAttempted}</label>
+          </div>
+          <div className="nav t4-2">
+            <label>Total Questions </label>
+            <label>{props.report.totalQuestion}</label>
           </div>
 
-          <div className="tag-body-1">
-            {item.questions.map((ques, j) => (
-              <div className="padding-1">
-                <div
-                  className={scoreClass(ques.id) + " li-avatar-1"}
-                  onClick={() => props.navigate("question", i, j)}
-                >
-                  Q {ques.id}
-                </div>
+          <div className="display-t4-1">Question Wise</div>
+          {props.data.map((item, i) => (
+            <div>
+              <div
+                className="nav"
+              >
+                <button>Section {item.id}</button>
               </div>
-            ))}
+
+              <div className="tag-body-1">
+                {item.questions.map((ques, j) => (
+                  <div className="padding-1">
+                    <div
+                      className={scoreClass(ques.id) + " li-avatar-1"}
+                      onClick={() => showDetail(ques)}
+                    >
+                      Q {ques.id}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div className="display-t4-1">Colour Code</div>
+          <div className="tab-body-1">
+            <div className="nav padding-1">
+              <div className="btn-circle-1 correct"> </div>
+              <div className="t4-2">Correct</div>
+            </div>
+            <div className="nav padding-1">
+              <div className="btn-circle-1 p-correct"> </div>
+              <div className="t4-2">Partial Correct</div>
+            </div>
+            <div className="nav padding-1">
+              <div className="btn-circle-1 incorrect"> </div>
+              <div className="t4-2">Incorrect</div>
+            </div>
+            <div className="nav padding-1">
+              <div className="btn-circle-1 un-attempted"> </div>
+              <div className="t4-2">Not Attempted</div>
+            </div>
           </div>
         </div>
-      ))}
-      <div className="display-t4-1">Colour Code</div>
-      <div className="tab-body-1">
-        <div className="nav padding-1">
-          <div className="btn-circle-1 correct"> </div>
-          <div className="t4-2">Correct</div>
-        </div>
-        <div className="nav padding-1">
-          <div className="btn-circle-1 p-correct"> </div>
-          <div className="t4-2">Partial Correct</div>
-        </div>
-        <div className="nav padding-1">
-          <div className="btn-circle-1 incorrect"> </div>
-          <div className="t4-2">Incorrect</div>
-        </div>
-        <div className="nav padding-1">
-          <div className="btn-circle-1 un-attempted"> </div>
-          <div className="t4-2">Correct</div>
-        </div>
-      </div>
+      )}
     </div>
   );
 }
 
-export default Explorer;
+export default ScoreCard;
