@@ -45,6 +45,18 @@
     justify-content: start;
 }
 
+.correct{
+    background-color: green !important;
+}
+.incorrect{
+    background-color: red !important;
+}
+.p-correct{
+    background-color: lightgreen !important;
+}
+.un-attempted{
+    background-color:blue !important;
+}
 .padding-1{
     padding: 2px;
 }
