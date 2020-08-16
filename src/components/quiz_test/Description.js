@@ -9,7 +9,6 @@ function Description(props) {
           {item.type == "text" && (
             <div width="100%">
               <p width="100%" >{item.data}</p>
-              
             </div>
           )}
           {item.type == "image" && (

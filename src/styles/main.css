@@ -206,10 +206,16 @@ button{
 
 .active-1{
 width: 10px;
-background-color: black;
+background-color:black;
 }
 .inactive-1{
     width: 10px;
     background-color: gray
 
+}
+.float-left{
+    float: left;
+}
+.float-right{
+    float: right;
 }

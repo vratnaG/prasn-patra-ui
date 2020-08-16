@@ -5,6 +5,7 @@ import { useParams, useHistory } from "react-router";
 import CONF from "../../config.json";
 import QtSection from "./QtSection";
 import QtQuestion from "./QtQuestion";
+import Explorer from "./Explorer";
 function QtPage() {
   const history = useHistory();
   const [instructions, setInstructions] = useState({
@@ -46,7 +47,7 @@ function QtPage() {
     })
       .then((response) => response.json())
       .then((data) => {
-        history.push('/result/'+quizdata.id);
+        history.push("/result/" + quizdata.id);
         // history.push("/feedback?" + JSON.stringify(data));
       });
   }
@@ -113,7 +114,13 @@ function QtPage() {
     }
   }
 
-  function onNavigate(page, sectionId, questionId) {}
+  function onNavigate(page, sectionId, questionId) {
+    setNav({
+      page: page,
+      sectionId: sectionId,
+      questionId: questionId,
+    });
+  }
   return (
     <div>
       {loading ? (
@@ -130,14 +137,17 @@ function QtPage() {
               data={quizdata.quiz.sections[nav.sectionId]}
               prev={onPrev}
               next={onNext}
+              navigate={onNavigate}
             />
           )}
           {started && nav.page === "question" && (
             <div>
               <div className="nav">
-                <button className="btn-round-1" onClick={() => submitQuiz()}>Submit</button>
+                <button className="btn-round-1" onClick={() => submitQuiz()}>
+                  Finish
+                </button>
               </div>
-              
+
               <QtQuestion
                 data={
                   quizdata.quiz.sections[nav.sectionId].questions[
@@ -148,10 +158,18 @@ function QtPage() {
                 saveResponse={saveResponse}
                 prev={onPrev}
                 next={onNext}
+                navigate={onNavigate}
               />
             </div>
           )}
         </div>
+      )}
+      {started && nav.page === "explorer" && (
+        <Explorer
+          data={quizdata.quiz.sections}
+          nav={nav}
+          navigate={onNavigate}
+        />
       )}
     </div>
   );
