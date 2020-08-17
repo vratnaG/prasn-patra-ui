@@ -228,3 +228,9 @@ background-color:black;
     background-color: white;
     padding: 1em;
 }
+.btn-psn-btm{
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+       
+  }
