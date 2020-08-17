@@ -11,7 +11,7 @@
   justify-content: center;
 }
 
-button {
+.btn {
   margin-right: 5px;
   font-size: 20px;
   background: transparent;
@@ -22,7 +22,7 @@ button {
   color: rgba(0, 0, 0, 0.4);
   transition: all ease-in-out 0.2s;
   border-bottom: 2px solid transparent;
-}
+} 
 
 .tab-content {
   margin: 0;
@@ -31,6 +31,5 @@ button {
 
 .active {
   border-bottom: 2px solid #42b3f4;
-
   color: black;
 }

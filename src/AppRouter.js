@@ -9,6 +9,10 @@ import {
 import ReduxPage from "./components/ReduxPage";
 import QcPage from "./components/quiz_create/QcPage";
 import TabsView from "./components/home/TabsView";
+import QtPage from "./components/quiz_test/QtPage";
+import TestResult from "./components/quiz_test/TestResult";
+import DiscoverPage from "./components/discover/DiscoverPage";
+import QuizDetailPage from "./components/discover/QuizDetailPage";
 
 function BlogPost() {
   let { slug } = useParams();
@@ -31,11 +35,26 @@ function AppRouter() {
         <Route exact path="/">
           <TabsView />
         </Route>
+        <Route path="/discover/">
+          <DiscoverPage/>
+        </Route>
         <Route path="/create/">
           <QcPage />
         </Route>
         <Route path="/edit/:quizId">
           <ReduxPage />
+        </Route>
+        <Route path="/test/:quizId">
+          <QtPage/>
+        </Route>
+        <Route path="/feedback">
+          <TabsView/>
+        </Route>
+        <Route path="/result/:quizId">
+          <TestResult/>
+        </Route>
+        <Route path="/detail/:quizId">
+          <QuizDetailPage/>
         </Route>
       </Switch>
     </Router>

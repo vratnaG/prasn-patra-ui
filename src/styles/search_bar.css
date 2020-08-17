@@ -1,13 +1,13 @@
 input#search-box {
-  margin: 0 auto;
+  /* margin: 0 auto; */
   /* width: 70%; */
   height: 30px;
-  padding: 2px 2px;
+  /* padding: 2px 2px; */
   font-size: 1rem;
-  border: 1px solid #d0cfce;
+  /* border: 1px solid #d0cfce; */
   outline: none;
   /* border-radius: 30px; */
-  box-shadow: 2px 2px 5px lightsteelblue;
+  /* box-shadow: 2px 2px 5px lightsteelblue; */
 }
 
 .container {

@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from "react";
 import SearchDisplayCard from "./SearchDisplayCard";
-import "../../styles/search_display_card.css";
+import "../../styles/quizlist.css";
 
 function SearchResult(props) {
   return props.data.length ? (
-    <div className="search-quiz-list-container">
+    <div className="quiz-list-container">
       {props.data.map((quizCard) => (
-        <div className={"search-quiz-item-len"}>
+        <div className="quiz-item-len">
           <SearchDisplayCard data={quizCard} />
-        </div>
+       </div>
       ))}
     </div>
   ) : null;

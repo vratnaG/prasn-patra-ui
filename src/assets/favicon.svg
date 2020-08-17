@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="16" viewBox="0 0 24 16">
-  <g id="Group_2" data-name="Group 2" transform="translate(-95.768 477.883)">
-    <g id="Group_1" data-name="Group 1">
-      <path id="Path_1" data-name="Path 1" d="M47.631-334.883v4.477l2.824,2.92H54.1L48.129-320.3l1.221,1.075,4.751-5.8v5.8h2.08v-15.661H54.1v5.432H51.534L49.35-331.4v-3.487Z" transform="translate(50.15 -143)" fill="#080808"/>
-    </g>
-    <path id="Path_2" data-name="Path 2" d="M56.181-334.883v4.477l-2.824,2.92H49.712l5.972,7.188-1.221,1.075-4.751-5.8v5.8h-2.08v-15.661h2.08v5.432h2.567l2.184-1.945v-3.487Z" transform="translate(60.027 -143)" fill="#080808"/>
-    <path id="Path_3" data-name="Path 3" d="M22.768-334.883c22.346,0,21.863,16,21.863,16h2.137l-1.333-6.343L41.58-331.2l-5.324-2.894-4.073-.788Z" transform="translate(73 -143)" fill="#818181"/>
-  </g>
-</svg>

@@ -1,5 +1,12 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import AppRouter from "./AppRouter";
+import "./styles/main.css";
 
-ReactDOM.render(<AppRouter/>, document.getElementById("root"));
+
+import UserService from "./services/UserService";
+
+
+const renderApp = () => ReactDOM.render(<AppRouter />, document.getElementById("root"));
+
+UserService.initKeycloak(renderApp);

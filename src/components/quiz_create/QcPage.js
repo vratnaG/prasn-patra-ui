@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useHistory } from "react-router-dom";
 import CONF from "../../config.json";
 import "../../styles/popup.css";
-
+import Popup from "reactjs-popup";
 const initialState = {
   id: null,
   quiz: {
@@ -22,14 +22,42 @@ const description = {
   text: "Instructions",
   attachments: [],
 };
+
+function EditLogoPopup(props) {
+  var logoUrl = CONF.defaultLogo;
+
+  return (
+    <div className="center-hv-1">
+      <button onClick={props.close}>&times;</button>
+      <input
+        type="text"
+        placeholder={"enter URL"}
+        onChange={(e) => {
+          logoUrl = e.target.value;
+        }}
+      />
+      <div className="display-t4-1">Or</div>
+      <input type="file" id="q-logo-file" />
+      <button className="btn-square-1">
+        <label for="q-logo-file">Upload</label>
+      </button>
+      <div className="vspace-0" />
+      <button
+        className="btn-round-1"
+        onClick={() => {
+          props.onUpdate("logo", logoUrl);
+          props.close();
+        }}
+      >
+        update
+      </button>
+    </div>
+  );
+}
+
 function QcPage() {
   let history = useHistory();
   const [quizdata, setQuizdata] = useState(initialState);
-
-  console.log("Create New Quiz", quizdata);
-  const [logo, setLogo] = useState(false);
-  const [loading, setLoading] = useState(false);
-  var logoUrl = quizdata.quiz.logo;
 
   function updateQuiz(attr, value) {
     console.log("updating");
@@ -73,75 +101,72 @@ function QcPage() {
 
   return (
     <div>
-      <div>
-        <button onClick={() => history.push("/")}>Back</button>
-      </div>
-      <div>
-        <img
-          id="title_logo"
-          className="title_logo"
-          src={quizdata.quiz.logo}
-          alt="Avatar"
-          width="150"
-          height="150"
-        />
-        <button id="edit_logo" onClick={() => setLogo(true)}>
-          Edit
+      <div className="nav">
+        <button onClick={() => history.push("/")}>
+          <i className="fa fa-chevron-left" />
         </button>
-        {logo && (
-          <div className={"popup"}>
-            <button onClick={() => setLogo(false)}>cancle</button>
-            <input
-              type="text"
-              placeholder={"enter URL"}
-              onChange={(e) => {
-                logoUrl = e.target.value;
-              }}
-            />
-            <div>
-              <br /> {"or"} <br />
-              <input type="file" />
-            </div>
-            <button
-              onClick={() => {
-                setLogo(false), updateQuiz("logo", logoUrl);
-              }}
-            >
-              update
-            </button>
+      </div>
+      <div className="center-hv-1">
+        <div>
+          <img
+            id="title_logo"
+            className="title_logo"
+            src={quizdata.quiz.logo}
+            alt="Avatar"
+            width="150"
+            height="150"
+          />
+          <Popup
+            modal={true}
+            trigger={
+              <button className="btn-round-1">
+                <i className="fa fa-pencil" />
+              </button>
+            }
+            closeOnDocumentClick={true}
+          >
+            {(close) => <EditLogoPopup onUpdate={updateQuiz} close={close} />}
+          </Popup>
+        </div>
+        <div className="vspace-1" />
+        <div>
+          <input
+            type="text"
+            id="quiz_title"
+            className="t4-2"
+            value={quizdata.quiz.title}
+            placeholder="Enter title"
+            onChange={(e) => updateQuiz("title", e.target.value)}
+          />
+          <div className="vspace-0" />
+          <input
+            type="text"
+            id="quiz_subtitle"
+            className="t4-3"
+            value={quizdata.quiz.subTitle}
+            placeholder="Enter subtitle"
+            onChange={(e) => updateQuiz("subTitle", e.target.value)}
+          />
+          <div className="vspace-0" />
+          <select
+            id="quiz_language"
+            className="btn-round-1"
+            value={quizdata.quiz.language}
+            onChange={(e) => updateQuiz("language", e.target.value)}
+          >
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+          </select>
+        </div>
+
+        <div className="vspace-1" />
+
+        <button className="btn-square-1" onClick={() => quiz_init()}>
+          <div className="t4-3">
+            Create <i className="fa fa-arrow-right" />
           </div>
-        )}
+        </button>
       </div>
-      <div>
-        <input
-          type="text"
-          id="quiz_title"
-          value={quizdata.quiz.title}
-          placeholder="Enter title"
-          onChange={(e) => updateQuiz("title", e.target.value)}
-        ></input>
-      </div>
-      <div>
-        <input
-          type="text"
-          id="quiz_subtitle"
-          value={quizdata.quiz.subTitle}
-          placeholder="Enter subtitle"
-          onChange={(e) => updateQuiz("subTitle", e.target.value)}
-        ></input>
-      </div>
-      <div>
-        <select
-          id="quiz_language"
-          value={quizdata.quiz.language}
-          onChange={(e) => updateQuiz("language", e.target.value)}
-        >
-          <option value="English">English</option>
-          <option value="Hindi">Hindi</option>
-        </select>
-      </div>
-      <div></div>
-      <button onClick={() => quiz_init()}>Create</button>
     </div>
   );
 }

@@ -7,7 +7,7 @@ const Tab = ({ children }) => {
   const { isActive, onClick } = useTabState();
   // const isActive = usePanelState();
   return (
-    <button onClick={onClick} className={isActive ? "active" : ""}>
+    <button onClick={onClick} className={isActive ? "btn active" : "btn"}>
       {children}
     </button>
   );

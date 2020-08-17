@@ -2,7 +2,7 @@ import React, { useReducer, useState, useEffect } from "react";
 import QcStart from "./quiz_create/QcStart";
 import QcSection from "./quiz_create/QcSection";
 import QcQuestion from "./quiz_create/QcQuestion";
-import { qcDeleteQuestion, qcDeleteSection } from "./Qcutils";
+import { qcDeleteQuestion, qcDeleteSection, qcDeleteOption } from "./Qcutils";
 import QcOption from "./quiz_create/QcOption";
 import Publish from "./quiz_create/Publish";
 import CONF from "../config.json";
@@ -30,6 +30,7 @@ const initialState = {
     scheduledResult: new Date().toISOString(),
   },
 };
+
 const description = {
   text: "Instructions",
   attachments: [],
@@ -124,9 +125,21 @@ function ReduxPage() {
       state.nav.sectionId,
       state.quizdata
     );
+    let nav = state.nav
+  nav.page = "section"
     dispatch({ nav: state.nav, quizdata: quizdata });
   }
- 
+ function deleteOption(index){
+  const quizdata = qcDeleteOption(
+    index,
+    state.nav.questionId,
+    state.nav.sectionId,
+    state.quizdata
+  );
+  let nav = state.nav
+  nav.page = "question"
+  dispatch({ nav: nav, quizdata: quizdata });
+ }
   console.log("redux", state);
   return (
     <div>
@@ -153,6 +166,7 @@ function ReduxPage() {
           nav={state.nav}
           quizdata={state.quizdata}
           onDelete={deleteQuestion}
+          deleteOption={deleteOption}
         />
       )}
       {state.nav.page == "option" && (
@@ -160,6 +174,7 @@ function ReduxPage() {
           dispatch={dispatch}
           nav={state.nav}
           quizdata={state.quizdata}
+          onDelete={deleteOption}
         />
       )}
       {state.nav.page == "publish" && (

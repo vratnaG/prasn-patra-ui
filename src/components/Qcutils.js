@@ -20,7 +20,26 @@ export function qcDeleteQuestion(questionId, sectionId, quizdata) {
   }
   return newquizdata;
 }
+export function qcDeleteOption(optionId, questionId, sectionId, quizdata) {
+  console.log("Delete Option", )
+  let questions = quizdata.quiz.sections[sectionId].questions;
+  let options = questions[questionId].options.filter(
+    (_, index) => index !== optionId
+  );
+  var newquizdata = quizdata;
+  newquizdata.quiz.sections[sectionId].questions[questionId].options = options;
 
+  const optionLen =
+    newquizdata.quiz.sections[sectionId].questions[questionId].options.length;
+  for (var j = 0; j < optionLen; j++) {
+    console.log(
+      "option",
+      newquizdata.quiz.sections[sectionId].questions[questionId].options[j]
+    );
+    newquizdata.quiz.sections[sectionId].questions[questionId].options[j].id = j;
+  }
+  return newquizdata
+}
 export function qcDeleteSection(sectionId, quizdata) {
   let sections = quizdata.quiz.sections;
   sections = sections.filter((_, index) => index !== sectionId);
@@ -52,7 +71,7 @@ export function qcAddQuestion(sectionId, quizdata) {
       attachments: [],
     },
     options: [],
-    answerDescription: {text:"answer description", attachments:[]},
+    answerDescription: { text: "answer description", attachments: [] },
     evaluationScheme: {
       negMarkFraction: 0,
       partialScore: false,
@@ -73,10 +92,8 @@ export function qcAddOption(questionId, sectionId, quizdata) {
     optionSpeech: null,
     answerDescription: [],
   };
-  
-  quizdata.quiz.sections[sectionId].questions[questionId].options.push(
-    option
-  );
+
+  quizdata.quiz.sections[sectionId].questions[questionId].options.push(option);
   return quizdata;
 }
 

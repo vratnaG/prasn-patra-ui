@@ -1,62 +1,80 @@
 import React, { useState, useEffect } from "react";
 import Description from "./Description";
 import Tags from "./Tags";
-
+import DateTimePicker from "react-datetime-picker";
 function Publish(props) {
-    
-  function syncQuiz(){
+  function syncQuiz() {
     const action = {
-      type: "upload"}    
-    props.syncQuiz(action, props.quizdata.id)
-  }  
-  
-  function updateInstruction(value){
-        console.log(value)
-        props.setInstruction(value)
-    }
+      type: "upload",
+    };
+    props.syncQuiz(action, props.quizdata.id);
+  }
 
-    function updateTags(value){
-        console.log(value)
-        props.setTags({tags:value})
-    }
+  function updateInstruction(value) {
+    console.log(value);
+    props.setInstruction(value);
+  }
 
-    function setPublish(attr, value){
-        let quizdata = {...props.quizdata}
-        quizdata[attr] = value
-        props.dispatch({
-            nav: props.nav,
-            quizdata: quizdata
-        })
-    }
-    function back(){
-        let nav = {...props.nav}
-        nav.page = "quiz"
-        props.dispatch({
-            nav: nav,
-            quizdata: props.quizdata
-        })
-    }
+  function updateTags(value) {
+    console.log(value);
+    props.setTags({ tags: value });
+  }
+
+  function setPublish(attr, value) {
+    let quizdata = { ...props.quizdata };
+    quizdata[attr] = value;
+    props.dispatch({
+      nav: props.nav,
+      quizdata: quizdata,
+    });
+  }
+  function back() {
+    let nav = { ...props.nav };
+    nav.page = "quiz";
+    props.dispatch({
+      nav: nav,
+      quizdata: props.quizdata,
+    });
+  }
 
   return (
     <div>
-        <button onClick={()=>back()}> Back </button>
-      Instructions
-        <Description
-        data = {props.instruction}
-        onUpdate= {updateInstruction}
+      <div className="nav">
+        <button id="back_button" onClick={() => back()}>
+          <i className="fa fa-chevron-left" />
+        </button>
+      </div>
+      <div className="display-t4-1">Instructions</div>
+      <Description data={props.instruction} onUpdate={updateInstruction} />
+      <div className="display-t4-1">Tags</div>
+      <Tags data={props.tags} onUpdate={updateTags} />
+      <div className="vspace-0" />
+      <div className="nav">
+        <label>Publish </label>{" "}
+        <input
+          type="checkbox"
+          onChange={(e) => setPublish("published", e.target.checked)}
+          checked={props.quizdata.published}
         />
-        <Tags
-        data={props.tags}
-        onUpdate={updateTags}
+      </div>
+      <div className="nav">
+        <label> Expire</label>{" "}
+        <DateTimePicker
+          onChange={(val) => setPublish("expire", val)}
+          value={new Date(props.quizdata.expire)}
         />
-      <hr />
-      publish: <input type="checkbox" onClick={(e)=>setPublish("published", e.target.checked)} checked={props.quizdata.published}/>
-      <br />
-      expire: <input type="text" onChange={(e)=>setPublish("expire", e.target.value)} value={props.quizdata.expire}/>
-      <br />
-      result: <input type="text" onChange={(e)=>setPublish("scheduledResult", e.target.value)} value={props.quizdata.scheduledResult}/>
-      <br />
-  <button onClick={()=>syncQuiz()}>{props.quizdata.publish?"Publish":"Save as draft"}</button>
+      </div>
+      <div className="nav">
+        <label>Result</label>{" "}
+        <DateTimePicker
+          onChange={(val) => setPublish("scheduledResult", val)}
+          value={new Date(props.quizdata.scheduledResult)}
+        />
+      </div>
+      <div className="vspace-1" />
+      <button className="btn-round-1" onClick={() => syncQuiz()}>
+        {props.quizdata.published ? "Publish" : "Save as draft"}
+      </button>
     </div>
   );
 }

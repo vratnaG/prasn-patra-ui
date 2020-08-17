@@ -1,16 +1,86 @@
 import React, { useState } from "react";
 import "../../styles/qcstartpage.css";
 import "../../styles/popup.css";
+import "../../styles/qc.css";
 import { qcAddSection } from "../Qcutils";
 import CONF from "../../config.json";
 import Loading from "../Loading";
 import { useHistory } from "react-router-dom";
+import Popup from "reactjs-popup";
+
+function EditLogo(props) {
+  var logoUrl = CONF.defaultLogo;
+
+  return (
+    <div className="center-hv-1">
+      <a className="close" onClick={props.close}>
+        &times;
+      </a>
+      <input
+        type="text"
+        placeholder={"enter URL"}
+        onChange={(e) => {
+          logoUrl = e.target.value;
+        }}
+      />
+      <div className="display-t4-1">Or</div>
+
+      <input type="file" id="q-logo-file" />
+
+      <button className="btn-square-1">
+        <label for="q-logo-file">Upload</label>
+      </button>
+
+      <div className="vspace-0" />
+      <button
+        className="btn-round-1"
+        onClick={() => {
+          props.updateQuiz("logo", logoUrl);
+          props.close();
+        }}
+      >
+        Update
+      </button>
+    </div>
+  );
+}
+function SectionList(props) {
+  return (
+    <div>
+      {props.data.map((item, index) => (
+        <div onClick={() => props.onEdit(index)}>
+          {index != 0 && (
+            <div className="li-sep-1">
+              <hr />
+            </div>
+          )}
+          <div className="li-body-1">
+            <div className="li-avatar-1">
+              <span>{"S " + (index + 1)}</span>
+            </div>
+            <div className="li-content-1">
+              <div className="t4-3">{item.description.text}</div>
+              <div className="t4-4">Section {index + 1}</div>
+            </div>
+            <div className="li-action-1">
+              <button onClick={() => props.onEdit(index)}>
+                <i className="fa fa-chevron-right" />
+              </button>
+              {/* <button onClick={() => props.onDeleteSection(index)}>
+              <i className="fa fa-trash" />
+              </button> */}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function QcStart(props) {
   console.log("start", props.quizdata);
   const [logo, setLogo] = useState(false);
   const [loading, setLoading] = useState(false);
-  var logoUrl = props.quizdata.logo;
   const history = useHistory();
 
   function updateQuiz(attr, value) {
@@ -50,21 +120,6 @@ function QcStart(props) {
 
   function publish_init() {
     setLoading(true);
-    // if(! props.quizdata.id ){
-    //   fetch(CONF.basURL+"/quizbank",{
-    //     method: 'POST',
-    //     body: JSON.stringify(props.quizdata)
-    //   }).then(response => response.json())
-    //   .then(data => {
-    //     console.log( "quiz created: ", data )
-    //     const quizdata = {...props.quizdata}
-    //     quizdata.id = data.id
-    //     props.dispatch({
-    //       nav: { page: "publish", sectionId: "NA", questionId: "NA", optionId: "NA"  },
-    //       quizdata: quizdata,
-    //     })
-    //   });
-    // }
     props.dispatch({
       nav: {
         page: "publish",
@@ -79,67 +134,54 @@ function QcStart(props) {
   return (
     <div>
       {loading && <Loading />}
-      <button id="back_button" onClick={() => history.push("/")}>
-        Back
-      </button>
-      <button onClick={() => publish_init()}>publish</button>
-      <div>
-        <img
-          id="title_logo"
-          className="title_logo"
-          src={props.quizdata.quiz.logo}
-          alt="Avatar"
-          width="150"
-          height="150"
-        />
-        <button id="edit_logo" onClick={() => setLogo(true)}>
-          Edit
+      <div className="nav">
+        <button id="back_button" onClick={() => history.push("/")}>
+          <i className="fa fa-chevron-left" />
         </button>
-        {logo && (
-          <div className={"popup"}>
-            <button onClick={() => setLogo(false)}>cancle</button>
+        <button className="btn-round-1" onClick={() => publish_init()}>
+          Publish
+        </button>
+      </div>
+      <div className="top-body-1">
+        <div className="img-wrap">
+          <Popup
+            trigger={
+              <button className="close" onClick={() => setLogo(true)}>
+                <i className="fa fa-pencil" />
+              </button>
+            }
+            modal
+          >
+            {(close) => <EditLogo updateQuiz={updateQuiz} close={close} />}
+          </Popup>
+
+          <img className="top-logo-1" src={props.quizdata.quiz.logo} />
+        </div>
+        <div className="li-content-1">
+          <div>
             <input
+              className="t4-2"
               type="text"
-              placeholder={"enter URL"}
-              onChange={(e) => {
-                logoUrl = e.target.value;
-              }}
+              value={props.quizdata.quiz.title}
+              placeholder="Enter title"
+              onChange={(e) => updateQuiz("title", e.target.value)}
             />
-            <div>
-              <br /> {"or"} <br />
-              <input type="file" />
-            </div>
-            <button
-              onClick={() => {
-                setLogo(false), updateQuiz("logo", logoUrl);
-              }}
-            >
-              update
-            </button>
           </div>
-        )}
+          <div>
+            <input
+              className="t4-3"
+              type="text"
+              value={props.quizdata.quiz.subTitle}
+              placeholder="Enter subtitle"
+              onChange={(e) => updateQuiz("subTitle", e.target.value)}
+            />
+          </div>
+        </div>
       </div>
-      <div>
-        <input
-          type="text"
-          id="quiz_title"
-          value={props.quizdata.quiz.title}
-          placeholder="Enter title"
-          onChange={(e) => updateQuiz("title", e.target.value)}
-        ></input>
-      </div>
-      <div>
-        <input
-          type="text"
-          id="quiz_subtitle"
-          value={props.quizdata.quiz.subTitle}
-          placeholder="Enter subtitle"
-          onChange={(e) => updateQuiz("subTitle", e.target.value)}
-        ></input>
-      </div>
+
       <div>
         <select
-          id="quiz_language"
+          className="btn-round-1"
           value={props.quizdata.quiz.language}
           onChange={(e) => updateQuiz("language", e.target.value)}
         >
@@ -147,18 +189,23 @@ function QcStart(props) {
           <option value="hindi">Hindi</option>
         </select>
       </div>
+      <div className="vspace-0" />
+      <div className="nav">
+        <label>Max Time in Sec</label>
+
+        <input
+          type="number"
+          value={props.quizdata.quiz.maxTimeSec}
+          onChange={(e) => updateQuiz("maxTimeSec", e.target.value)}
+        />
+      </div>
       <div>
-        <hr></hr>
-        {props.quizdata.quiz.sections.map((item, index) => (
-          <div>
-            {"Section " + (index + 1)}{" "}
-            <button onClick={() => editSection(index)}>Edit</button>
-            <button onClick={() => props.onDeleteSection(index)}>Delete</button>
-            <br></br>
-            {item.description.text}
-          </div>
-        ))}
-        <button onClick={() => addSection()}>add section</button>
+        <div className="display-t4-1">Sections</div>
+        <SectionList data={props.quizdata.quiz.sections} onEdit={editSection} />
+        <div className="vspace-1" />
+        <button className="btn-round-1" onClick={() => addSection()}>
+          Add Section
+        </button>
       </div>
     </div>
   );

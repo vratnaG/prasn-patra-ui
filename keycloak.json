@@ -1,8 +1,8 @@
 {
-    "realm": "infinity",
-    "auth-server-url": "http://40.119.232.56/auth/",
-    "ssl-required": "external",
-    "resource": "prasn-patra-ui-local",
-    "public-client": true,
-    "confidential-port": 0
-  }
+  "realm": "Prasn-Patra",
+  "auth-server-url": "http://ec2-13-234-114-130.ap-south-1.compute.amazonaws.com/auth/",
+  "ssl-required": "none",
+  "resource": "prasn-patra-ui",
+  "public-client": true,
+  "confidential-port": 0
+}
