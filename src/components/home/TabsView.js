@@ -2,7 +2,13 @@ import { Tabs, useTabState, usePanelState } from "../../utils/tabView";
 import "../../styles/tab.css";
 import QuizShelf from "./QuizShelf";
 import QuizBank from "./QuizBank";
+import { useTranslation } from "react-i18next";
+import TranslationService from "../../services/TranslationService";
+import PpLogo from "../../assets/PpLogo";
 
+function setLanguage(lang) {
+  TranslationService.initLang(lang);
+}
 const Tab = ({ children }) => {
   const { isActive, onClick } = useTabState();
   // const isActive = usePanelState();
@@ -18,19 +24,34 @@ const Panel = ({ children }) => {
   return isActive ? <div>{children}</div> : null;
 };
 
-export default () => (
-  <Tabs className="tabs">
-    <div className="tab-buttons">
-      <Tab>QuizShelf</Tab>
-      <Tab>QuizBank</Tab>
+export default () => {
+  const { t } = useTranslation();
+
+  return (
+    <div>
+      <div className="nav">
+        <button onClick={() => setLanguage("hi")}>
+        <img width="20px" height="20px" src="/favicon.svg" />
+        </button>
+        <div className="t4-2">प्रश्न पत्र</div>
+        <button onClick={() => setLanguage("en")}>
+          <i className="fa fa-language" />
+        </button>
+      </div>
+      <Tabs className="tabs">
+        <div className="tab-buttons">
+          <Tab>{t("quiz_shelf")}</Tab>
+          <Tab>{t("quiz_bank")}</Tab>
+        </div>
+        <div className="tab-content ">
+          <Panel>
+            <QuizShelf />
+          </Panel>
+          <Panel>
+            <QuizBank />
+          </Panel>
+        </div>
+      </Tabs>
     </div>
-    <div className="tab-content ">
-      <Panel>
-        <QuizShelf />
-      </Panel>
-      <Panel>
-        <QuizBank />
-      </Panel>
-    </div>
-  </Tabs>
-);
+  );
+};

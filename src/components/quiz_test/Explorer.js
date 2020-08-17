@@ -3,7 +3,7 @@ import React from "react";
 function Explorer(props) {
   console.log("explorer", props.data);
   return (
-    <div>
+    <div className="slide-up">
       <div className="display-t4-1">
         Explorer{" "}
         <button

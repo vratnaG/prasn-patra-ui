@@ -3,6 +3,8 @@ import { useHistory } from "react-router-dom";
 import CONF from "../../config.json";
 import "../../styles/popup.css";
 import Popup from "reactjs-popup";
+import imgUrlResolver from '../../utils/api';
+
 const initialState = {
   id: null,
   quiz: {
@@ -25,6 +27,22 @@ const description = {
 
 function EditLogoPopup(props) {
   var logoUrl = CONF.defaultLogo;
+  function uploadFile(evt) {
+    var file = evt.target.files[0]
+    var data = new FormData();
+    data.append("file", file);
+    data.append("filename", "qt.jpg");
+    var url = CONF.imgBaseURL;
+    fetch(url, {
+      method: 'POST',
+      body: data
+    })
+    .then((response) => response.json())
+    .then((data) => logoUrl=data.url);
+    
+  }
+
+ 
 
   return (
     <div className="center-hv-1">
@@ -37,7 +55,7 @@ function EditLogoPopup(props) {
         }}
       />
       <div className="display-t4-1">Or</div>
-      <input type="file" id="q-logo-file" />
+      <input type="file" id="q-logo-file" onChange={(e) => uploadFile(e)} />
       <button className="btn-square-1">
         <label for="q-logo-file">Upload</label>
       </button>
@@ -111,7 +129,7 @@ function QcPage() {
           <img
             id="title_logo"
             className="title_logo"
-            src={quizdata.quiz.logo}
+            src={imgUrlResolver(quizdata.quiz.logo)}
             alt="Avatar"
             width="150"
             height="150"

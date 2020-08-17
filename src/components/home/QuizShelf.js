@@ -5,6 +5,7 @@ import "../../styles/quizlist.css";
 import Conf from "../../config.json";
 import { useHistory } from "react-router";
 import Loading from "../Loading";
+import { useTranslation } from "react-i18next";
 
 function QuizListContainer(props) {
   //console.log("del", props.data);
@@ -21,6 +22,8 @@ function QuizListContainer(props) {
 function QuizShelf() {
   const state = useHttpGet(Conf.basURL + "/quizshelf/");
   const history = useHistory();
+  const {t} = useTranslation()
+
   // useEffect(
   //   function delEffect() {
 
@@ -31,7 +34,7 @@ function QuizShelf() {
     <div className="center-hv-1">
       <div className="vspace-0" />
       <button className="btn-round-1" onClick={() => history.push("/discover")}>
-        Discover
+        {t("discover")}
       </button>
       <div className="vspace-0" />
       {state.loading ? (

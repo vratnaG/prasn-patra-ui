@@ -1,12 +1,27 @@
 import React, { useState } from "react";
-import { addAttachment } from "../Qcutils";
-import { qcState } from "../Qcutils";
 import TextArea from "./TextArea";
+import CONF from '../../config.json';
 function Attachment(props) {
   const [attachType, setAttachType] = useState("text");
   const [data, setData] = useState("text");
   const [caption, setCaption] = useState(null);
   console.log("sec desc", props.data);
+
+  function uploadFile(evt) {
+    var file = evt.target.files[0]
+    var data = new FormData();
+    data.append("file", file);
+    data.append("filename", file.filename);
+    var url = CONF.imgBaseURL;
+    fetch(url, {
+      method: 'POST',
+      body: data
+    })
+    .then((response) => response.json())
+    .then((data) => setData(data.url));
+    
+  }
+
 
   function addAttch() {
     props.data.attachments.push({
@@ -20,7 +35,9 @@ function Attachment(props) {
 
   return (
     <div className="center-hv-1">
+      
       <div>
+      <button className="btn-circle-1 float-right" onClick={props.close}>X</button>
         <input
           type="radio"
           id="text"
@@ -40,9 +57,8 @@ function Attachment(props) {
         />
         <label for="image">Image</label>
 
-        <a className="close" onClick={props.close}>
-          &times;
-        </a>
+        
+          
       </div>
 
       <div className="vspace-0" />
@@ -55,7 +71,7 @@ function Attachment(props) {
       {attachType === "image" && (
         <div>
           <div className="display-t4-1">Or</div>
-          <input type="file" id="q-logo-file" />
+          <input type="file" id="q-logo-file" onChange={(evt)=>uploadFile(evt)}/>
           <button className="btn-square-1"><label for="q-logo-file" >Upload</label></button>
           <input
             type="text"

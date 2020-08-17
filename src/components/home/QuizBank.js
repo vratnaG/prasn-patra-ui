@@ -5,6 +5,7 @@ import useHttpGet from "../../hooks/useHttpGet";
 import "../../styles/quizlist.css";
 import Conf from "../../config.json";
 import Loading from "../Loading";
+import { useTranslation } from "react-i18next";
 // import QuizFullBody from "./QuizFullBody";
 
 function mapItems(data) {
@@ -24,6 +25,7 @@ function QuizBank() {
   const state = useHttpGet(Conf.basURL + "/quizbank");
   const [addquizbutton, setAddQuizButton] = useState(false);
   const history = useHistory();
+  const {t} = useTranslation();
   function addButtonStatus() {
     setAddQuizButton(!addquizbutton);
   }
@@ -37,7 +39,7 @@ function QuizBank() {
           addButtonStatus(), history.push("/create");
         }}
       >
-        Create Quiz
+        {t("create_quiz")}
       </button>
       <div className="vspace-0" />
       {state.loading ? (

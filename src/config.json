@@ -1,4 +1,7 @@
 {
-  "basURL": "http://35.154.187.253:8001/user/anand.ratna",
-  "defaultLogo": "http://picsum.photos/100"
+    "basURL" : "http://localhost:8001/user/anand.ratna",
+    "basURLaws" : "http://35.154.187.253:8001/user/anand.ratna",
+    "defaultLogo": "http://picsum.photos/100",
+    "imgBaseURL": "http://35.154.187.253:8001/imagestore/"
+
 }

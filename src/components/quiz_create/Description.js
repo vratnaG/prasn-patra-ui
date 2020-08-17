@@ -3,7 +3,7 @@ import "../../styles/popup.css";
 import Attachment from "./Attachment";
 import TextArea from "./TextArea";
 import Popup from "reactjs-popup";
-
+import imgUrlResolver from '../../utils/api';
 function AttachmentList(props) {
   return props.data.map((item, index) => (
     <div>
@@ -25,7 +25,7 @@ function AttachmentList(props) {
           <button className="close" onClick={() => props.onDelete(index)}>
             <i className="fa fa-trash" />
           </button>
-          <img className="attach-img-1" src={item.data} />
+          <img className="attach-img-1" src={imgUrlResolver(item.data)} />
           <span className="caption">{item.caption}</span>
         </div>
       )}
