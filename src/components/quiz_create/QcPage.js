@@ -12,8 +12,8 @@ const initialState = {
     type: "quiz",
     language: "English",
     logo: "http://picsum.photos/150",
-    title: "Quiz Title",
-    subTitle: "Sub Title",
+    title: "",
+    subTitle: "",
     sections: [],
   },
   published: false,
@@ -38,12 +38,12 @@ function EditLogoPopup(props) {
       method: 'POST',
       body: data
     })
-    .then((response) => response.json())
-    .then((data) => logoUrl=data.url);
-    
+      .then((response) => response.json())
+      .then((data) => logoUrl = data.url);
+
   }
 
- 
+
 
   return (
     <div className="center-hv-1">
@@ -75,7 +75,7 @@ function EditLogoPopup(props) {
 }
 
 function QcPage() {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   let history = useHistory();
   const [quizdata, setQuizdata] = useState(initialState);
 
@@ -175,7 +175,7 @@ function QcPage() {
             onChange={(e) => updateQuiz("language", e.target.value)}
           >
             <option value="English">{t("english")}</option>
-          <option value="Hindi">{t("hindi")}</option>
+            <option value="Hindi">{t("hindi")}</option>
           </select>
         </div>
 

@@ -1,31 +1,79 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useReducer } from "react";
 import { useHistory } from "react-router-dom";
 import QuizDisplayCardBank from "./QuizDisplayCardBank";
-import useHttpGet from "../../hooks/useHttpGet";
 import "../../styles/quizlist.css";
 import Conf from "../../config.json";
 import Loading from "../Loading";
 import { useTranslation } from "react-i18next";
+import axios from "axios"
 // import QuizFullBody from "./QuizFullBody";
 
-function mapItems(data) {
+function mapItems(data, delFromQuizshelf) {
   //   data.push(...data);
   //   data.push(...data);
 
   return data.length
     ? data.map((quizCard) => (
-        <div className={"quiz-item-len"}>
-          <QuizDisplayCardBank data={quizCard} />
-        </div>
-      ))
+      <div className={"quiz-item-len"}>
+        <QuizDisplayCardBank data={quizCard} delQuiz={delFromQuizshelf} />
+      </div>
+    ))
     : null;
 }
 
+
+const initialState = {
+  loading: true,
+  error: null,
+  data: [],
+};
+
+const reducer = (state, action) => {
+  switch (action.type) {
+    case "FETCH_SUCCESS":
+      return { loading: false, data: action.payload, error: null };
+    case "FETCH_ERROR":
+      return { loading: false, data: [], error: "something went wrong" };
+    default:
+      state;
+  }
+};
+
+
 function QuizBank() {
-  const state = useHttpGet(Conf.basURL + "/quizbank");
   const [addquizbutton, setAddQuizButton] = useState(false);
   const history = useHistory();
-  const {t} = useTranslation();
+  const { t } = useTranslation();
+  const [state, dispatch] = useReducer(reducer, initialState);
+  const [reload, setReload] = useState(true);
+
+  useEffect(() => {
+    console.log("quiz_bank:", state);
+    axios
+      .get(Conf.basURL + "/quizbank")
+      .then((response) => {
+        dispatch({ type: "FETCH_SUCCESS", payload: response.data });
+      })
+      .catch((error) => {
+        dispatch({ type: "FETCH_ERROR" });
+      });
+  }, [reload]);
+
+  function delFromQuizshelf(quesId) {
+    console.log(quesId);
+    setReload(!reload);
+    axios
+      .delete(Conf.basURL + "/quizbank/" + quesId)
+      .then((res) => {
+        //console.log(res.status);
+        alert(JSON.stringify(res.data));
+      })
+      .catch((err) => {
+        //console.log(err);
+        alert(JSON.stringify(err));
+      });
+  }
+
   function addButtonStatus() {
     setAddQuizButton(!addquizbutton);
   }
@@ -44,11 +92,11 @@ function QuizBank() {
       <div className="vspace-0" />
       {state.loading ? (
         <div className="quiz-item-loading-container">
-          <Loading/>
+          <Loading />
         </div>
       ) : (
-        <div className="quiz-list-container">{mapItems(state.data)}</div>
-      )}
+          <div className="quiz-list-container">{mapItems(state.data, delFromQuizshelf)}</div>
+        )}
       {state.error ? state.error : null}
     </div>
   );
