@@ -1,4 +1,5 @@
 import React from "react";
+import imgUrlResolver from '../../utils/api';
 
 function Description(props) {
   return (
@@ -13,7 +14,7 @@ function Description(props) {
           )}
           {item.type == "image" && (
             <div>
-              <img src={item.data} width="300" />
+              <img src={imgUrlResolver(item.data)} width="300" />
               <br />
               <span>{item.caption}</span>
             </div>

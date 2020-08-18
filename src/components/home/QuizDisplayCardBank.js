@@ -3,7 +3,10 @@ import "../../styles/quizlist.css";
 import axios from "axios";
 import Conf from "../../config.json";
 import { useHistory } from "react-router-dom";
-function QuizDisplayCardBank(props) {
+import { useTranslation } from "react-i18next";
+
+function QuizDisplayCardBank(props) {  
+  const {t} = useTranslation();
   const [preview, setPreview] = useState(false);
   const [previewData, setPreviewData] = useState(null);
   const history = useHistory();
@@ -46,9 +49,9 @@ function QuizDisplayCardBank(props) {
           <div className="t4-3">{props.data.subTitle}</div>
           <div className="quiz-lang">{props.data.language}</div>
           <div className="quiz-shelf-del">
-            <button onClick={delFromQuizBank}>Delete</button>
-              <button onClick={() => history.push("/edit/" + props.data.id)}>
-                Edit
+  <button className="btn-round-1" onClick={delFromQuizBank}>{t("delete")}</button>
+              <button className="btn-round-1" onClick={() => history.push("/edit/" + props.data.id)}>
+                {t("edit")}
               </button>
               {preview ? (
                 previewData ? (
