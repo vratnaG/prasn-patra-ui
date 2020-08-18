@@ -34,7 +34,7 @@ export default () => {
         <img width="20px" height="20px" src="/favicon.svg" />
         </button>
         <div className="t4-2">प्रश्न पत्र</div>
-        <button onClick={() => setLanguage("en")}>
+        <button onClick={() => setLanguage("te")}>
           <i className="fa fa-language" />
         </button>
       </div>

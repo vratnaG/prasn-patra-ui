@@ -3,8 +3,10 @@ import "../../styles/quizlist.css";
 import axios from "axios";
 import Conf from "../../config.json";
 import { useHistory } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 function QuizDisplayCard(props) {
+  const {t} = useTranslation();
   const history = useHistory();
   function delFromQuizshelf() {
     console.log(props.data.id);
@@ -30,9 +32,9 @@ function QuizDisplayCard(props) {
           <div className="t4-3">{props.data.subTitle}</div>
           <div className="quiz-lang">{props.data.language}</div>
           <div className="quiz-shelf-del">
-            <button onClick={delFromQuizshelf}>Delete</button>
-            <button onClick={()=>history.push('/test/'+props.data.quizId)}>Take Test</button>
-            {props.data.completed && <button onClick={()=>history.push('/result/'+props.data.quizId)}>Reports</button>}
+  <button className="btn-round-1" onClick={delFromQuizshelf}>{t("delete")}</button>
+            <button className="btn-round-1" onClick={()=>history.push('/test/'+props.data.quizId)}>{t("take_test")}</button>
+  {props.data.completed && <button className="btn-round-1" onClick={()=>history.push('/result/'+props.data.quizId)}>{t("reports")}</button>}
           </div>
         </div>
       </div>

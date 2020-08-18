@@ -1,7 +1,10 @@
 import React, { useState } from "react";
 import TextArea from "./TextArea";
 import CONF from '../../config.json';
+import { useTranslation } from "react-i18next";
+
 function Attachment(props) {
+  const {t} = useTranslation();
   const [attachType, setAttachType] = useState("text");
   const [data, setData] = useState("text");
   const [caption, setCaption] = useState(null);
@@ -55,7 +58,7 @@ function Attachment(props) {
           onChange={(e) => setAttachType(e.target.value)}
           checked={attachType == "image"}
         />
-        <label for="image">Image</label>
+        <label for="image">{t("image")}</label>
 
         
           
@@ -72,7 +75,7 @@ function Attachment(props) {
         <div>
           <div className="display-t4-1">Or</div>
           <input type="file" id="q-logo-file" onChange={(evt)=>uploadFile(evt)}/>
-          <button className="btn-square-1"><label for="q-logo-file" >Upload</label></button>
+      <button className="btn-square-1"><label for="q-logo-file" >{t("upload")}</label></button>
           <input
             type="text"
             placeholder="caption"
@@ -82,7 +85,7 @@ function Attachment(props) {
         </div>
       )}
       <button className="btn-round-1 vspace-0" onClick={() => addAttch()}>
-        Add
+        {t("add")}
       </button>
     </div>
   );

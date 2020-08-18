@@ -2,6 +2,10 @@ import React from "react";
 import ReactDOM from "react-dom";
 import i18n from "i18next";
 import {initReactI18next } from "react-i18next";
+import en from "../localization/en.json"
+import hi from "../localization/hi.json"
+import te from "../localization/te.json"
+
 
 const initLang = (prefLang) =>{
     i18n
@@ -9,21 +13,14 @@ const initLang = (prefLang) =>{
     .init({
       resources: {
         en: {
-          translation: {
-            "quiz_bank": "Quiz Bank",
-            "quiz_shelf": "Quiz shelf",
-            "discover": "discover",
-            "create_quiz": "Create"
-          }
+          translation:en
         },
         hi: {
-            translation: {
-              "quiz_bank": "प्रश्न पत्र बैंक",
-              "quiz_shelf": "प्रश्न संग्रह",
-              "discover": "खोजे",
-              "create_quiz": "प्रश्न पत्र बनाएं"
-            }
-        }
+            translation:hi 
+        },
+        te:{
+          translation:te 
+      },
       },
       lng: prefLang,
       fallbackLng: "en",

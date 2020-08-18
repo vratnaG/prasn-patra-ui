@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { qcAddQuestion, qcDeleteQuestion } from "../Qcutils";
 import Description from "./Description";
+import { useTranslation } from "react-i18next";
 
 function QuestionList(props) {
   return (
@@ -35,6 +36,7 @@ function QuestionList(props) {
   );
 }
 function QcSection(props) {
+  const {t} = useTranslation();
   function back() {
     props.dispatch({
       nav: { page: "quiz", sectionId: "NA", questionId: "NA" },
@@ -62,6 +64,7 @@ function QcSection(props) {
   }
 
   function addQuestion(sectionId) {
+    const {t} = useTranslation();
     console.log("section", sectionId);
     props.dispatch({
       nav: {
@@ -91,7 +94,7 @@ function QcSection(props) {
         data={props.quizdata.quiz.sections[props.nav.sectionId].description}
       />
 
-      <div className="display-t4-1">Questions</div>
+  <div className="display-t4-1">{t("questions")}</div>
       <QuestionList
         data={props.quizdata.quiz.sections[props.nav.sectionId].questions}
         onEdit={editQuestion}
@@ -102,7 +105,7 @@ function QcSection(props) {
         className="btn-round-1"
         onClick={() => addQuestion(props.nav.sectionId)}
       >
-        Add Question
+        {t("add_question")}
       </button>
     </div>
   );

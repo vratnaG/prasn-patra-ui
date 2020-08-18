@@ -5,6 +5,7 @@ import "../../styles/popup.css";
 import "../../styles/qc.css";
 import Attachment from "./Attachment";
 import Evaluation from "./Evaluation";
+import { useTranslation } from "react-i18next";
 
 function OptionList(props) {
   return (
@@ -39,6 +40,7 @@ function OptionList(props) {
   );
 }
 function QcQuestion(props) {
+  const {t} = useTranslation();
   const questionType =
     props.quizdata.quiz.sections[props.nav.sectionId].questions[
       props.nav.questionId
@@ -168,7 +170,7 @@ function QcQuestion(props) {
         </button>
         <button>
           <span onClick={() => back()}> Section {props.nav.sectionId + 1}</span>{" "}
-          <i className="fa fa-angle-right" /> Question{" "}
+  <i className="fa fa-angle-right" /> {t("question")}{" "}
           {props.nav.questionId + 1}
         </button>
         <button
@@ -180,7 +182,7 @@ function QcQuestion(props) {
         </button>
       </div>
 
-      <div className="display-t4-1">Question Description</div>
+        <div className="display-t4-1">{t("question_description")}</div>
       <Description
         onUpdate={updateQuesDesc}
         data={
@@ -190,7 +192,7 @@ function QcQuestion(props) {
         }
       />
 
-      <div className="display-t4-1">Question Type</div>
+      <div className="display-t4-1">{t("question_type")}</div>
       <select
         className="btn-round-1"
         value={
@@ -200,13 +202,13 @@ function QcQuestion(props) {
         }
         onChange={(e) => updateType(e.target.value)}
       >
-        <option value="single-select-mcq">single-select-mcq</option>
-        <option value="multi-select-mcq">multi-select-mcq</option>
-        <option value="input-text">input-text</option>
-        <option value="input-number">input-number</option>
+        <option value="single-select-mcq">{t("single_select_mcq")}</option>
+        <option value="multi-select-mcq">{t("multi_select_mcq")}</option>
+        <option value="input-text">{t("input_text")}</option>
+        <option value="input-number">{t("input_number")}</option>
       </select>
 
-      <div className="display-t4-1">Options</div>
+      <div className="display-t4-1">{t("options")}</div>
       <OptionList
         data={
           props.quizdata.quiz.sections[props.nav.sectionId].questions[

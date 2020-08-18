@@ -4,6 +4,7 @@ import CONF from "../../config.json";
 import "../../styles/popup.css";
 import Popup from "reactjs-popup";
 import imgUrlResolver from '../../utils/api';
+import { useTranslation } from "react-i18next";
 
 const initialState = {
   id: null,
@@ -74,6 +75,7 @@ function EditLogoPopup(props) {
 }
 
 function QcPage() {
+  const {t} = useTranslation();
   let history = useHistory();
   const [quizdata, setQuizdata] = useState(initialState);
 
@@ -172,8 +174,8 @@ function QcPage() {
             value={quizdata.quiz.language}
             onChange={(e) => updateQuiz("language", e.target.value)}
           >
-            <option value="English">English</option>
-            <option value="Hindi">Hindi</option>
+            <option value="English">{t("english")}</option>
+          <option value="Hindi">{t("hindi")}</option>
           </select>
         </div>
 
@@ -181,7 +183,7 @@ function QcPage() {
 
         <button className="btn-square-1" onClick={() => quiz_init()}>
           <div className="t4-3">
-            Create <i className="fa fa-arrow-right" />
+            {t("create")} <i className="fa fa-arrow-right" />
           </div>
         </button>
       </div>

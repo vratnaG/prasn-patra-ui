@@ -7,6 +7,8 @@ import CONF from "../../config.json";
 import Loading from "../Loading";
 import { useHistory } from "react-router-dom";
 import Popup from "reactjs-popup";
+import { useTranslation } from "react-i18next";
+import imgUrlResolver from '../../utils/api';
 
 function EditLogo(props) {
   var logoUrl = CONF.defaultLogo;
@@ -78,6 +80,7 @@ function SectionList(props) {
 }
 
 function QcStart(props) {
+  const {t} = useTranslation();
   console.log("start", props.quizdata);
   const [logo, setLogo] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -139,7 +142,7 @@ function QcStart(props) {
           <i className="fa fa-chevron-left" />
         </button>
         <button className="btn-round-1" onClick={() => publish_init()}>
-          Publish
+          {t("publish")}
         </button>
       </div>
       <div className="top-body-1">
@@ -155,7 +158,7 @@ function QcStart(props) {
             {(close) => <EditLogo updateQuiz={updateQuiz} close={close} />}
           </Popup>
 
-          <img className="top-logo-1" src={props.quizdata.quiz.logo} />
+          <img className="top-logo-1" src={imgUrlResolver(props.quizdata.quiz.logo)} />
         </div>
         <div className="li-content-1">
           <div>
@@ -185,8 +188,8 @@ function QcStart(props) {
           value={props.quizdata.quiz.language}
           onChange={(e) => updateQuiz("language", e.target.value)}
         >
-          <option value="english">English</option>
-          <option value="hindi">Hindi</option>
+          <option value="english">{t("english")}</option>
+          <option value="hindi">{t("hindi")}</option>
         </select>
       </div>
       <div className="vspace-0" />
@@ -204,7 +207,7 @@ function QcStart(props) {
         <SectionList data={props.quizdata.quiz.sections} onEdit={editSection} />
         <div className="vspace-1" />
         <button className="btn-round-1" onClick={() => addSection()}>
-          Add Section
+          {t("add_section")}
         </button>
       </div>
     </div>

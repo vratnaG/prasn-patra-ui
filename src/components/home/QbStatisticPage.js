@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import QcPage from "../quiz_create/QcPage";
+import { useTranslation } from "react-i18next";
 
 function QbStatisticsPage() {
+  const {t} = useTranslation();
   const [createquiz, setCreateQuiz] = useState(false);
   const fullquiz = {
     id: null,
@@ -31,8 +33,8 @@ function QbStatisticsPage() {
         <QcPage data={fullquiz} />
       ) : (
         <div>
-          <button onClick={createQuiz}>create</button>
-          <button>edit</button>
+          <button onClick={createQuiz}>{t("create")}</button>
+          <button>{t("edit")}</button>
         </div>
       )}
     </div>
