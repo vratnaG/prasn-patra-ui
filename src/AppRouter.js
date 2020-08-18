@@ -13,6 +13,7 @@ import QtPage from "./components/quiz_test/QtPage";
 import TestResult from "./components/quiz_test/TestResult";
 import DiscoverPage from "./components/discover/DiscoverPage";
 import QuizDetailPage from "./components/discover/QuizDetailPage";
+import Language from "./components/Language";
 
 function BlogPost() {
   let { slug } = useParams();
@@ -34,6 +35,9 @@ function AppRouter() {
       <Switch>
         <Route exact path="/">
           <TabsView />
+        </Route>
+        <Route path="/language">
+          <Language/>
         </Route>
         <Route path="/discover/">
           <DiscoverPage/>

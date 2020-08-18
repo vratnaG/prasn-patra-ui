@@ -5,6 +5,7 @@ import QuizBank from "./QuizBank";
 import { useTranslation } from "react-i18next";
 import TranslationService from "../../services/TranslationService";
 import PpLogo from "../../assets/PpLogo";
+import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
 
 function setLanguage(lang) {
   TranslationService.initLang(lang);
@@ -26,7 +27,7 @@ const Panel = ({ children }) => {
 
 export default () => {
   const { t } = useTranslation();
-
+  const history = useHistory();
   return (
     <div>
       <div className="nav">
@@ -34,7 +35,7 @@ export default () => {
         <img width="20px" height="20px" src="/favicon.svg" />
         </button>
         <div className="t4-2">प्रश्न पत्र</div>
-        <button onClick={() => setLanguage("te")}>
+        <button onClick={() => history.push("/language")}>
           <i className="fa fa-language" />
         </button>
       </div>

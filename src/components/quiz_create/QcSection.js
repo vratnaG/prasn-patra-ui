@@ -64,7 +64,6 @@ function QcSection(props) {
   }
 
   function addQuestion(sectionId) {
-    const {t} = useTranslation();
     console.log("section", sectionId);
     props.dispatch({
       nav: {

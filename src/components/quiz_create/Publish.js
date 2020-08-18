@@ -11,8 +11,12 @@ function Publish(props) {
   }
 
   function updateInstruction(value) {
-    console.log(value);
+    console.log("value", value);
     props.setInstruction(value);
+    props.dispatch({
+      nav: props.nav,
+      quizdata: props.quizdata,
+    });
   }
 
   function updateTags(value) {

@@ -52,7 +52,7 @@ export function qcAddSection(quizdata) {
   const section = {
     id: quizdata.quiz.sections.length,
     description: {
-      text: "Section Title",
+      text: "",
       attachments: [],
     },
     questions: [],
@@ -71,7 +71,7 @@ export function qcAddQuestion(sectionId, quizdata) {
       attachments: [],
     },
     options: [],
-    answerDescription: { text: "answer description", attachments: [] },
+    answerDescription: { text: "", attachments: [] },
     evaluationScheme: {
       negMarkFraction: 0,
       partialScore: false,
@@ -87,7 +87,7 @@ export function qcAddOption(questionId, sectionId, quizdata) {
   console.log("qd-1", quizdata);
   const option = {
     id: quizdata.quiz.sections[sectionId].questions[questionId].options.length,
-    optionDescription: { text: "option description text", attachments: [] },
+    optionDescription: { text: "", attachments: [] },
     correctAnswer: "no",
     optionSpeech: null,
     answerDescription: [],
