@@ -75,10 +75,6 @@ function Publish(props) {
           value={new Date(props.quizdata.scheduledResult)}
         />
       </div>
-      <div className="vspace-1" />
-      <button className="btn-round-1" onClick={() => syncQuiz()}>
-        {props.quizdata.published ? "Publish" : "Save as draft"}
-      </button>
     </div>
   );
 }

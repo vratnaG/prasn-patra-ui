@@ -66,11 +66,11 @@ function ScoreCard(props) {
                 <button>Section {item.id}</button>
               </div>
 
-              <div className="tag-body-1">
+              <div className="flex-raster-1">
                 {item.questions.map((ques, j) => (
                   <div className="padding-1">
                     <div
-                      className={scoreClass(ques.id) + " li-avatar-1"}
+                      className={scoreClass(ques.id) + " square-round-1"}
                       onClick={() => showDetail(ques)}
                     >
                       Q {ques.id}

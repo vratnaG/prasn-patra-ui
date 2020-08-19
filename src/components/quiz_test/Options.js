@@ -4,15 +4,19 @@ import "../../styles/quiz.css";
 
 function Options(props) {
   function onselect(id) {
-    if (props.type == "single-select-mcq") {
-      if (!props.response[props.questionId]) {
-        props.saveResponse(props.questionId, [id]);
-        return;
-      }
-      if (props.response[props.questionId][0] == id) {
-        props.saveResponse(props.questionId, []);
+    if (!props.response[props.questionId] || props.type == "single-select-mcq") {
+      props.saveResponse(props.questionId, [id]);
+      return;
+    }
+    if (props.type == "multi-select-mcq") {
+      
+      if (props.response[props.questionId].includes(id)) {
+        const response = props.response[props.questionId].filter((item)=> item!=id)
+        props.saveResponse(props.questionId, response);
       } else {
-        props.saveResponse(props.questionId, [id]);
+        console.log("multi select type")
+        const response = [...props.response[props.questionId], id]
+        props.saveResponse(props.questionId, response);
       }
     }
   }
@@ -68,7 +72,7 @@ function Options(props) {
             <div
               className={
                 props.response[props.questionId] &&
-                props.response[props.questionId][0] == item.id
+                props.response[props.questionId].includes(item.id)
                   ? "active-1"
                   : "inactive-1"
               }

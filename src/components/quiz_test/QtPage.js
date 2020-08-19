@@ -6,12 +6,23 @@ import CONF from "../../config.json";
 import QtSection from "./QtSection";
 import QtQuestion from "./QtQuestion";
 import Explorer from "./Explorer";
+
+const initTimer = {
+  d: 0,
+  h: 0,
+  m: 0,
+  s: 0,
+  situation: "",
+};
 function QtPage() {
   const history = useHistory();
   const [instructions, setInstructions] = useState({
     text: "",
     attachments: [],
   });
+  const [isBackButtonClicked, setBackbuttonPress] = useState(false);
+
+  const [timer, setTimer] = useState(initTimer);
   const [quizdata, setQuizdata] = useState({ quiz: { sections: [] } });
   const [loading, setLoading] = useState(true);
   const [started, setStarted] = useState(false);
@@ -21,8 +32,9 @@ function QtPage() {
     questionId: 0,
   });
   const [response, setResponse] = useState({});
-
+  // var countDownTime = 0;
   let { quizId } = useParams();
+  var x;
 
   useEffect(() => {
     fetch(CONF.basURL + "/quizshelf/" + quizId)
@@ -36,10 +48,78 @@ function QtPage() {
         setInstructions(data);
       });
 
+    window.history.pushState(null, null, window.location.pathname);
+    window.addEventListener("popstate", onBackButtonEvent);
+
+    //logic for showing popup warning on page refresh
+    window.onbeforeunload = function () {
+      if (window.location.pathname.substring(0,6)=='/test/'){
+        setStarted("reload")
+        return "Are you sure"
+      }
+    };
     return () => {
-      console.log("cleanup");
+      if(started=="reload"){
+      submitQuiz()
+      }
+      window.removeEventListener("popstate", onBackButtonEvent);
     };
   }, []);
+  const onBackButtonEvent = (e) => {
+    e.preventDefault();
+    if (!isBackButtonClicked) {
+      if (window.confirm("Do you want to leave this test")) {
+        setBackbuttonPress(true);
+        history.push("/");
+      } else {
+        window.history.pushState(null, null, window.location.pathname);
+        setBackbuttonPress(false);
+      }
+    }
+  };
+  useEffect(() => {
+    if (!started || !quizdata.quiz.maxTimeSec) return;
+
+    const countDownTime =
+      new Date().getTime() + quizdata.quiz.maxTimeSec * 1000;
+    const intervalId = setInterval(() => startTimer(countDownTime), 1000);
+    x = intervalId;
+    console.log("interval id", intervalId);
+    return () => {
+      clearTimeout(intervalId);
+    };
+  }, [started]);
+
+  // Update the count down every 1 second
+  function startTimer(countDownTime) {
+    console.log("timer started");
+    var now = new Date().getTime();
+    // Find the distance between now and the count down date
+    var distance = countDownTime - now;
+
+    // Time calculations for days, hours, minutes and seconds
+    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    var hours = Math.floor(
+      (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+    );
+    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    const val = hours + ":" + minutes + ":" + seconds;
+
+    setTimer({
+      d: days,
+      h: hours,
+      m: minutes,
+      s: seconds,
+      situation: distance < 30000 ? "incorrect" : "un-attempted",
+    });
+    // If the count down is finished, write some text
+    if (distance < 0) {
+      clearInterval(x);
+      setTimer(initTimer);
+      submitQuiz();
+    }
+  }
   function submitQuiz() {
     fetch(CONF.basURL + "/quizbank/" + quizdata.id + "/evaluate", {
       method: "POST",
@@ -121,6 +201,7 @@ function QtPage() {
       questionId: questionId,
     });
   }
+
   return (
     <div>
       {loading ? (
@@ -130,7 +211,11 @@ function QtPage() {
           {started == false && (
             <QtInstruction data={instructions} start={setStarted} />
           )}
-
+          {started && (
+            <button className={"btn-round-1 float-right " + timer.situation}>
+              {timer.h + ":" + timer.m + ":" + timer.s}
+            </button>
+          )}
           {started && nav.page === "section" && (
             <QtSection
               id={nav.sectionId}

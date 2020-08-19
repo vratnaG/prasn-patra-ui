@@ -57,7 +57,7 @@ function SectionList(props) {
             </div>
           )}
           <div className="li-body-1">
-            <div className="li-avatar-1">
+            <div className="square-round-1">
               <span>{"S " + (index + 1)}</span>
             </div>
             <div className="li-content-1">

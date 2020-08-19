@@ -17,8 +17,8 @@ function OptionList(props) {
               <hr />
             </div>
           )}
-          <div className="li-body-1">
-            <div className="li-avatar-1">
+          <div className="li-body-1" onClick={() => props.onEdit(index)}>
+            <div className="square-round-1">
               <span>{"O " + (index + 1)}</span>
             </div>
             <div className="li-content-1">
@@ -40,7 +40,7 @@ function OptionList(props) {
   );
 }
 function QcQuestion(props) {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const questionType =
     props.quizdata.quiz.sections[props.nav.sectionId].questions[
       props.nav.questionId
@@ -170,10 +170,11 @@ function QcQuestion(props) {
         </button>
         <button>
           <span onClick={() => back()}> Section {props.nav.sectionId + 1}</span>{" "}
-  <i className="fa fa-angle-right" /> {t("question")}{" "}
+          <i className="fa fa-angle-right" /> {t("question")}{" "}
           {props.nav.questionId + 1}
         </button>
         <button
+          className="btn-circle-1" 
           onClick={() =>
             props.onDelete(props.nav.questionId, props.nav.sectionId)
           }
@@ -182,7 +183,7 @@ function QcQuestion(props) {
         </button>
       </div>
 
-        <div className="display-t4-1">{t("question_description")}</div>
+      <div className="display-t4-1">{t("question_description")}</div>
       <Description
         onUpdate={updateQuesDesc}
         data={

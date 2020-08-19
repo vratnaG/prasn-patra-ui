@@ -41,6 +41,12 @@ export default function QcOption(props) {
     ].options[props.nav.optionId].optionDescription = value;
     props.dispatch({ nav: props.nav, quizdata: props.quizdata });
   }
+
+  function backToSection(value) {
+    props.nav.page = "section"
+    props.dispatch({ nav: props.nav, quizdata: props.quizdata });
+  }
+
   return (
     <div disabled={true}>
       <div className="nav">
@@ -48,7 +54,7 @@ export default function QcOption(props) {
           <i className="fa fa-chevron-left" />
         </button>
         <button>
-          <span onClick={() => back()}> Section {props.nav.sectionId + 1}</span>
+          <span onClick={() => backToSection()}> Section {props.nav.sectionId + 1}</span>
           <i className="fa fa-angle-right" />{" "}
           <span onClick={() => back()}>
             Question {props.nav.questionId + 1}
@@ -57,6 +63,7 @@ export default function QcOption(props) {
         </button>
 
         <button
+          className="btn-circle-1" 
           onClick={() =>
             props.onDelete(props.nav.questionId, props.nav.sectionId)
           }

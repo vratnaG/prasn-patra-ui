@@ -6,7 +6,7 @@ import {
   useParams,
   useHistory,
 } from "react-router-dom";
-import ReduxPage from "./components/ReduxPage";
+import QcNavigator from "./components/quiz_create/QcNavigator";
 import QcPage from "./components/quiz_create/QcPage";
 import TabsView from "./components/home/TabsView";
 import QtPage from "./components/quiz_test/QtPage";
@@ -46,9 +46,9 @@ function AppRouter() {
           <QcPage />
         </Route>
         <Route path="/edit/:quizId">
-          <ReduxPage />
+          <QcNavigator/>
         </Route>
-        <Route path="/test/:quizId">
+        <Route path="/test/:quizId" >
           <QtPage/>
         </Route>
         <Route path="/feedback">

@@ -14,7 +14,7 @@ function QuestionList(props) {
             </div>
           )}
           <div className="li-body-1">
-            <div className="li-avatar-1">
+            <div className="square-round-1">
               <span>{"Q " + (index + 1)}</span>
             </div>
             <div className="li-content-1">
@@ -82,7 +82,7 @@ function QcSection(props) {
           <i className="fa fa-chevron-left" />
         </button>
         <button>Section {props.nav.sectionId + 1}</button>
-        <button onClick={() => props.onDelete(props.nav.sectionId)}>
+        <button className="btn-circle-1" onClick={() => props.onDelete(props.nav.sectionId)}>
           <i className="fa fa-trash" />
         </button>
       </div>

@@ -32,7 +32,7 @@ function QuizDisplayCardBank(props) {
     <div>
       <div className="li-body-1 quiz-display-card" id={props.data.id}>
         <div className="center-hv-1">
-          <img className="li-avatar-1" src={props.data.logo} alt="" />
+          <img className="square-round-1" src={props.data.logo} alt="" />
         </div>
 
         <div className="li-content-1">

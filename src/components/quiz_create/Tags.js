@@ -17,7 +17,7 @@ function Tags(props) {
     setTag("");
   }
   return (
-    <div className="tag-body-1">
+    <div className="flex-raster-1">
       {props.data.map((item, index) => (
         <div className="tag-item-1">
           <label>{item}</label>

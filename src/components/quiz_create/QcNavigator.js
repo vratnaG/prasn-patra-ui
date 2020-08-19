@@ -1,12 +1,12 @@
 import React, { useReducer, useState, useEffect } from "react";
-import QcStart from "./quiz_create/QcStart";
-import QcSection from "./quiz_create/QcSection";
-import QcQuestion from "./quiz_create/QcQuestion";
-import { qcDeleteQuestion, qcDeleteSection, qcDeleteOption } from "./Qcutils";
-import QcOption from "./quiz_create/QcOption";
-import Publish from "./quiz_create/Publish";
-import CONF from "../config.json";
-import Loading from "./Loading"
+import QcStart from "./QcStart";
+import QcSection from "./QcSection";
+import QcQuestion from "./QcQuestion";
+import { qcDeleteQuestion, qcDeleteSection, qcDeleteOption } from "../Qcutils";
+import QcOption from "./QcOption";
+import Publish from "./Publish";
+import CONF from "../../config.json";
+import Loading from "../Loading"
 import { useParams } from "react-router-dom";
 
 const initialState = {
@@ -54,7 +54,7 @@ const reducer = (state, action) => {
   //   }
 };
 
-function ReduxPage() {
+function QcNavigator() {
   
   const [state, dispatch] = useReducer(reducer, initialState);
   const [instruction, setInstruction] = useState(description);
@@ -189,8 +189,12 @@ function ReduxPage() {
           syncQuiz={syncQuiz}
         />
       )}
+      <div className="vspace-1" />
+      <button className="btn-round-1" onClick={() => syncQuiz()}>
+        {state.quizdata.published ? "Publish" : "Save as draft"}
+      </button>
     </div>
   );
 }
 
-export default ReduxPage;
+export default QcNavigator;

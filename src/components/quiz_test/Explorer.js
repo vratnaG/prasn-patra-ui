@@ -25,11 +25,11 @@ function Explorer(props) {
             <button>Section {item.id}</button>
           </div>
 
-          <div className="tag-body-1">
+          <div className="flex-raster-1">
             {item.questions.map((ques, j) => (
               <div className="padding-1">
                 <div
-                  className="li-avatar-1"
+                  className="square-round-1"
                   onClick={() => props.navigate("question", i, j)}
                 >
                   Q {ques.id}

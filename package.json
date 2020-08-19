@@ -31,6 +31,7 @@
     "jsonforms": "^1.4.4",
     "keycloak-js": "^10.0.2",
     "react": "^16.13.1",
+    "react-beforeunload": "^2.2.2",
     "react-datetime-picker": "^3.0.2",
     "react-dom": "^16.13.1",
     "react-i18next": "^11.7.0",
