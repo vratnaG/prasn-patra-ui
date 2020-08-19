@@ -4,11 +4,8 @@ import "../../styles/quiz.css";
 
 function Options(props) {
   function onselect(id) {
-    if (!props.response[props.questionId] || props.type == "single-select-mcq") {
-      props.saveResponse(props.questionId, [id]);
-      return;
-    }
-    if (props.type == "multi-select-mcq") {
+    
+    if (props.type == "multi-select-mcq" && props.response[props.questionId]) {
       
       if (props.response[props.questionId].includes(id)) {
         const response = props.response[props.questionId].filter((item)=> item!=id)
@@ -18,6 +15,8 @@ function Options(props) {
         const response = [...props.response[props.questionId], id]
         props.saveResponse(props.questionId, response);
       }
+    }else {
+      props.saveResponse(props.questionId, [id]);
     }
   }
   return (

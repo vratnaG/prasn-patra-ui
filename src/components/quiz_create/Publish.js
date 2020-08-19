@@ -3,12 +3,6 @@ import Description from "./Description";
 import Tags from "./Tags";
 import DateTimePicker from "react-datetime-picker";
 function Publish(props) {
-  function syncQuiz() {
-    const action = {
-      type: "upload",
-    };
-    props.syncQuiz(action, props.quizdata.id);
-  }
 
   function updateInstruction(value) {
     console.log("value", value);

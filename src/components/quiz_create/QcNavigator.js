@@ -190,7 +190,7 @@ function QcNavigator() {
         />
       )}
       <div className="vspace-1" />
-      <button className="btn-round-1" onClick={() => syncQuiz()}>
+      <button className="btn-round-1" onClick={() => syncQuiz({type: "upload"}, state.quizdata.id)}>
         {state.quizdata.published ? "Publish" : "Save as draft"}
       </button>
     </div>
