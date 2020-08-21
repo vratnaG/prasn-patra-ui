@@ -16,5 +16,6 @@ RUN echo $(ls -1 /app/dist)
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY keycloak.json /usr/share/nginx/html
 COPY favicon.svg /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
