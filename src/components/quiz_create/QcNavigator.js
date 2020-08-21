@@ -21,8 +21,8 @@ const initialState = {
       type: "quiz",
     language : "English",
     logo : "http://picsum.photos/150",
-    title : "Quiz Title",
-    subTitle : "Sub Title",
+    title : "",
+    subTitle : "",
     sections : []
     },
     published: false,
@@ -129,6 +129,7 @@ function QcNavigator() {
   nav.page = "section"
     dispatch({ nav: state.nav, quizdata: quizdata });
   }
+  
  function deleteOption(index){
   const quizdata = qcDeleteOption(
     index,
