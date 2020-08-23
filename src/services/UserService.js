@@ -1,44 +1,24 @@
-  
-import Keycloak from "keycloak-js";
-
-const _kc = new Keycloak('/keycloak.json');
-
-/**
- * Initializes Keycloak instance and calls the provided callback function if successfully authenticated.
- *
- * @param onAuthenticatedCallback
- */
-const initKeycloak = (onAuthenticatedCallback) => {
-  _kc.init()
-    .then((authenticated) => {
-      if (authenticated) {
-        onAuthenticatedCallback();
-      } else {
-        console.warn("not authenticated!");
-        doLogin();
-      }
-    })
-};
-
-const doLogin = _kc.login;
-
-const doLogout = _kc.logout;
-
-const getToken = () => _kc.token;
-
-const updateToken = (successCallback) => {
-  return _kc.updateToken(5)
-    .then(successCallback)
-    .catch(doLogin)
-};
-
-const getUsername = () => _kc.tokenParsed.preferred_username;
-
-export default {
-  initKeycloak,
-  doLogin,
-  doLogout,
-  getToken,
-  updateToken,
-  getUsername,
-}
+import uuid from 'uuid/v4';
+export var UserService = (function () {
+    var instance;
+ 
+    function createInstance() {
+        var userId = localStorage.getItem('pp-id');
+        if (!userId){
+            userId = uuid();
+            localStorage.setItem('pp-id', userId);
+            console.log("created user");
+        }  
+        return userId;
+    }
+ 
+    return {
+        getUserId: function () {
+            if (!instance) {
+                instance = createInstance();
+                console.log("created instance");
+            }
+            return instance.ppId;
+        }
+    };
+})();

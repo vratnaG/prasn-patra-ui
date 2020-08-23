@@ -5,6 +5,9 @@ import "../../styles/popup.css";
 import Popup from "reactjs-popup";
 import imgUrlResolver from '../../utils/api';
 import { useTranslation } from "react-i18next";
+import { useKeycloak } from "@react-keycloak/web";
+import Loading from "../Loading";
+import UserService from "../../services/UserService";
 
 const initialState = {
   id: null,
@@ -75,6 +78,8 @@ function EditLogoPopup(props) {
 }
 
 function QcPage() {
+  const [keycloak, initialized ] = useKeycloak()
+
   const { t } = useTranslation();
   let history = useHistory();
   const [quizdata, setQuizdata] = useState(initialState);
@@ -118,9 +123,23 @@ function QcPage() {
         console.log("instructions created: ", data);
       });
   }
-
+//  if(!initialized){
+//   UserService.initKeycloak()
+//  }
   return (
     <div>
+      {/* <div>
+        {!initialized }
+      <div>{`User is ${
+        !keycloak.authenticated ? 'NOT ' : ''
+      }authenticated`}</div>
+ 
+      {!!keycloak.authenticated && (
+        <button type="button" onClick={() => keycloak.logout()}>
+          Logout
+        </button>
+      )}
+    </div> */}
       <div className="nav">
         <button onClick={() => history.push("/")}>
           <i className="fa fa-chevron-left" />

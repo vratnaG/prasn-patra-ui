@@ -14,6 +14,31 @@ import TestResult from "./components/quiz_test/TestResult";
 import DiscoverPage from "./components/discover/DiscoverPage";
 import QuizDetailPage from "./components/discover/QuizDetailPage";
 import Language from "./components/Language";
+import Landing from "./components/onboarding/Landing";
+
+import KeycloakProvider, {
+  configureKeycloak,
+  PrivateRoute,
+  Login,
+  Logout,
+} from "react-router-keycloak";
+import Loading from "./components/Loading";
+import DemoPage from "./pages/DemoPage";
+
+const KEYCLOAK_URL =
+  "http://ec2-13-234-114-130.ap-south-1.compute.amazonaws.com";
+const KEYCLOAK_REALM = "Prasn-Patra";
+const KEYCLOAK_CLIENT_ID = "prasn-patra-ui-local";
+
+function handleRefresh(token) {
+  console.log(
+    "Called every time the token is refreshed so you can update it locally",
+    token
+  );
+}
+
+// Initialize a keycloak instance that will be used in every sub-components
+configureKeycloak(KEYCLOAK_URL, KEYCLOAK_REALM, KEYCLOAK_CLIENT_ID);
 
 function BlogPost() {
   let { slug } = useParams();
@@ -31,37 +56,50 @@ function BlogPost() {
 
 function AppRouter() {
   return (
-    <Router>
-      <Switch>
-        <Route exact path="/">
-          <TabsView />
-        </Route>
-        <Route path="/language">
-          <Language/>
-        </Route>
-        <Route path="/discover/">
-          <DiscoverPage/>
-        </Route>
-        <Route path="/create/">
-          <QcPage />
-        </Route>
-        <Route path="/edit/:quizId">
-          <QcNavigator/>
-        </Route>
-        <Route path="/test/:quizId" >
-          <QtPage/>
-        </Route>
-        <Route path="/feedback">
-          <TabsView/>
-        </Route>
-        <Route path="/result/:quizId">
-          <TestResult/>
-        </Route>
-        <Route path="/detail/:quizId">
-          <QuizDetailPage/>
-        </Route>
-      </Switch>
-    </Router>
+    <KeycloakProvider
+      loginPath="/login"
+      logoutPath="/logout"
+      onRefresh={handleRefresh}
+    >
+      <Router>
+        <Switch>
+        <Route path="/demopage">
+            <DemoPage/>
+          </Route>
+          <Route exact path="/landing" render={() => <Landing />} />
+          <Route
+            path="/login"
+            render={(props) => <Login redirectTo={props.path} {...props} ><Loading/></Login>}
+          />
+          <Route
+            path="/log-out"
+            render={(props) => <Logout redirectTo="/landing" {...props} ><Loading/></Logout>}
+          />
+          <Route path="/language">
+            <Language />
+          </Route>
+          <Route path="/discover/">
+            <DiscoverPage />
+          </Route>
+          <Route path="/test/:quizId">
+            <QtPage />
+          </Route>
+          <Route path="/detail/:quizId">
+            <QuizDetailPage />
+          </Route>
+          <PrivateRoute path="/private" component={()=><QcNavigator />}/>
+            
+          <PrivateRoute exact path="/" component={()=> <TabsView />}/>
+
+          <PrivateRoute path="/create/" component={()=>   <QcPage />}/>
+
+          <PrivateRoute path="/edit/:quizId" component={()=><QcNavigator />}/>
+        
+          <PrivateRoute path="/result/:quizId" component={()=><TestResult />}/>
+          
+        </Switch>
+      </Router>
+    </KeycloakProvider>
   );
 }
 

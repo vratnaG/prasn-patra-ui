@@ -19,20 +19,20 @@ const langs = [
     displayName: "తెలుగు",
   },
 ];
-function Language() {
+function Language(props) {
   const history = useHistory();
   function setLang(val) {
     TranslationService.initLang(val);
-    history.push("/");
+    props.loc? history.push(props.loc): history.push("/");
   }
   return (
     <div>
       <div className="display-t4-1">Language</div>
       <div className="flex-raster-1">
         {langs.map((item) => (
-          <div className="padding-1">
-            <div className="square-round-2">
-              <span onClick={() => setLang(item.code)}>
+          <div className="padding-1" >
+            <div className="square-round-2" onClick={() => setLang(item.code)}>
+              <span >
                 {item.displayName}
               </span>
             </div>
