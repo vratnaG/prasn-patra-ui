@@ -20,6 +20,7 @@ import KeycloakProvider, {
 import Loading from "../components/Loading";
 import DemoPage from "../pages/DemoPage";
 import ProfileWrap from "../components/ProfileWrap";
+import ProfilePage from "../pages/ProfilePage";
 
 export const UserContext = React.createContext();
 
@@ -45,7 +46,7 @@ const reducer = (state, action) => {
 
 function handleLogoutSuccess() {
   // clear user context
-  console.log("Logout Success", token);
+  console.log("Logout Success");
 }
 
 // Initialize a keycloak instance that will be used in every sub-components
@@ -90,7 +91,7 @@ function AppRouter() {
               <DemoPage />
             </Route>
 
-            <Route exact path="/intro" render={() => <IntroPage />} />
+            <Route exact path="/info" render={() => <IntroPage />} />
 
             <Route
               path="/login"
@@ -109,7 +110,7 @@ function AppRouter() {
               path="/log-out"
               render={(props) => (
                 <Logout
-                  redirectTo="/landing"
+                  redirectTo="/info"
                   {...props}
                   onSuccess={handleLogoutSuccess}
                 >
@@ -122,7 +123,7 @@ function AppRouter() {
               <Language />
             </Route>
 
-            <Route path="/discover/">
+            <Route path="/discover">
               <DiscoverPage />
             </Route>
 
@@ -145,7 +146,14 @@ function AppRouter() {
             />
 
             <PrivateRoute
-              path="/create/"
+              path="/profile"
+              component={() => (
+                  <ProfilePage />
+              )}
+            />
+
+            <PrivateRoute
+              path="/create"
               component={() => (
                 <ProfileWrap>
                   <QcPage />

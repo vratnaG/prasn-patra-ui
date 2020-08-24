@@ -5,6 +5,8 @@ import QuizBank from "../components/home/QuizBank";
 import { useTranslation } from "react-i18next";
 import TranslationService from "../services/TranslationService";
 import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
+import { UserContext } from "../routes";
+import { useContext } from "react";
 
 function setLanguage(lang) {
   TranslationService.initLang(lang);
@@ -25,17 +27,18 @@ const Panel = ({ children }) => {
 };
 
 export default () => {
+  const userProfile =  useContext(UserContext)
   const { t } = useTranslation();
   const history = useHistory();
   return (
     <div>
       <div className="nav">
-        <button onClick={() => setLanguage("hi")}>
+        <button onClick={() => history.push("/language")}>
         <img width="20px" height="20px" src="/favicon.svg" />
         </button>
         <div className="t4-2">प्रश्न पत्र</div>
-        <button onClick={() => history.push("/language")}>
-          <i className="fa fa-language" />
+        <button className="btn-round-1" onClick={() => history.push("/profile")}>
+         {userProfile.profile.profile.name}{" "}<i className="fa fa-user" />
         </button>
       </div>
       <Tabs className="tabs">

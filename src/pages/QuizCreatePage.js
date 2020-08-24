@@ -5,7 +5,6 @@ import "../styles/popup.css";
 import Popup from "reactjs-popup";
 import imgUrlResolver from '../utilities/api';
 import { useTranslation } from "react-i18next";
-import { useKeycloak } from "@react-keycloak/web";
 import { UserContext } from "../routes";
 
 const initialState = {
@@ -134,18 +133,6 @@ function QuizCreatePage() {
 //  }
   return (
     <div>
-      {/* <div>
-        {!initialized }
-      <div>{`User is ${
-        !keycloak.authenticated ? 'NOT ' : ''
-      }authenticated`}</div>
- 
-      {!!keycloak.authenticated && (
-        <button type="button" onClick={() => keycloak.logout()}>
-          Logout
-        </button>
-      )}
-    </div> */}
       <div className="nav">
         <button onClick={() => history.push("/")}>
           <i className="fa fa-chevron-left" />
