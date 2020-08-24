@@ -1,9 +1,11 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { useHistory, useParams } from "react-router";
-import CONF from "../../config.json";
-import Report from "../reports/Report";
-import Loading from "../Loading";
-function TestResult(props) {
+import CONF from "../config.json";
+import Report from "../components/reports/Report";
+import Loading from "../components/Loading";
+import { UserContext } from "../routes";
+function QuizReportPage() {
+  const userProfile = useContext(UserContext)
   const [result, setResult] = useState(null);
   const [quizdata, setQuizdata] = useState(null);
   const [reportCursor, setReportCursor] = useState(0);
@@ -11,13 +13,16 @@ function TestResult(props) {
   let { quizId } = useParams();
   const history = useHistory();
   useEffect(() => {
-    fetch(CONF.basURL + "/quizbank/" + quizId + "/evaluate")
+    const evalUrl = CONF.baseUrl +"user/"+userProfile.profile.profile.userId + "/quizbank/" + quizId + "/evaluate"
+    const quizUrl = CONF.baseUrl +"user/"+userProfile.profile.profile.userId + "/quizshelf/" + quizId
+    fetch(evalUrl)
       .then((response) => response.json())
       .then((data) => {
         setResult(data);
         setReportCursor(Math.max(data.length - 1, 0));
       });
-    fetch(CONF.basURL + "/quizbank/" + quizId)
+
+    fetch(quizUrl)
       .then((response) => response.json())
       .then((data) => {
         setQuizdata(data);
@@ -75,4 +80,4 @@ function TestResult(props) {
   );
 }
 
-export default TestResult;
+export default QuizReportPage;

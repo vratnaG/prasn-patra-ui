@@ -1,13 +1,13 @@
-import React, { useReducer, useState, useEffect } from "react";
-import QcStart from "./QcStart";
-import QcSection from "./QcSection";
-import QcQuestion from "./QcQuestion";
-import { qcDeleteQuestion, qcDeleteSection, qcDeleteOption } from "../Qcutils";
-import QcOption from "./QcOption";
-import Publish from "./Publish";
-import CONF from "../../config.json";
-import Loading from "../Loading"
+import React, { useReducer, useState, useEffect, useContext } from "react";
+import QcStart from "../components/quiz_create/QcStart";
+import QcSection from "../components/quiz_create/QcSection";
+import QcQuestion from "../components/quiz_create/QcQuestion";
+import { qcDeleteQuestion, qcDeleteSection, qcDeleteOption } from "../utilities/QuizCreateUtils";
+import QcOption from "../components/quiz_create/QcOption";
+import Publish from "../components/quiz_create/Publish";
+import CONF from "../config.json";
 import { useParams } from "react-router-dom";
+import { UserContext } from "../routes";
 
 const initialState = {
   nav: {
@@ -54,12 +54,11 @@ const reducer = (state, action) => {
   //   }
 };
 
-function QcNavigator() {
-  
+function QuizEditPage() {
+  const userProfile = useContext(UserContext);
   const [state, dispatch] = useReducer(reducer, initialState);
   const [instruction, setInstruction] = useState(description);
   const [tags, setTags] = useState({ tags: ["mcq"] });
-  const [loading, setloading] = useState(false);
   let { quizId } = useParams();
 
 
@@ -75,23 +74,27 @@ function QcNavigator() {
 
   function syncQuiz(action, id, nav=state.nav) {
     console.log("syncing.....");
+    const baseUrl = CONF.baseUrl +"user/"+userProfile.profile.profile.userId
+    const quizUrl = baseUrl + "/quizbank/" + id
+    const instrUrl = baseUrl + "/quizbank/" + id + "/instructions"
+    const tagUrl = baseUrl + "/quizbank/" + id + "/tags"
 
     if (action.type == "upload") {
-      fetch(CONF.basURL + "/quizbank/" + id, {
+      fetch(quizUrl, {
         method: "PUT",
         body: JSON.stringify(state.quizdata),
       })
         .then((response) => response.json())
         .then((data) => console.log("synced: ", data));
 
-      fetch(CONF.basURL + "/quizbank/" + id + "/instructions", {
+      fetch(instrUrl, {
         method: "PUT",
         body: JSON.stringify(instruction),
       })
         .then((response) => response.json())
         .then((data) => console.log("synced: ", data));
 
-      fetch(CONF.basURL + "/quizbank/" + id + "/tags", {
+      fetch(tagUrl, {
         method: "PUT",
         body: JSON.stringify(tags),
       })
@@ -100,13 +103,13 @@ function QcNavigator() {
     }
 
     if (action.type === "download") {
-      fetch(CONF.basURL + "/quizbank/" + id + "/instructions")
+      fetch(instrUrl)
         .then((response) => response.json())
         .then((data) => setInstruction(data));
-      fetch(CONF.basURL + "/quizbank/" + id + "/tags")
+      fetch(tagUrl)
         .then((response) => response.json())
         .then((data) => setTags(data));
-      fetch(CONF.basURL + "/quizbank/" + id)
+      fetch(quizUrl)
         .then((response) => response.json())
         .then((data) => dispatch({ nav: nav, quizdata: data })); 
     }
@@ -198,4 +201,4 @@ function QcNavigator() {
   );
 }
 
-export default QcNavigator;
+export default QuizEditPage;

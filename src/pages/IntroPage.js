@@ -1,7 +1,7 @@
 import React from "react";
-import Language from "../Language";
+import Language from "./LanguagePage";
 
-function Landing() {
+function IntroPage() {
   return (
     <div>
       <div>
@@ -20,4 +20,4 @@ function Landing() {
   );
 }
 
-export default Landing;
+export default IntroPage;

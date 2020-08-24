@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { qcAddQuestion, qcDeleteQuestion } from "../Qcutils";
+import { qcAddQuestion, qcDeleteQuestion } from "../../utilities/QuizCreateUtils";
 import Description from "./Description";
 import { useTranslation } from "react-i18next";
 

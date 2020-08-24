@@ -1,11 +1,13 @@
-import React, { useState, useEffect, useReducer } from "react";
+import React, { useState, useEffect, useReducer, useContext } from "react";
 import { useHistory } from "react-router-dom";
 import QuizDisplayCardBank from "./QuizDisplayCardBank";
 import "../../styles/quizlist.css";
-import Conf from "../../config.json";
+import CONF from "../../config.json";
 import Loading from "../Loading";
 import { useTranslation } from "react-i18next";
 import axios from "axios"
+import {UserContext} from '../../routes';
+
 // import QuizFullBody from "./QuizFullBody";
 
 function mapItems(data, delFromQuizshelf) {
@@ -41,6 +43,7 @@ const reducer = (state, action) => {
 
 
 function QuizBank() {
+  const userProfile = useContext(UserContext)
   const [addquizbutton, setAddQuizButton] = useState(false);
   const history = useHistory();
   const { t } = useTranslation();
@@ -49,8 +52,10 @@ function QuizBank() {
 
   useEffect(() => {
     console.log("quiz_bank:", state);
+    const bankUrl = CONF.baseUrl +"user/"+ userProfile.profile.profile.userId + "/quizbank"
+
     axios
-      .get(Conf.basURL + "/quizbank")
+      .get(bankUrl)
       .then((response) => {
         dispatch({ type: "FETCH_SUCCESS", payload: response.data });
       })
@@ -60,13 +65,16 @@ function QuizBank() {
   }, [reload]);
 
   function delFromQuizshelf(quesId) {
-    console.log(quesId);
-    setReload(!reload);
+
+    if (!confirm("Are you sure you want to delete \n"+quesId)) return;
+
+    const bankUrl = CONF.baseUrl +"user/"+ userProfile.profile.profile.userId + "/quizbank/"+ quesId
     axios
-      .delete(Conf.basURL + "/quizbank/" + quesId)
+      .delete(bankUrl)
       .then((res) => {
+        setReload(!reload);
         //console.log(res.status);
-        alert(JSON.stringify(res.data));
+        // alert(JSON.stringify(res.data));
       })
       .catch((err) => {
         //console.log(err);

@@ -3,7 +3,7 @@ import "../../styles/popup.css";
 import Attachment from "./Attachment";
 import TextArea from "./TextArea";
 import Popup from "reactjs-popup";
-import imgUrlResolver from '../../utils/api';
+import imgUrlResolver from '../../utilities/api';
 function AttachmentList(props) {
   return props.data.map((item, index) => (
     <div>

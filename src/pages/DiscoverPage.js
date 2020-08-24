@@ -1,15 +1,17 @@
-import react, { useState, useEffect } from "react";
-import "../../styles/search_bar.css";
-import SearchResult from "./SearchResult";
+import react, { useState, useEffect, useContext } from "react";
+import SearchResult from "../components/discover/SearchResult";
 import axios from "axios";
-import Conf from "../../config.json";
+import CONF from "../config.json";
 import { useHistory } from "react-router";
+import { UserContext } from "../routes";
 
 function DiscoverPage() {
+  const userProfile = useContext(UserContext)
   const [searchText, setSearchText] = useState("");
   const [searchResult, setSearchResult] = useState([]);
   const [skip, setSkip] = useState(0);
   const history = useHistory();
+
   useEffect(() => {
     console.debug("updated search bar");
     if (skip) {
@@ -23,8 +25,9 @@ function DiscoverPage() {
   function getSearchResult() {
     console.log(searchText);
     console.log(skip);
+    const discUrl = `${CONF.baseUrl}user/${userProfile.profile.profile.userId}/quizsearch?q=${searchText}&limit=5&skip=${skip}`
     axios
-      .get(`${Conf.basURL}/quizsearch?q=${searchText}&limit=5&skip=${skip}`)
+      .get(discUrl)
       .then((res) => {
         console.log(res.data);
         setSearchResult([...searchResult, ...res.data]);

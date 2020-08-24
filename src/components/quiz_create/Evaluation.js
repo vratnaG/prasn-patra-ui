@@ -1,5 +1,5 @@
 import React from "react";
-import { qcState } from "../Qcutils";
+import { qcState } from "../../utilities/QuizCreateUtils";
 
 function Evaluation(props) {
   const maxScore =

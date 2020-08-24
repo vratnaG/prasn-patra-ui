@@ -2,13 +2,13 @@ import React, { useState } from "react";
 import "../../styles/qcstartpage.css";
 import "../../styles/popup.css";
 import "../../styles/qc.css";
-import { qcAddSection } from "../Qcutils";
+import { qcAddSection } from "../../utilities/QuizCreateUtils";
 import CONF from "../../config.json";
 import Loading from "../Loading";
 import { useHistory } from "react-router-dom";
 import Popup from "reactjs-popup";
 import { useTranslation } from "react-i18next";
-import imgUrlResolver from '../../utils/api';
+import imgUrlResolver from '../../utilities/api';
 
 function EditLogo(props) {
   var logoUrl = CONF.defaultLogo;
@@ -198,7 +198,7 @@ function QcStart(props) {
 
         <input
           type="number"
-          value={props.quizdata.quiz.maxTimeSec}
+          value={props.quizdata.quiz.maxTimeSec? props.quizdata.quiz.maxTimeSec:0}
           onChange={(e) => updateQuiz("maxTimeSec", e.target.value)}
         />
       </div>

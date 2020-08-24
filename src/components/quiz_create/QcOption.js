@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { qcState } from "../Qcutils";
+import { qcState } from "../../utilities/QuizCreateUtils";
 import Description from "./Description";
 import Attachment from "./Attachment";
 

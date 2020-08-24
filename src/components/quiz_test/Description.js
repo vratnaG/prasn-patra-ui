@@ -1,5 +1,5 @@
 import React from "react";
-import imgUrlResolver from '../../utils/api';
+import imgUrlResolver from '../../utilities/api';
 
 function Description(props) {
   return (

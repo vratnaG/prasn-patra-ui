@@ -1,21 +1,57 @@
-import React from 'react';
-import { useKeycloak } from '@react-keycloak/web';
-import AuthrizedElement from '../components/AuthrizedElement';
+import { Tabs, useTabState, usePanelState } from "../utilities/tabView";
+import "../styles/tab.css";
+import QuizShelf from "../components/home/QuizShelf";
+import QuizBank from "../components/home/QuizBank";
+import { useTranslation } from "react-i18next";
+import TranslationService from "../services/TranslationService";
+import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
 
-const HomePage = () => {
-  const [keycloak, initialized] = useKeycloak();
+function setLanguage(lang) {
+  TranslationService.initLang(lang);
+}
+const Tab = ({ children }) => {
+  const { isActive, onClick } = useTabState();
+  // const isActive = usePanelState();
+  return (
+    <button onClick={onClick} className={isActive ? "btn active" : "btn"}>
+      {children}
+    </button>
+  );
+};
 
+const Panel = ({ children }) => {
+  const isActive = usePanelState();
+  return isActive ? <div>{children}</div> : null;
+};
+
+export default () => {
+  const { t } = useTranslation();
+  const history = useHistory();
   return (
     <div>
-      <h1>Home Page</h1>
-       
-      <strong>Anyone can access this page</strong>
-
-      {initialized ?
-        keycloak.authenticated && <pre >{JSON.stringify(keycloak, undefined, 2)}</pre>
-        : <h2>keycloak initializing ....!!!!</h2>
-      }
+      <div className="nav">
+        <button onClick={() => setLanguage("hi")}>
+        <img width="20px" height="20px" src="/favicon.svg" />
+        </button>
+        <div className="t4-2">प्रश्न पत्र</div>
+        <button onClick={() => history.push("/language")}>
+          <i className="fa fa-language" />
+        </button>
+      </div>
+      <Tabs className="tabs">
+        <div className="tab-buttons">
+          <Tab>{t("quiz_shelf")}</Tab>
+          <Tab>{t("quiz_bank")}</Tab>
+        </div>
+        <div className="tab-content ">
+          <Panel>
+            <QuizShelf />
+          </Panel>
+          <Panel>
+            <QuizBank />
+          </Panel>
+        </div>
+      </Tabs>
     </div>
-  )
-}
-export default HomePage
+  );
+};

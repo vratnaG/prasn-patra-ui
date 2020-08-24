@@ -1,13 +1,12 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { useHistory } from "react-router-dom";
-import CONF from "../../config.json";
-import "../../styles/popup.css";
+import CONF from "../config.json";
+import "../styles/popup.css";
 import Popup from "reactjs-popup";
-import imgUrlResolver from '../../utils/api';
+import imgUrlResolver from '../utilities/api';
 import { useTranslation } from "react-i18next";
 import { useKeycloak } from "@react-keycloak/web";
-import Loading from "../Loading";
-import UserService from "../../services/UserService";
+import { UserContext } from "../routes";
 
 const initialState = {
   id: null,
@@ -77,11 +76,11 @@ function EditLogoPopup(props) {
   );
 }
 
-function QcPage() {
-  const [keycloak, initialized ] = useKeycloak()
-
+function QuizCreatePage() {
+  const userProfile =  useContext(UserContext)
   const { t } = useTranslation();
-  let history = useHistory();
+  const history = useHistory();
+
   const [quizdata, setQuizdata] = useState(initialState);
 
   function updateQuiz(attr, value) {
@@ -92,7 +91,8 @@ function QcPage() {
   }
 
   function quiz_init() {
-    fetch(CONF.basURL + "/quizbank", {
+    const bankUrl = CONF.baseUrl + "user/"+userProfile.profile.profile.userId + "/quizbank"
+    fetch(bankUrl, {
       method: "POST",
       body: JSON.stringify(quizdata),
     })
@@ -104,8 +104,14 @@ function QcPage() {
       });
   }
   function init_instr(id) {
-    console.log("inst");
-    fetch(CONF.basURL + "/quizbank/" + id + "/tags", {
+    
+    const tagUrl = CONF.baseUrl + "user/"+userProfile.profile.profile.userId + 
+      "/quizbank/" + id + "/tags"
+    
+    const instrUrl = CONF.baseUrl + "user/"+userProfile.profile.profile.userId + 
+      "/quizbank/" + id + "/instructions"
+
+    fetch(tagUrl, {
       method: "POST",
       body: JSON.stringify({ tags: [] }),
     })
@@ -114,7 +120,7 @@ function QcPage() {
         console.log("tags created: ", data);
       });
 
-    fetch(CONF.basURL + "/quizbank/" + id + "/instructions", {
+    fetch(instrUrl, {
       method: "POST",
       body: JSON.stringify(description),
     })
@@ -210,4 +216,4 @@ function QcPage() {
   );
 }
 
-export default QcPage;
+export default QuizCreatePage;

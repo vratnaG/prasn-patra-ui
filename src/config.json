@@ -1,7 +1,10 @@
 {
-    "basURL" : "http://35.154.187.253:8001/user/anand.ratna",
-    "basURLaws" : "http://35.154.187.253:8001/user/anand.ratna",
+    "baseUrl": "http://localhost:8001/",
+    "basURL": "http://35.154.187.253:8001/user/anand.ratna",
+    "basURLaws": "http://35.154.187.253:8001/user/anand.ratna",
     "defaultLogo": "http://picsum.photos/100",
-    "imgBaseURL": "http://35.154.187.253:8001/imagestore/"
-
+    "imgBaseURL": "http://35.154.187.253:8001/imagestore/",
+    "KEYCLOAK_URL": "http://ec2-13-234-114-130.ap-south-1.compute.amazonaws.com",
+    "KEYCLOAK_REALM": "Prasn-Patra",
+    "KEYCLOAK_CLIENT_ID": "prasn-patra-ui-local"
 }

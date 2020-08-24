@@ -1,23 +1,28 @@
-import React, { useState } from "react";
+import React, { useState , useContext} from "react";
 import "../../styles/search_display_card.css";
 import axios from "axios";
-import Conf from "../../config.json";
+import CONF from "../../config.json";
 import { useHistory } from "react-router";
+import {UserContext} from '../../routes';
 
 function SearchDisplayCard(props) {
+  const userProfile = useContext(UserContext)
   const [infoactive, setInfoActive] = useState(false);
   const onClick = () => history.push("detail/"+props.data.id);
   const onClickPop = () => setInfoActive(false);
   const history = useHistory();
+
   function addToQuizshelf() {
     //console.log(props.data.id);
+    const shelfUrl = CONF.baseUrl +"user/"+ userProfile.profile.profile.userId + "/quizshelf"
+
     axios
-      .post(`${Conf.basURL}/quizshelf`, {
+      .post(shelfUrl, {
         quizId: props.data.id,
       })
       .then((res) => {
         //console.log(res.status);
-        alert(JSON.stringify(res.data));
+        alert("Added\n"+res.data.title)
       })
       .catch((err) => {
         //console.log(err);

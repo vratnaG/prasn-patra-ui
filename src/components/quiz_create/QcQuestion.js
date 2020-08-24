@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { qcAddOption, qcState } from "../Qcutils";
+import { qcAddOption, qcState } from "../../utilities/QuizCreateUtils";
 import Description from "./Description";
 import "../../styles/popup.css";
 import "../../styles/qc.css";

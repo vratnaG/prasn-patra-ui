@@ -1,20 +1,24 @@
-import React, { useState, useEffect } from "react";
-import Loading from "../Loading";
-import QtInstruction from "./QtInstruction";
+import React, { useState, useEffect, useContext } from "react";
+import Loading from "../components/Loading";
+import QtInstruction from "../components/quiz_test/QtInstruction";
 import { useParams, useHistory } from "react-router";
-import CONF from "../../config.json";
-import QtSection from "./QtSection";
-import QtQuestion from "./QtQuestion";
-import Explorer from "./Explorer";
+import CONF from "../config.json";
+import QtSection from "../components/quiz_test/QtSection";
+import QtQuestion from "../components/quiz_test/QtQuestion";
+import Explorer from "../components/quiz_test/Explorer";
+import { UserContext } from "../routes";
 
 const initTimer = {
   d: 0,
   h: 0,
   m: 0,
   s: 0,
-  situation: "",
+  flag: "",
 };
-function QtPage() {
+
+
+function QuizTestPage() {
+  const userProfile = useContext(UserContext)
   const history = useHistory();
   const [instructions, setInstructions] = useState({
     text: "",
@@ -37,12 +41,16 @@ function QtPage() {
   var x;
 
   useEffect(() => {
-    fetch(CONF.basURL + "/quizshelf/" + quizId)
+    const quizUrl = CONF.baseUrl+"user/"+ userProfile.profile.profile.userId + "/quizshelf/" + quizId 
+    const instrUrl = CONF.baseUrl+"user/"+ userProfile.profile.profile.userId + "/quizbank/" + quizId + "/instructions"
+    
+    fetch(quizUrl)
       .then((response) => response.json())
       .then((data) => {
         setQuizdata(data), setLoading(false);
       });
-    fetch(CONF.basURL + "/quizbank/" + quizId + "/instructions")
+
+    fetch(instrUrl)
       .then((response) => response.json())
       .then((data) => {
         setInstructions(data);
@@ -58,6 +66,7 @@ function QtPage() {
         return "Are you sure"
       }
     };
+
     return () => {
       if(started=="reload"){
       submitQuiz()
@@ -111,7 +120,7 @@ function QtPage() {
       h: hours,
       m: minutes,
       s: seconds,
-      situation: distance < 30000 ? "incorrect" : "un-attempted",
+      flag: distance < 30000 ? "incorrect" : "un-attempted",
     });
     // If the count down is finished, write some text
     if (distance < 0) {
@@ -121,7 +130,8 @@ function QtPage() {
     }
   }
   function submitQuiz() {
-    fetch(CONF.basURL + "/quizbank/" + quizdata.id + "/evaluate", {
+    const evalUrl = CONF.baseUrl +"user/"+userProfile.profile.profile.userId + "/quizbank/" + quizdata.id + "/evaluate"
+    fetch(evalUrl, {
       method: "POST",
       body: JSON.stringify(response),
     })
@@ -212,7 +222,7 @@ function QtPage() {
             <QtInstruction data={instructions} start={setStarted} />
           )}
           {started && (
-            <button className={"btn-round-1 float-right " + timer.situation}>
+            <button className={"btn-round-1 float-right " + timer.flag}>
               {timer.h + ":" + timer.m + ":" + timer.s}
             </button>
           )}
@@ -260,4 +270,4 @@ function QtPage() {
   );
 }
 
-export default QtPage;
+export default QuizTestPage;

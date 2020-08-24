@@ -1,11 +1,12 @@
-import React, { useEffect, useReducer, useState } from "react";
+import React, { useEffect, useReducer, useState, useContext } from "react";
 import QuizDisplayCardShelf from "./QuizDisplayCardShelf";
 import "../../styles/quizlist.css";
-import Conf from "../../config.json";
+import CONF from "../../config.json";
 import { useHistory } from "react-router";
 import Loading from "../Loading";
 import { useTranslation } from "react-i18next";
 import axios from "axios";
+import {UserContext} from '../../routes';
 
 function QuizListContainer(props) {
   //console.log("del", props.data);
@@ -38,7 +39,7 @@ const reducer = (state, action) => {
 };
 
 function QuizShelf() {
-  //const state = useHttpGet(Conf.basURL + "/quizshelf/");
+  const userProfile = useContext(UserContext)
   const history = useHistory();
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(reducer, initialState);
@@ -46,8 +47,9 @@ function QuizShelf() {
 
   useEffect(() => {
     console.log("quiz_shelf:", state);
+    const shelfUrl = CONF.baseUrl +"user/"+ userProfile.profile.profile.userId + "/quizshelf/"
     axios
-      .get(Conf.basURL + "/quizshelf/")
+      .get(shelfUrl)
       .then((response) => {
         dispatch({ type: "FETCH_SUCCESS", payload: response.data });
       })
@@ -57,13 +59,16 @@ function QuizShelf() {
   }, [reload]);
 
   function delFromQuizshelf(quesId) {
-    console.log(quesId);
-    setReload(!reload);
+
+    if (!confirm("Are you sure you want to delete \n"+quesId)) return;
+
+    const shelfUrl = CONF.baseUrl +"user/"+ userProfile.profile.profile.userId + "/quizshelf/" + quesId
     axios
-      .delete(Conf.basURL + "/quizshelf/" + quesId)
+      .delete(shelfUrl)
       .then((res) => {
         //console.log(res.status);
-        alert(JSON.stringify(res.data));
+        setReload(!reload);
+        // alert(JSON.stringify(res.data));
       })
       .catch((err) => {
         //console.log(err);

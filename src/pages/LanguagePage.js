@@ -19,7 +19,7 @@ const langs = [
     displayName: "తెలుగు",
   },
 ];
-function Language(props) {
+function LanguagePage(props) {
   const history = useHistory();
   function setLang(val) {
     TranslationService.initLang(val);
@@ -43,4 +43,4 @@ function Language(props) {
   );
 }
 
-export default Language;
+export default LanguagePage;
