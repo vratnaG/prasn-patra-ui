@@ -2,9 +2,9 @@ import React, { useReducer } from "react";
 import CONF from "../config.json";
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
 import QcNavigator from "../pages/QuizEditPage";
-import QcPage from "../pages/QuizCreatePage";
+import QuizCreatePage from "../pages/QuizCreatePage";
 import TabsView from "../pages/HomePage";
-import QtPage from "../pages/QuizTestPage";
+import QuizTestPage from "../pages/QuizTestPage";
 import TestResult from "../pages/QuizReportPage";
 import DiscoverPage from "../pages/DiscoverPage";
 import QuizDetailPage from "../components/discover/QuizDetailPage";
@@ -21,6 +21,8 @@ import Loading from "../components/Loading";
 import DemoPage from "../pages/DemoPage";
 import ProfileWrap from "../components/ProfileWrap";
 import ProfilePage from "../pages/ProfilePage";
+import QuizKeyPage from "../pages/QuizKeyRequired";
+import { ToastProvider } from "react-toast-notifications";
 
 export const UserContext = React.createContext();
 
@@ -43,12 +45,6 @@ const reducer = (state, action) => {
 };
 
 
-
-function handleLogoutSuccess() {
-  // clear user context
-  console.log("Logout Success");
-}
-
 // Initialize a keycloak instance that will be used in every sub-components
 configureKeycloak(
   CONF.KEYCLOAK_URL,
@@ -65,123 +61,143 @@ function AppRouter() {
       token
     );
   }
-  
-  function handleLoginSuccess(token) {
-    console.log("Login Success", token);
-  
+
+   function handleLoginSuccess(token) {
     const username = JSON.parse(atob(token.split(".")[1])).preferred_username;
     console.log("username: ", username);
-    dispatch({type:"username", data: username})
-  
+    // sessionStorage.setItem("username", "guest")
+    const _profile =  localStorage.getItem(username)
+    console.log("_profile: ", _profile);
+    const profile = _profile ? JSON.parse(_profile): null
+    dispatch({ type: "username", data: username });
+    profile ? dispatch({ type: "profile", data: profile }): null
+    console.log("Login Success", token);
+
   }
 
+  function handleLogoutSuccess() {
+    // clear user context
+    console.log("clearing local storage", user);
+    localStorage.removeItem(user.username)
+    console.log("Logout Success");
+  }
+  
 
   return (
-    <KeycloakProvider
-      loginPath="/login"
-      logoutPath="/logout"
-      onRefresh={handleRefresh}
-    >
-      <UserContext.Provider
-        value={{ profile: user, profileDispatch: dispatch }}
+    <ToastProvider autoDismissTimeout={2000}>
+      <KeycloakProvider
+        loginPath="/login"
+        logoutPath="/logout"
+        onRefresh={handleRefresh}
       >
-        <Router>
-          <Switch>
-            <Route path="/demopage">
-              <DemoPage />
-            </Route>
+        <UserContext.Provider
+          value={{ profile: user, profileDispatch: dispatch }}
+        >
+          <Router>
+            <Switch>
+              <Route path="/demopage">
+                <DemoPage />
+              </Route>
 
-            <Route exact path="/info" render={() => <IntroPage />} />
+              <Route exact path="/info" render={() => <IntroPage />} />
 
-            <Route
-              path="/login"
-              render={(props) => (
-                <Login
-                  redirectTo={props.path}
-                  {...props}
-                  onSuccess={handleLoginSuccess}
-                >
-                  <Loading />
-                </Login>
-              )}
-            />
+              <Route
+                path="/login"
+                render={(props) => (
+                  <Login
+                    redirectTo={props.path}
+                    {...props}
+                    onSuccess={handleLoginSuccess}
+                  >
+                    <Loading />
+                  </Login>
+                )}
+              />
 
-            <Route
-              path="/log-out"
-              render={(props) => (
-                <Logout
-                  redirectTo="/info"
-                  {...props}
-                  onSuccess={handleLogoutSuccess}
-                >
-                  <Loading />
-                </Logout>
-              )}
-            />
+              <Route
+                path="/log-out"
+                render={(props) => (
+                  <Logout
+                    redirectTo="/info"
+                    {...props}
+                    onSuccess={handleLogoutSuccess}
+                  >
+                    <Loading />
+                  </Logout>
+                )}
+              />
 
-            <Route path="/language">
-              <Language />
-            </Route>
+              <Route path="/language">
+                <Language />
+              </Route>
 
-            <Route path="/discover">
-              <DiscoverPage />
-            </Route>
-
-            <Route path="/test/:quizId">
-              <QtPage />
-            </Route>
-
-            <Route path="/detail/:quizId">
-              <QuizDetailPage />
-            </Route>
-
-            <PrivateRoute
-              exact
-              path="/"
-              component={() => (
+              <Route path="/discover">
                 <ProfileWrap>
-                  <TabsView />
+                  <DiscoverPage />
                 </ProfileWrap>
-              )}
-            />
+              </Route>
 
-            <PrivateRoute
-              path="/profile"
-              component={() => (
-                  <ProfilePage />
-              )}
-            />
+              <Route path="/detail/:quizId">
+                <QuizDetailPage />
+              </Route>
 
-            <PrivateRoute
-              path="/create"
-              component={() => (
-                <ProfileWrap>
-                  <QcPage />
-                </ProfileWrap>
-              )}
-            />
+              <PrivateRoute
+                exact
+                path="/test/:quizId"
+                component={() => (
+                  <ProfileWrap>
+                    <QuizTestPage />
+                  </ProfileWrap>
+                )}
+              />
+              <PrivateRoute
+                exact
+                path="/"
+                component={() => (
+                  <ProfileWrap>
+                    <TabsView />
+                  </ProfileWrap>
+                )}
+              />
 
-            <PrivateRoute
-              path="/edit/:quizId"
-              component={() => (
-                <ProfileWrap>
-                  <QcNavigator />
-                </ProfileWrap>
-              )}
-            />
+              <PrivateRoute
+                exact
+                path="/key/:quizId"
+                component={() => <QuizKeyPage />}
+              />
+              <PrivateRoute path="/profile" component={() => <ProfilePage />} />
 
-            <PrivateRoute
-              path="/result/:quizId"
-              component={() => (
-                <ProfileWrap>
-                  <TestResult />
-                </ProfileWrap>
-              )}
-            />
-          </Switch>
-        </Router>
-      </UserContext.Provider>
-    </KeycloakProvider>
+              <PrivateRoute
+                path="/create"
+                component={() => (
+                  <ProfileWrap>
+                    <QuizCreatePage />
+                  </ProfileWrap>
+                )}
+              />
+
+              <PrivateRoute
+                path="/edit/:quizId"
+                component={() => (
+                  <ProfileWrap>
+                    <QcNavigator />
+                  </ProfileWrap>
+                )}
+              />
+
+              <PrivateRoute
+                path="/result/:quizId"
+                component={() => (
+                  <ProfileWrap>
+                    <TestResult />
+                  </ProfileWrap>
+                )}
+              />
+            </Switch>
+          </Router>
+        </UserContext.Provider>
+      </KeycloakProvider>
+    </ToastProvider>
   );
 }
 

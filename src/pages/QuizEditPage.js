@@ -8,6 +8,7 @@ import Publish from "../components/quiz_create/Publish";
 import CONF from "../config.json";
 import { useParams } from "react-router-dom";
 import { UserContext } from "../routes";
+import { useToasts } from 'react-toast-notifications'
 
 const initialState = {
   nav: {
@@ -60,7 +61,7 @@ function QuizEditPage() {
   const [instruction, setInstruction] = useState(description);
   const [tags, setTags] = useState({ tags: ["mcq"] });
   let { quizId } = useParams();
-
+  const {addToast} = useToasts();
 
   useEffect(() => {
     const nav= {
@@ -85,7 +86,10 @@ function QuizEditPage() {
         body: JSON.stringify(state.quizdata),
       })
         .then((response) => response.json())
-        .then((data) => console.log("synced: ", data));
+        .then((data) => addToast("synced", {
+          appearance: 'success',
+          autoDismiss: true,
+        }));
 
       fetch(instrUrl, {
         method: "PUT",

@@ -7,6 +7,9 @@ import QtSection from "../components/quiz_test/QtSection";
 import QtQuestion from "../components/quiz_test/QtQuestion";
 import Explorer from "../components/quiz_test/Explorer";
 import { UserContext } from "../routes";
+import { createSecretKey } from "crypto";
+import { useToasts } from "react-toast-notifications";
+import QuizKeyPage from "./QuizKeyRequired";
 
 const initTimer = {
   d: 0,
@@ -16,10 +19,10 @@ const initTimer = {
   flag: "",
 };
 
-
 function QuizTestPage() {
-  const userProfile = useContext(UserContext)
+  const userProfile = useContext(UserContext);
   const history = useHistory();
+  const { addToast } = useToasts();
   const [instructions, setInstructions] = useState({
     text: "",
     attachments: [],
@@ -36,19 +39,53 @@ function QuizTestPage() {
     questionId: 0,
   });
   const [response, setResponse] = useState({});
+  const [isProtected, setProtected] = useState(false);
+  const [key, setKey] = useState({});
+
   // var countDownTime = 0;
   let { quizId } = useParams();
   var x;
+  function setQuizData(data) {
+    setQuizdata(data);
+    setLoading(false);
+  }
+  function failedQuizKey() {
+    setProtected(true);
+    addToast(
+      <div>
+        <div className="t4-3">Invalid Key</div> Please provide correct key
+      </div>,
+      {
+        appearance: "error",
+        autoDismiss: true,
+      }
+    );
+  }
 
   useEffect(() => {
-    const quizUrl = CONF.baseUrl+"user/"+ userProfile.profile.profile.userId + "/quizshelf/" + quizId 
-    const instrUrl = CONF.baseUrl+"user/"+ userProfile.profile.profile.userId + "/quizbank/" + quizId + "/instructions"
-    
+    const quizUrl =
+      CONF.baseUrl +
+      "user/" +
+      userProfile.profile.profile.userId +
+      "/quizshelf/" +
+      quizId;
+    const instrUrl =
+      CONF.baseUrl +
+      "user/" +
+      userProfile.profile.profile.userId +
+      "/quizbank/" +
+      quizId +
+      "/instructions";
+
     fetch(quizUrl)
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) throw new Error(response.status);
+        else return response.json();
+      })
       .then((data) => {
         setQuizdata(data), setLoading(false);
-      });
+      })
+      .catch((error) => setProtected(true));
 
     fetch(instrUrl)
       .then((response) => response.json())
@@ -61,19 +98,44 @@ function QuizTestPage() {
 
     //logic for showing popup warning on page refresh
     window.onbeforeunload = function () {
-      if (window.location.pathname.substring(0,6)=='/test/'){
-        setStarted("reload")
-        return "Are you sure"
+      if (window.location.pathname.substring(0, 6) == "/test/") {
+        setStarted("reload");
+        return "Are you sure";
       }
     };
 
     return () => {
-      if(started=="reload"){
-      submitQuiz()
+      if (started == "reload") {
+        submitQuiz();
       }
       window.removeEventListener("popstate", onBackButtonEvent);
     };
   }, []);
+
+  // function getProtectedQuiz() {
+  //   console.log("protected");
+
+  //   const quizUrl =
+  //     CONF.baseUrl +
+  //     "user/" +
+  //     userProfile.profile.profile.userId +
+  //     "/quizshelf/" +
+  //     quizId;
+  //   const headers = {
+  //     "quiz-key": key,
+  //   };
+
+  //   fetch(quizUrl, { headers: headers }).then((response) => {
+  //     if (!response.ok) throw new Error(response.status);
+  //     else return response.json();
+  //   })
+  //   .then((data) => {
+  //     setQuizdata(data), setLoading(false);
+  //   })
+  //   .catch((error) => failedQuizKey());
+
+  // }
+  
   const onBackButtonEvent = (e) => {
     e.preventDefault();
     if (!isBackButtonClicked) {
@@ -130,7 +192,13 @@ function QuizTestPage() {
     }
   }
   function submitQuiz() {
-    const evalUrl = CONF.baseUrl +"user/"+userProfile.profile.profile.userId + "/quizbank/" + quizdata.id + "/evaluate"
+    const evalUrl =
+      CONF.baseUrl +
+      "user/" +
+      userProfile.profile.profile.userId +
+      "/quizbank/" +
+      quizdata.id +
+      "/evaluate";
     fetch(evalUrl, {
       method: "POST",
       body: JSON.stringify(response),
@@ -215,7 +283,11 @@ function QuizTestPage() {
   return (
     <div>
       {loading ? (
-        <Loading />
+        isProtected ? (
+          <QuizKeyPage success={setQuizData} quizId={quizId}/>
+        ) : (
+          <Loading />
+        )
       ) : (
         <div>
           {started == false && (

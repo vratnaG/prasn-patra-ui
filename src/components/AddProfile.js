@@ -18,7 +18,9 @@ export default function AddProfile(props) {
           <i className="fa fa-chevron-left" />
         </button>
       </div>
-      <div className="square-round-1">P1</div>
+      <div className="display-t4-1">Create Profile </div>
+  <div className="square-round-1">{name?name[0]:"P"}</div>
+      <div className="vspace-0"/>
       <div>
         <input
           placeholder="Name"
@@ -26,12 +28,15 @@ export default function AddProfile(props) {
           onChange={(e) => setName(e.target.value)}
         />
       </div>
+      <div className="vspace-0"/>
       <div>
         <select value={relation} onChange={(e) => setRelation(e.target.value)}>
+        <option value="self">Self</option>
           <option value="son">Son</option>
           <option value="daughter">Daughter</option>
         </select>
       </div>
+      <div className="vspace-1"/>
       <button className="btn-round-1" onClick={onCreate}>
         Create
       </button>

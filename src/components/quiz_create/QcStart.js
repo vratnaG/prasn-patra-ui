@@ -9,6 +9,7 @@ import { useHistory } from "react-router-dom";
 import Popup from "reactjs-popup";
 import { useTranslation } from "react-i18next";
 import imgUrlResolver from '../../utilities/api';
+import QuizKeyPage from "../../pages/QuizKeyRequired";
 
 function EditLogo(props) {
   var logoUrl = CONF.defaultLogo;
@@ -202,6 +203,15 @@ function QcStart(props) {
           onChange={(e) => updateQuiz("maxTimeSec", e.target.value)}
         />
       </div>
+      <div className="nav">
+        <label>Protected</label>
+        <input
+          type="checkbox"
+          checked={props.quizdata.quiz.protected}
+          onChange={(e) => updateQuiz("protected", e.target.checked)}
+        />
+      </div>
+      {props.quizdata.quiz.protected && <p>Key will be available after publishing</p>}
       <div>
         <div className="display-t4-1">Sections</div>
         <SectionList data={props.quizdata.quiz.sections} onEdit={editSection} />
