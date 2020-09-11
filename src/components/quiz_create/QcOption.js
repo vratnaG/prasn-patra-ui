@@ -49,7 +49,7 @@ export default function QcOption(props) {
 
   return (
     <div disabled={true}>
-      <div className="nav">
+      <div className="nav header-1">
         <button onClick={() => back()}>
           <i className="fa fa-chevron-left" />
         </button>
@@ -63,7 +63,7 @@ export default function QcOption(props) {
         </button>
 
         <button
-          className="btn-circle-1" 
+          className="btn-circle-1"
           onClick={() =>
             props.onDelete(props.nav.questionId, props.nav.sectionId)
           }
@@ -71,64 +71,72 @@ export default function QcOption(props) {
           <i className="fa fa-trash" />
         </button>
       </div>
-      <div className="display-t4-1">Option Description</div>
-      <Description
-        onUpdate={updateOptionDesc}
-        data={
-          props.quizdata.quiz.sections[props.nav.sectionId].questions[
-            props.nav.questionId
-          ].options[props.nav.optionId].optionDescription
-        }
-      />
-      <div className="vspace-0"/>
-      {quesType === "single-select-mcq" && (
-        <div className="nav">
-        <span className="t4-2">Correct Answer </span>
-          <input
-            type="checkbox"
-            onChange={(e) =>
-              e.target.checked
-                ? updateCorrectAns("yes")
-                : updateCorrectAns("no")
+
+      <div className="content-container">
+        <div className="left-content"></div>
+        <div className='main-content'>
+          <div className="display-t4-1">Option Description</div>
+          <Description
+            onUpdate={updateOptionDesc}
+            data={
+              props.quizdata.quiz.sections[props.nav.sectionId].questions[
+                props.nav.questionId
+              ].options[props.nav.optionId].optionDescription
             }
-            checked={corrtAns == "yes"}
           />
+          <div className="vspace-0" />
+          {quesType === "single-select-mcq" && (
+            <div className="nav">
+              <span className="t4-2">Correct Answer </span>
+              <input
+                type="checkbox"
+                onChange={(e) =>
+                  e.target.checked
+                    ? updateCorrectAns("yes")
+                    : updateCorrectAns("no")
+                }
+                checked={corrtAns == "yes"}
+              />
+            </div>
+          )}
+          {quesType === "multi-select-mcq" && (
+            <div className="nav">
+              <span className="t4-2">Correct Answer </span>
+              <input
+                type="checkbox"
+                onChange={(e) =>
+                  e.target.checked
+                    ? updateCorrectAns("yes")
+                    : updateCorrectAns("no")
+                }
+                checked={corrtAns == "yes"}
+              />
+            </div>
+          )}
+          {quesType === "input-text" && (
+            <div className="nav">
+              <span className="t4-2">Correct Answer </span>
+              <input
+                type="text"
+                value={corrtAns}
+                onChange={(e) => updateCorrectAns(e.target.value)}
+              />
+            </div>
+          )}
+          {quesType === "input-number" && (
+            <div className="nav">
+              <span className="t4-2">Correct Answer </span>
+              <input
+                type="number"
+                value={corrtAns}
+                onChange={(e) => updateCorrectAns(e.target.value)}
+              />
+            </div>
+          )}
         </div>
-      )}
-      {quesType === "multi-select-mcq" && (
-        <div className="nav">
-        <span className="t4-2">Correct Answer </span>
-          <input
-            type="checkbox"
-            onChange={(e) =>
-              e.target.checked
-                ? updateCorrectAns("yes")
-                : updateCorrectAns("no")
-            }
-            checked={corrtAns == "yes"}
-          />
-        </div>
-      )}
-      {quesType === "input-text" && (
-        <div className="nav">
-        <span className="t4-2">Correct Answer </span>
-          <input
-            type="text"
-            value={corrtAns}
-            onChange={(e) => updateCorrectAns(e.target.value)}
-          />
-        </div>
-      )}
-      {quesType === "input-number" && (
-        <div className="nav">
-          <span className="t4-2">Correct Answer </span>
-          <input
-            type="number"
-            value={corrtAns}
-            onChange={(e) => updateCorrectAns(e.target.value)}
-          />
-        </div>
-      )}
+        <div className='right-content'></div>
+      </div>
+      <div className="footer-1 nav"><div>Prasn Patra</div><div>v0.0.1</div></div>
     </div>
   );
 }

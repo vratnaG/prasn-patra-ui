@@ -81,7 +81,7 @@ function SectionList(props) {
 }
 
 function QcStart(props) {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   console.log("start", props.quizdata);
   const [logo, setLogo] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -138,7 +138,7 @@ function QcStart(props) {
   return (
     <div>
       {loading && <Loading />}
-      <div className="nav">
+      <div className="nav header-1">
         <button id="back_button" onClick={() => history.push("/")}>
           <i className="fa fa-chevron-left" />
         </button>
@@ -146,80 +146,87 @@ function QcStart(props) {
           {t("publish")}
         </button>
       </div>
-      <div className="top-body-1">
-        <div className="img-wrap">
-          <Popup
-            trigger={
-              <button className="close" onClick={() => setLogo(true)}>
-                <i className="fa fa-pencil" />
-              </button>
-            }
-            modal
-          >
-            {(close) => <EditLogo updateQuiz={updateQuiz} close={close} />}
-          </Popup>
+      <div className="content-container">
+        <div className="left-content"></div>
+        <div className='main-content'>
+          <div className="top-body-1">
+            <div className="img-wrap">
+              <Popup
+                trigger={
+                  <button className="close" onClick={() => setLogo(true)}>
+                    <i className="fa fa-pencil" />
+                  </button>
+                }
+                modal
+              >
+                {(close) => <EditLogo updateQuiz={updateQuiz} close={close} />}
+              </Popup>
 
-          <img className="top-logo-1" src={imgUrlResolver(props.quizdata.quiz.logo)} />
-        </div>
-        <div className="li-content-1">
+              <img className="top-logo-1" src={imgUrlResolver(props.quizdata.quiz.logo)} />
+            </div>
+            <div className="li-content-1">
+              <div>
+                <input
+                  className="t4-2"
+                  type="text"
+                  value={props.quizdata.quiz.title}
+                  placeholder="Enter title"
+                  onChange={(e) => updateQuiz("title", e.target.value)}
+                />
+              </div>
+              <div>
+                <input
+                  className="t4-3"
+                  type="text"
+                  value={props.quizdata.quiz.subTitle}
+                  placeholder="Enter subtitle"
+                  onChange={(e) => updateQuiz("subTitle", e.target.value)}
+                />
+              </div>
+            </div>
+          </div>
+
           <div>
+            <select
+              className="btn-round-1"
+              value={props.quizdata.quiz.language}
+              onChange={(e) => updateQuiz("language", e.target.value)}
+            >
+              <option value="english">{t("english")}</option>
+              <option value="hindi">{t("hindi")}</option>
+            </select>
+          </div>
+          <div className="vspace-0" />
+          <div className="nav">
+            <label>Max Time in Sec</label>
+
             <input
-              className="t4-2"
-              type="text"
-              value={props.quizdata.quiz.title}
-              placeholder="Enter title"
-              onChange={(e) => updateQuiz("title", e.target.value)}
+              type="number"
+              value={props.quizdata.quiz.maxTimeSec ? props.quizdata.quiz.maxTimeSec : 0}
+              onChange={(e) => updateQuiz("maxTimeSec", e.target.value)}
             />
           </div>
-          <div>
+          <div className="nav">
+            <label>Protected</label>
             <input
-              className="t4-3"
-              type="text"
-              value={props.quizdata.quiz.subTitle}
-              placeholder="Enter subtitle"
-              onChange={(e) => updateQuiz("subTitle", e.target.value)}
+              type="checkbox"
+              checked={props.quizdata.quiz.protected}
+              onChange={(e) => updateQuiz("protected", e.target.checked)}
             />
           </div>
+          {props.quizdata.quiz.protected && <p>Key will be available after publishing</p>}
+          <div>
+            <div className="display-t4-1">Sections</div>
+            <SectionList data={props.quizdata.quiz.sections} onEdit={editSection} />
+            <div className="vspace-1" />
+            <button className="btn-round-1" onClick={() => addSection()}>
+              {t("add_section")}
+            </button>
+          </div>
         </div>
+        <div className='right-content'></div>
       </div>
-
-      <div>
-        <select
-          className="btn-round-1"
-          value={props.quizdata.quiz.language}
-          onChange={(e) => updateQuiz("language", e.target.value)}
-        >
-          <option value="english">{t("english")}</option>
-          <option value="hindi">{t("hindi")}</option>
-        </select>
-      </div>
-      <div className="vspace-0" />
-      <div className="nav">
-        <label>Max Time in Sec</label>
-
-        <input
-          type="number"
-          value={props.quizdata.quiz.maxTimeSec? props.quizdata.quiz.maxTimeSec:0}
-          onChange={(e) => updateQuiz("maxTimeSec", e.target.value)}
-        />
-      </div>
-      <div className="nav">
-        <label>Protected</label>
-        <input
-          type="checkbox"
-          checked={props.quizdata.quiz.protected}
-          onChange={(e) => updateQuiz("protected", e.target.checked)}
-        />
-      </div>
-      {props.quizdata.quiz.protected && <p>Key will be available after publishing</p>}
-      <div>
-        <div className="display-t4-1">Sections</div>
-        <SectionList data={props.quizdata.quiz.sections} onEdit={editSection} />
-        <div className="vspace-1" />
-        <button className="btn-round-1" onClick={() => addSection()}>
-          {t("add_section")}
-        </button>
-      </div>
+      <div className="footer-1 nav"><div>Prasn Patra</div><div>v0.0.1</div></div>
     </div>
   );
 }

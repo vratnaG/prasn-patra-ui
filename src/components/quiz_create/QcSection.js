@@ -36,7 +36,7 @@ function QuestionList(props) {
   );
 }
 function QcSection(props) {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   function back() {
     props.dispatch({
       nav: { page: "quiz", sectionId: "NA", questionId: "NA" },
@@ -77,7 +77,7 @@ function QcSection(props) {
 
   return (
     <div>
-      <div className="nav">
+      <div className="nav header-1">
         <button onClick={() => back()}>
           <i className="fa fa-chevron-left" />
         </button>
@@ -86,26 +86,32 @@ function QcSection(props) {
           <i className="fa fa-trash" />
         </button>
       </div>
+      <div className="content-container">
+        <div className="left-content"></div>
+        <div className='main-content'>
+          <div className="display-t4-1">Section Description</div>
+          <Description
+            onUpdate={updateSecDesc}
+            data={props.quizdata.quiz.sections[props.nav.sectionId].description}
+          />
 
-      <div className="display-t4-1">Section Description</div>
-      <Description
-        onUpdate={updateSecDesc}
-        data={props.quizdata.quiz.sections[props.nav.sectionId].description}
-      />
+          <div className="display-t4-1">{t("questions")}</div>
+          <QuestionList
+            data={props.quizdata.quiz.sections[props.nav.sectionId].questions}
+            onEdit={editQuestion}
+          />
 
-  <div className="display-t4-1">{t("questions")}</div>
-      <QuestionList
-        data={props.quizdata.quiz.sections[props.nav.sectionId].questions}
-        onEdit={editQuestion}
-      />
-
-      <div className="vspace-1" />
-      <button
-        className="btn-round-1"
-        onClick={() => addQuestion(props.nav.sectionId)}
-      >
-        {t("add_question")}
-      </button>
+          <div className="vspace-1" />
+          <button
+            className="btn-round-1"
+            onClick={() => addQuestion(props.nav.sectionId)}
+          >
+            {t("add_question")}
+          </button>
+        </div>
+        <div className='right-content'></div>
+      </div>
+      <div className="footer-1 nav"><div>Prasn Patra</div><div>v0.0.1</div></div>
     </div>
   );
 }

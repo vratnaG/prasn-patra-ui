@@ -10,13 +10,14 @@ import { UserContext } from "../routes";
 import { createSecretKey } from "crypto";
 import { useToasts } from "react-toast-notifications";
 import QuizKeyPage from "./QuizKeyRequired";
+import QuizTestTop from "../components/quiz_test/QuizTestTop";
 
 const initTimer = {
   d: 0,
   h: 0,
   m: 0,
   s: 0,
-  flag: "",
+  flag: "danger",
 };
 
 function QuizTestPage() {
@@ -135,7 +136,7 @@ function QuizTestPage() {
   //   .catch((error) => failedQuizKey());
 
   // }
-  
+
   const onBackButtonEvent = (e) => {
     e.preventDefault();
     if (!isBackButtonClicked) {
@@ -176,13 +177,13 @@ function QuizTestPage() {
     var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
     var seconds = Math.floor((distance % (1000 * 60)) / 1000);
     const val = hours + ":" + minutes + ":" + seconds;
-
+    let timeElapsed = distance / countDownTime;
     setTimer({
       d: days,
       h: hours,
       m: minutes,
       s: seconds,
-      flag: distance < 30000 ? "incorrect" : "un-attempted",
+      flag: timeElapsed > 0.90 ? "incorrect" : timeElapsed > 0.70 ? "yellow" : "correct",
     });
     // If the count down is finished, write some text
     if (distance < 0) {
@@ -281,56 +282,52 @@ function QuizTestPage() {
   }
 
   return (
-    <div>
+    <div className="page-container">
       {loading ? (
         isProtected ? (
-          <QuizKeyPage success={setQuizData} quizId={quizId}/>
+          <QuizKeyPage success={setQuizData} quizId={quizId} />
         ) : (
-          <Loading />
-        )
+            <Loading />
+          )
       ) : (
-        <div>
-          {started == false && (
-            <QtInstruction data={instructions} start={setStarted} />
-          )}
-          {started && (
-            <button className={"btn-round-1 float-right " + timer.flag}>
-              {timer.h + ":" + timer.m + ":" + timer.s}
-            </button>
-          )}
-          {started && nav.page === "section" && (
-            <QtSection
-              id={nav.sectionId}
-              data={quizdata.quiz.sections[nav.sectionId]}
-              prev={onPrev}
-              next={onNext}
-              navigate={onNavigate}
-            />
-          )}
-          {started && nav.page === "question" && (
-            <div>
-              <div className="nav">
-                <button className="btn-round-1" onClick={() => submitQuiz()}>
-                  Finish
-                </button>
-              </div>
-
-              <QtQuestion
-                data={
-                  quizdata.quiz.sections[nav.sectionId].questions[
-                    nav.questionId
-                  ]
-                }
-                response={response}
-                saveResponse={saveResponse}
+          <div>
+            {started == false && (
+              <QtInstruction data={instructions} start={setStarted} />
+            )}
+            {/* {started && (
+              <QuizTestTop submitQuiz={submitQuiz} timer={timer} />
+            )} */}
+            {started && nav.page === "section" && (
+              <QtSection
+                id={nav.sectionId}
+                data={quizdata.quiz.sections[nav.sectionId]}
                 prev={onPrev}
                 next={onNext}
                 navigate={onNavigate}
+                submitQuiz={submitQuiz} timer={timer}
+                explorerdata={quizdata.quiz.sections}
               />
-            </div>
-          )}
-        </div>
-      )}
+            )}
+            {started && nav.page === "question" && (
+              <div>
+                <QtQuestion
+                  data={
+                    quizdata.quiz.sections[nav.sectionId].questions[
+                    nav.questionId
+                    ]
+                  }
+                  response={response}
+                  saveResponse={saveResponse}
+                  prev={onPrev}
+                  next={onNext}
+                  navigate={onNavigate}
+                  submitQuiz={submitQuiz} timer={timer}
+                  explorerdata={quizdata.quiz.sections}
+                />
+              </div>
+            )}
+          </div>
+        )}
       {started && nav.page === "explorer" && (
         <Explorer
           data={quizdata.quiz.sections}

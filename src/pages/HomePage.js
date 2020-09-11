@@ -27,34 +27,41 @@ const Panel = ({ children }) => {
 };
 
 export default () => {
-  const userProfile =  useContext(UserContext)
+  const userProfile = useContext(UserContext)
   const { t } = useTranslation();
   const history = useHistory();
   return (
-    <div>
-      <div className="nav">
+    <div className="page-container">
+      <div className="nav header-1">
         <button onClick={() => history.push("/language")}>
-        <img width="20px" height="20px" src="/favicon.svg" />
+          <img width="20px" height="20px" src="/favicon.svg" />
         </button>
         <div className="t4-2">प्रश्न पत्र</div>
         <button className="btn-round-1" onClick={() => history.push("/profile")}>
-         {userProfile.profile.profile.name}{" "}<i className="fa fa-user" />
+          {userProfile.profile.profile.name}{" "}<i className="fa fa-user" />
         </button>
       </div>
-      <Tabs className="tabs">
-        <div className="tab-buttons">
-          <Tab>{t("quiz_shelf")}</Tab>
-          <Tab>{t("quiz_bank")}</Tab>
+      <div className="content-container">
+        <div className="left-content"></div>
+        <div className='main-content'>
+          <Tabs className="tabs">
+            <div className="tab-buttons">
+              <Tab>{t("quiz_shelf")}</Tab>
+              <Tab>{t("quiz_bank")}</Tab>
+            </div>
+            <div className="tab-content ">
+              <Panel>
+                <QuizShelf />
+              </Panel>
+              <Panel>
+                <QuizBank />
+              </Panel>
+            </div>
+          </Tabs>
         </div>
-        <div className="tab-content ">
-          <Panel>
-            <QuizShelf />
-          </Panel>
-          <Panel>
-            <QuizBank />
-          </Panel>
-        </div>
-      </Tabs>
+        <div className='right-content'></div>
+      </div>
+      <div className="footer-1 nav"><div>Prasn Patra</div><div>v0.0.1</div></div>
     </div>
   );
 };

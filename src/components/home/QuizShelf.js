@@ -6,7 +6,7 @@ import { useHistory } from "react-router";
 import Loading from "../Loading";
 import { useTranslation } from "react-i18next";
 import axios from "axios";
-import {UserContext} from '../../routes';
+import { UserContext } from '../../routes';
 
 function QuizListContainer(props) {
   //console.log("del", props.data);
@@ -17,7 +17,7 @@ function QuizListContainer(props) {
       </div>
     ))
   ) : (
-      <div className={"quiz-item-len"}>{/* <button>Add Item</button> */}</div>
+      <div className={"quiz-item-len"}>{"Click on discover to explore and add question paper"}</div>
     );
 }
 
@@ -47,7 +47,7 @@ function QuizShelf() {
 
   useEffect(() => {
     console.log("quiz_shelf:", state);
-    const shelfUrl = CONF.baseUrl +"user/"+ userProfile.profile.profile.userId + "/quizshelf/"
+    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizshelf/"
     axios
       .get(shelfUrl)
       .then((response) => {
@@ -60,9 +60,9 @@ function QuizShelf() {
 
   function delFromQuizshelf(quesId) {
 
-    if (!confirm("Are you sure you want to delete \n"+quesId)) return;
+    if (!confirm("Are you sure you want to delete \n" + quesId)) return;
 
-    const shelfUrl = CONF.baseUrl +"user/"+ userProfile.profile.profile.userId + "/quizshelf/" + quesId
+    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizshelf/" + quesId
     axios
       .delete(shelfUrl)
       .then((res) => {

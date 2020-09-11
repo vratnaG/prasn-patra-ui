@@ -1,5 +1,30 @@
 import React from "react";
 
+
+export function ExploreView(props) {
+  return (<div>
+    {props.data.map((item, i) => (
+      <div>
+        <div className="nav" onClick={() => props.navigate("section", i, 0)}>
+          <button>Section {item.id}</button>
+        </div>
+
+        <div className="flex-raster-1">
+          {item.questions.map((ques, j) => (
+            <div className="padding-1">
+              <div
+                className="square-round-1"
+                onClick={() => props.navigate("question", i, j)}
+              >
+                Q {ques.id}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>);
+}
 function Explorer(props) {
   console.log("explorer", props.data);
   return (
@@ -19,26 +44,7 @@ function Explorer(props) {
           X
         </button>
       </div>
-      {props.data.map((item, i) => (
-        <div>
-          <div className="nav" onClick={() => props.navigate("section", i, 0)}>
-            <button>Section {item.id}</button>
-          </div>
-
-          <div className="flex-raster-1">
-            {item.questions.map((ques, j) => (
-              <div className="padding-1">
-                <div
-                  className="square-round-1"
-                  onClick={() => props.navigate("question", i, j)}
-                >
-                  Q {ques.id}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
+      <ExploreView data={props.data} navigate={props.navigate} />
     </div>
   );
 }

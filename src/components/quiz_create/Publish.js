@@ -37,38 +37,45 @@ function Publish(props) {
 
   return (
     <div>
-      <div className="nav">
+      <div className="nav header-1">
         <button id="back_button" onClick={() => back()}>
           <i className="fa fa-chevron-left" />
         </button>
       </div>
-      <div className="display-t4-1">Instructions</div>
-      <Description data={props.instruction} onUpdate={updateInstruction} />
-      <div className="display-t4-1">Tags</div>
-      <Tags data={props.tags} onUpdate={updateTags} />
-      <div className="vspace-0" />
-      <div className="nav">
-        <label>Publish </label>{" "}
-        <input
-          type="checkbox"
-          onChange={(e) => setPublish("published", e.target.checked)}
-          checked={props.quizdata.published}
-        />
+      <div className="content-container">
+        <div className="left-content"></div>
+        <div className='main-content'>
+          <div className="display-t4-1">Instructions</div>
+          <Description data={props.instruction} onUpdate={updateInstruction} />
+          <div className="display-t4-1">Tags</div>
+          <Tags data={props.tags} onUpdate={updateTags} />
+          <div className="vspace-0" />
+          <div className="nav">
+            <label>Publish </label>{" "}
+            <input
+              type="checkbox"
+              onChange={(e) => setPublish("published", e.target.checked)}
+              checked={props.quizdata.published}
+            />
+          </div>
+          <div className="nav">
+            <label> Expire</label>{" "}
+            <DateTimePicker
+              onChange={(val) => setPublish("expire", val)}
+              value={new Date(props.quizdata.expire)}
+            />
+          </div>
+          <div className="nav">
+            <label>Result</label>{" "}
+            <DateTimePicker
+              onChange={(val) => setPublish("scheduledResult", val)}
+              value={new Date(props.quizdata.scheduledResult)}
+            />
+          </div>
+        </div>
+        <div className='right-content'></div>
       </div>
-      <div className="nav">
-        <label> Expire</label>{" "}
-        <DateTimePicker
-          onChange={(val) => setPublish("expire", val)}
-          value={new Date(props.quizdata.expire)}
-        />
-      </div>
-      <div className="nav">
-        <label>Result</label>{" "}
-        <DateTimePicker
-          onChange={(val) => setPublish("scheduledResult", val)}
-          value={new Date(props.quizdata.scheduledResult)}
-        />
-      </div>
+      <div className="footer-1 nav"><div>Prasn Patra</div><div>v0.0.1</div></div>
     </div>
   );
 }

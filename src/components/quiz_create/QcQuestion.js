@@ -164,7 +164,7 @@ function QcQuestion(props) {
 
   return (
     <div>
-      <div className="nav">
+      <div className="nav header-1">
         <button onClick={() => back()}>
           <i className="fa fa-chevron-left" />
         </button>
@@ -174,7 +174,7 @@ function QcQuestion(props) {
           {props.nav.questionId + 1}
         </button>
         <button
-          className="btn-circle-1" 
+          className="btn-circle-1"
           onClick={() =>
             props.onDelete(props.nav.questionId, props.nav.sectionId)
           }
@@ -183,65 +183,72 @@ function QcQuestion(props) {
         </button>
       </div>
 
-      <div className="display-t4-1">{t("question_description")}</div>
-      <Description
-        onUpdate={updateQuesDesc}
-        data={
-          props.quizdata.quiz.sections[props.nav.sectionId].questions[
-            props.nav.questionId
-          ].questionDescription
-        }
-      />
+      <div className="content-container">
+        <div className="left-content"></div>
+        <div className='main-content'>
+          <div className="display-t4-1">{t("question_description")}</div>
+          <Description
+            onUpdate={updateQuesDesc}
+            data={
+              props.quizdata.quiz.sections[props.nav.sectionId].questions[
+                props.nav.questionId
+              ].questionDescription
+            }
+          />
 
-      <div className="display-t4-1">{t("question_type")}</div>
-      <select
-        className="btn-round-1"
-        value={
-          props.quizdata.quiz.sections[props.nav.sectionId].questions[
-            props.nav.questionId
-          ].type
-        }
-        onChange={(e) => updateType(e.target.value)}
-      >
-        <option value="single-select-mcq">{t("single_select_mcq")}</option>
-        <option value="multi-select-mcq">{t("multi_select_mcq")}</option>
-        <option value="input-text">{t("input_text")}</option>
-        <option value="input-number">{t("input_number")}</option>
-      </select>
+          <div className="display-t4-1">{t("question_type")}</div>
+          <select
+            className="btn-round-1"
+            value={
+              props.quizdata.quiz.sections[props.nav.sectionId].questions[
+                props.nav.questionId
+              ].type
+            }
+            onChange={(e) => updateType(e.target.value)}
+          >
+            <option value="single-select-mcq">{t("single_select_mcq")}</option>
+            <option value="multi-select-mcq">{t("multi_select_mcq")}</option>
+            <option value="input-text">{t("input_text")}</option>
+            <option value="input-number">{t("input_number")}</option>
+          </select>
 
-      <div className="display-t4-1">{t("options")}</div>
-      <OptionList
-        data={
-          props.quizdata.quiz.sections[props.nav.sectionId].questions[
-            props.nav.questionId
-          ].options
-        }
-        onEdit={editOption}
-      />
+          <div className="display-t4-1">{t("options")}</div>
+          <OptionList
+            data={
+              props.quizdata.quiz.sections[props.nav.sectionId].questions[
+                props.nav.questionId
+              ].options
+            }
+            onEdit={editOption}
+          />
 
-      {questionType === "input-text" ||
-      questionType === "input-number" ? null : (
-        <button className="btn-round-1 vspace-1" onClick={() => addOption()}>
-          Add Option
-        </button>
-      )}
+          {questionType === "input-text" ||
+            questionType === "input-number" ? null : (
+              <button className="btn-round-1 vspace-1" onClick={() => addOption()}>
+                Add Option
+              </button>
+            )}
 
-      <div className="display-t4-1">Answer Description</div>
-      <Description
-        onUpdate={updateAnsDesc}
-        data={
-          props.quizdata.quiz.sections[props.nav.sectionId].questions[
-            props.nav.questionId
-          ].answerDescription
-        }
-      />
+          <div className="display-t4-1">Answer Description</div>
+          <Description
+            onUpdate={updateAnsDesc}
+            data={
+              props.quizdata.quiz.sections[props.nav.sectionId].questions[
+                props.nav.questionId
+              ].answerDescription
+            }
+          />
 
-      <div className="display-t4-1">Evaluation Scheme</div>
-      <Evaluation
-        dispatch={props.dispatch}
-        nav={props.nav}
-        quizdata={props.quizdata}
-      />
+          <div className="display-t4-1">Evaluation Scheme</div>
+          <Evaluation
+            dispatch={props.dispatch}
+            nav={props.nav}
+            quizdata={props.quizdata}
+          />
+        </div>
+        <div className='right-content'></div>
+      </div>
+      <div className="footer-1 nav"><div>Prasn Patra</div><div>v0.0.1</div></div>
     </div>
   );
 }
