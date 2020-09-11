@@ -6,7 +6,7 @@ export function ExploreView(props) {
     {props.data.map((item, i) => (
       <div>
         <div className="nav" onClick={() => props.navigate("section", i, 0)}>
-          <button>Section {item.id}</button>
+          <span className="t4-2">Section {item.id}</span>
         </div>
 
         <div className="flex-raster-1">

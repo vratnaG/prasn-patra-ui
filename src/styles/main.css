@@ -2,16 +2,20 @@ html,
 body {
   height: 100%;
   margin: 0;
-  background-color: mediumaquamarine;
+  /* background-color: mediumaquamarine; */
+  background-image: linear-gradient(
+    to right,
+    rgb(248, 191, 239),
+    rgb(208, 167, 248)
+  );
 }
 
 #root {
   background-image: linear-gradient(
     to right,
-    rgb(25, 119, 156),
-    rgb(14, 174, 248)
+    rgb(133, 218, 252),
+    rgb(157, 219, 248)
   );
-  background-color: magenta;
 }
 
 input {
@@ -321,12 +325,17 @@ div.slide-up {
   background-color: pink;
   width: 0%;
 }
-.right-content-2 {
+.right-content-ques-panel {
   display: none;
   width: 0%;
+  background-image: linear-gradient(
+    to right,
+    rgb(14, 174, 248),
+    rgb(25, 119, 156)
+  );
 }
 
-@media only screen and (min-width: 800px) {
+@media only screen and (min-width: 900px) {
   .main-content {
     width: 70%;
   }
@@ -336,7 +345,7 @@ div.slide-up {
   .right-content {
     width: 15%;
   }
-  .right-content-2 {
+  .right-content-ques-panel {
     display: block;
     width: 30%;
     max-height: 650px;
@@ -354,7 +363,7 @@ div.slide-up {
   display: flex;
   padding: 0.2em;
   min-height: 100%;
-  margin-bottom: 6%;
+  margin-bottom: 4%;
   background-color: ivory;
 }
 

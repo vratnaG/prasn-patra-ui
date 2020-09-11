@@ -28,7 +28,7 @@ function QtQuestion(props) {
             />
           </div>
         </div>
-        <div className='right-content-2'><ExploreView data={props.explorerdata} navigate={props.navigate} /></div>
+        <div className='right-content-ques-panel'><ExploreView data={props.explorerdata} navigate={props.navigate} /></div>
       </div>
       <div className="vspace-1" />
       <QuestionItrator prev={props.prev} next={props.next} navigate={props.navigate} />

@@ -7,6 +7,7 @@ import TranslationService from "../services/TranslationService";
 import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
 import { UserContext } from "../routes";
 import { useContext } from "react";
+import SummaryCard from "../components/home/SummaryCard";
 
 function setLanguage(lang) {
   TranslationService.initLang(lang);
@@ -27,7 +28,7 @@ const Panel = ({ children }) => {
 };
 
 export default () => {
-  const userProfile = useContext(UserContext)
+  const userProfile = useContext(UserContext);
   const { t } = useTranslation();
   const history = useHistory();
   return (
@@ -37,13 +38,16 @@ export default () => {
           <img width="20px" height="20px" src="/favicon.svg" />
         </button>
         <div className="t4-2">प्रश्न पत्र</div>
-        <button className="btn-round-1" onClick={() => history.push("/profile")}>
-          {userProfile.profile.profile.name}{" "}<i className="fa fa-user" />
+        <button
+          className="btn-round-1"
+          onClick={() => history.push("/profile")}
+        >
+          {userProfile.profile.profile.name} <i className="fa fa-user" />
         </button>
       </div>
       <div className="content-container">
         <div className="left-content"></div>
-        <div className='main-content'>
+        <div className="main-content">
           <Tabs className="tabs">
             <div className="tab-buttons">
               <Tab>{t("quiz_shelf")}</Tab>
@@ -51,17 +55,22 @@ export default () => {
             </div>
             <div className="tab-content ">
               <Panel>
+                <SummaryCard for={"quizshelf"} />
                 <QuizShelf />
               </Panel>
               <Panel>
+                <SummaryCard for={"quizbank"} />
                 <QuizBank />
               </Panel>
             </div>
           </Tabs>
         </div>
-        <div className='right-content'></div>
+        <div className="right-content"></div>
       </div>
-      <div className="footer-1 nav"><div>Prasn Patra</div><div>v0.0.1</div></div>
+      <div className="footer-1 nav">
+        <div>Prasn Patra</div>
+        <div>v0.0.1</div>
+      </div>
     </div>
   );
 };

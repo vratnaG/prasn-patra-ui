@@ -4,7 +4,7 @@
   "description": "pras-patra",
   "main": "index.js",
   "scripts": {
-    "start": "webpack-dev-server --mode development --open --hot --history-api-fallback",
+    "start": "webpack-dev-server --host 0.0.0.0 --mode development --open --hot --history-api-fallback",
     "build": "webpack --mode production"
   },
   "author": "Anand Ratna",

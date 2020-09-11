@@ -5,7 +5,7 @@ function QuizTestTop(props) {
         <div>
 
             <div className="nav">
-                <button className="btn-round-1" onClick={props.sbmitQuiz}>
+                <button className="btn-round-1" onClick={props.submitQuiz}>
                     Finish
                 </button>
                 <button className={"btn-round-1 " + props.timer.flag}>
