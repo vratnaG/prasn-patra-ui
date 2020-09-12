@@ -19,22 +19,20 @@ const langs = [
     displayName: "తెలుగు",
   },
 ];
-function Language(props) {
-  const history = useHistory();
+export function Language(props) {
   function setLang(val) {
     TranslationService.initLang(val);
-    props.loc? history.push(props.loc): history.push("/");
+    props.onSuccess?props.onSuccess():null
   }
   return (
     <div>
-      <div className="display-t4-1">Language</div>
       <div className="flex-raster-1">
         {langs.map((item) => (
           <div className="padding-1" >
-            <div className="square-round-2" onClick={() => setLang(item.code)}>
-              <span >
+            <div onClick={() => setLang(item.code)}>
+              <button className={props.box?"square-round-2":"lang"} >
                 {item.displayName}
-              </span>
+              </button>
             </div>
           </div>
         ))}
@@ -43,4 +41,15 @@ function Language(props) {
   );
 }
 
-export default Language;
+export default function LanguagePage(props) {
+  const history = useHistory();
+  function onSuccess(){
+    props.loc? history.push(props.loc): history.push("/");
+  }
+  return (
+    <div>
+      <div className="display-t4-1">Language</div>
+      <Language onSuccess={onSuccess} box={true}/>
+    </div>
+  )
+}

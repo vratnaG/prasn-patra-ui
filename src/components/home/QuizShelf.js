@@ -17,7 +17,7 @@ function QuizListContainer(props) {
       </div>
     ))
   ) : (
-      <div className={"quiz-item-len"}>{"Click on discover to explore and add question paper"}</div>
+      <div className="center-hv-w100"><div>{"Click on discover to explore and add question paper"}</div></div>
     );
 }
 

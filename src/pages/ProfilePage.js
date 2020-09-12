@@ -30,11 +30,7 @@ export default function ProfilePage(props) {
   const {addToast} = useToasts()
   useEffect(() => {
     console.log("user context", profile);
-    // if (profile.profile.profile) {
-    //   setLoaded(1);
-    //   return;
-    // }
-    // if(profile.profile.userId && profile.profile.userId != 'unknown') 
+    
     const url = CONF.baseUrl + "user/" + profile.profile.username + "/profile";
     if(profile.profile.username && profile.profile.username!='unknown')
     fetch(url)
@@ -95,12 +91,11 @@ export default function ProfilePage(props) {
     const username = profile.profile.username
     localStorage.setItem(username, JSON.stringify(value))
     profile.profileDispatch({ type: "profile", data: value });
-
-    props.onSuccess ? props.onSuccess(value) : history.push("/");
     addToast(<div><div className="t4-3">{value.name}</div> profile is set</div>, {
       appearance: 'success',
       autoDismiss: true,
     })
+    props.onSuccess ? props.onSuccess(value) : history.push("/");
     
   }
 

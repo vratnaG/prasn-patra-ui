@@ -4,6 +4,7 @@ import axios from "axios";
 import Conf from "../../config.json";
 import { useHistory } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import Loading from "../Loading";
 
 function QuizDisplayCardBank(props) {
   const { t } = useTranslation();
@@ -29,30 +30,21 @@ function QuizDisplayCardBank(props) {
     setPreview(!preview);
   }
   return (
-    <div>
-      <div className="li-body-1 quiz-display-card" id={props.data.id}>
+    <div className="flex-col-1 basic-card">
+      <div className="flex-row-1" id={props.data.id}>
         <div className="center-hv-1">
           <img className="square-round-1" src={props.data.logo} alt="" />
         </div>
-
-        <div className="li-content-1">
-          <div className="t4-2">{props.data.title}</div>
-          <div className="t4-3">{props.data.subTitle}</div>
+        <div className="flex-col-1">
+          <div className="title">{props.data.title}</div>
+          <div className="subtitle">{props.data.subTitle}</div>
           <div className="quiz-lang">{props.data.language}</div>
-          <div className="quiz-shelf-del">
-            <button className="btn-round-1" onClick={delFromQuizBank}>{t("delete")}</button>
-            <button className="btn-round-1" onClick={() => history.push("/edit/" + props.data.id)}>
-              {t("edit")}
-            </button>
-            {preview ? (
-              previewData ? (
-                <p>Privew not Available</p>
-              ) : (
-                  "loading ...."
-                )
-            ) : null}
-          </div>
         </div>
+      </div>
+      <div className="nav">
+        <button className="btn-round-1" onClick={delFromQuizBank}>{t("delete")}</button>
+        <button className="btn-round-1" >{t("clone")}</button>
+        <button className="btn-round-1" onClick={() => history.push("/edit/" + props.data.id)}>{t("edit")}</button>
       </div>
     </div>
   );

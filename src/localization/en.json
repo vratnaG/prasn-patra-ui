@@ -26,5 +26,10 @@
     "input_text":"Input Text",
     "input_number":"Input Number",
     "add_option":"Add Option",
-    "correct_answer":"Correct Answer"
+    "correct_answer":"Correct Answer",
+    "questions": "Questions",
+    "question_description": "Question Description",
+    "question_type": "Question Type",
+    "options": "Options"
+
   }

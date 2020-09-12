@@ -81,9 +81,13 @@ function QcSection(props) {
         <button onClick={() => back()}>
           <i className="fa fa-chevron-left" />
         </button>
-        <button>Section {props.nav.sectionId + 1}</button>
-        <button className="btn-circle-1" onClick={() => props.onDelete(props.nav.sectionId)}>
-          <i className="fa fa-trash" />
+        <div className="flex-raster-1">
+          <button> 
+            Section {props.nav.sectionId + 1}
+          </button>
+        </div>
+        <button className="btn-round-1" >
+          save
         </button>
       </div>
       <div className="content-container">
@@ -108,6 +112,8 @@ function QcSection(props) {
           >
             {t("add_question")}
           </button>
+          <div className="vspace-1"></div>
+          <button className="btn-round-1 danger" onClick={() => props.onDelete(props.nav.sectionId)}>remove</button>
         </div>
         <div className='right-content'></div>
       </div>

@@ -53,22 +53,23 @@ export default function QcOption(props) {
         <button onClick={() => back()}>
           <i className="fa fa-chevron-left" />
         </button>
-        <button>
-          <span onClick={() => backToSection()}> Section {props.nav.sectionId + 1}</span>
-          <i className="fa fa-angle-right" />{" "}
-          <span onClick={() => back()}>
-            Question {props.nav.questionId + 1}
-          </span>
-          <i className="fa fa-angle-right" /> Option {props.nav.optionId + 1}
-        </button>
+        <div className="flex-raster-1">
+          <button onClick={() => backToSection()}> 
+            Section {props.nav.sectionId + 1} {"  "} <i className="fa fa-angle-right" /> 
+          </button>
+          <button className="" onClick={() => back()}>
+            Question {props.nav.questionId + 1} {"  "} <i className="fa fa-angle-right" /> 
+          </button>          
+          <button>Option {props.nav.optionId + 1}</button>
+        </div>
 
         <button
-          className="btn-circle-1"
+          className="btn-round-1"
           onClick={() =>
-            props.onDelete(props.nav.questionId, props.nav.sectionId)
+            back()
           }
         >
-          <i className="fa fa-trash" />
+          save
         </button>
       </div>
 
@@ -86,9 +87,11 @@ export default function QcOption(props) {
           />
           <div className="vspace-0" />
           {quesType === "single-select-mcq" && (
-            <div className="nav">
-              <span className="t4-2">Correct Answer </span>
+            <div className="">
+              <label htmlFor="is-correct-ans" className="t4-2">Correct Answer </label>
+
               <input
+              id="is-correct-ans" 
                 type="checkbox"
                 onChange={(e) =>
                   e.target.checked
@@ -100,9 +103,10 @@ export default function QcOption(props) {
             </div>
           )}
           {quesType === "multi-select-mcq" && (
-            <div className="nav">
-              <span className="t4-2">Correct Answer </span>
+              <div className="">
+              <label htmlFor="is-correct-ans" className="t4-2">Correct Answer </label>
               <input
+                id="is-correct-ans"
                 type="checkbox"
                 onChange={(e) =>
                   e.target.checked
@@ -111,10 +115,11 @@ export default function QcOption(props) {
                 }
                 checked={corrtAns == "yes"}
               />
+
             </div>
           )}
           {quesType === "input-text" && (
-            <div className="nav">
+            <div className="">
               <span className="t4-2">Correct Answer </span>
               <input
                 type="text"
@@ -124,7 +129,7 @@ export default function QcOption(props) {
             </div>
           )}
           {quesType === "input-number" && (
-            <div className="nav">
+            <div className="">
               <span className="t4-2">Correct Answer </span>
               <input
                 type="number"
@@ -133,6 +138,8 @@ export default function QcOption(props) {
               />
             </div>
           )}
+          <div className="vspace-1"></div>
+          <button className="btn-round-1 danger" onClick={() => props.onDelete(props.nav.questionId, props.nav.sectionId)}>remove</button>
         </div>
         <div className='right-content'></div>
       </div>

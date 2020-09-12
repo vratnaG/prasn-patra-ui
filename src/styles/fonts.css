@@ -3,17 +3,25 @@
 }
 .t4-2 {
   font-size: large;
-  color: gray;
 }
 .t4-3 {
   font-size: medium;
-  color: hotpink;
 }
 .t4-4 {
   font-size: small;
 }
+
 .display-t4-1 {
   font-size: x-large;
   margin-top: 0.5cm;
   margin-bottom: 0.25cm;
+}
+
+.title{
+    font-size: 1.5rem;
+    color: black;
+}
+.subtitle{
+    font-size: 1rem;
+    color: darkcyan;
 }

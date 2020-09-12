@@ -165,18 +165,19 @@ function QcQuestion(props) {
         <button onClick={() => back()}>
           <i className="fa fa-chevron-left" />
         </button>
-        <button>
-          <span onClick={() => back()}> Section {props.nav.sectionId + 1}</span>{" "}
-          <i className="fa fa-angle-right" /> {t("question")}{" "}
-          {props.nav.questionId + 1}
-        </button>
+        <div className="flex-raster-1">
+          <button onClick={() => back()}> 
+            Section {props.nav.sectionId + 1} {"  "} <i className="fa fa-angle-right" /> 
+          </button>
+          <button className="">
+            Question {props.nav.questionId + 1}
+          </button>          
+        </div>
         <button
-          className="btn-circle-1"
-          onClick={() =>
-            props.onDelete(props.nav.questionId, props.nav.sectionId)
-          }
+          className="btn-round-1"
+          onClick={() => back()}
         >
-          <i className="fa fa-trash" />
+          save
         </button>
       </div>
 
@@ -242,6 +243,8 @@ function QcQuestion(props) {
             nav={props.nav}
             quizdata={props.quizdata}
           />
+        <div className="vspace-1"></div>
+        <button className="btn-round-1 danger" onClick={() => props.onDelete(props.nav.questionId, props.nav.sectionId)}>remove</button>
         </div>
         <div className='right-content'></div>
       </div>

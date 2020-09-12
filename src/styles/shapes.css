@@ -28,9 +28,29 @@
   font-size: large;
 }
 
-.flex-raster-1{
+.flex-raster-1 {
+  display: flex;
+  justify-content: start;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.flex-row-1{
     display: flex;
-    justify-content: start;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-grow: inherit;
+}
+
+.flex-col-1{
+    display: flex;
+    flex-direction: column;
+    flex-grow: inherit;
+    padding: 5px;
+}
+
+.lang {
+  font-size: 10px;
+  font-weight: 200;
+  width: fit-content;
+  height: 20px;
 }

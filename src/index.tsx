@@ -4,7 +4,7 @@ import AppRouter from "./routes";
 import "./styles/main.css";
 import "./styles/shapes.css";
 import "./styles/fonts.css";
-// import "./styles/qc.css";
+import "./styles/cards.css";
 
 import TranslationService from "./services/TranslationService"
 

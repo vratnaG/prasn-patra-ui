@@ -10,17 +10,19 @@ import {UserContext} from '../../routes';
 
 // import QuizFullBody from "./QuizFullBody";
 
-function mapItems(data, delFromQuizshelf) {
+function QuizListContainer(props) {
   //   data.push(...data);
   //   data.push(...data);
 
-  return data.length
-    ? data.map((quizCard) => (
-      <div className={"quiz-item-len"}>
-        <QuizDisplayCardBank data={quizCard} delQuiz={delFromQuizshelf} />
+  return props.data.length
+    ? props.data.map((quizCard) => (
+      <div className="quiz-item-len">
+        <QuizDisplayCardBank data={quizCard} delQuiz={props.delFromQuizshelf} />
       </div>
     ))
-    : null;
+    : (
+      <div className="center-hv-w100"><div>{"Create Your first Question Paper"}</div></div>
+    );
 }
 
 
@@ -103,7 +105,9 @@ function QuizBank() {
           <Loading />
         </div>
       ) : (
-          <div className="quiz-list-container">{mapItems(state.data, delFromQuizshelf)}</div>
+          <div className="quiz-list-container">
+            <QuizListContainer data={state.data} delFromQuizshelf={delFromQuizshelf} />
+          </div>
         )}
       {state.error ? state.error : null}
     </div>

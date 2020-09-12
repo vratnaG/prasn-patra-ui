@@ -8,6 +8,7 @@ import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
 import { UserContext } from "../routes";
 import { useContext } from "react";
 import SummaryCard from "../components/home/SummaryCard";
+import { Language } from "./LanguagePage";
 
 function setLanguage(lang) {
   TranslationService.initLang(lang);
@@ -34,9 +35,9 @@ export default () => {
   return (
     <div className="page-container">
       <div className="nav header-1">
-        <button onClick={() => history.push("/language")}>
-          <img width="20px" height="20px" src="/favicon.svg" />
-        </button>
+        <div  onClick={() => history.push("/language")}>
+          <img className="logo" src="/favicon.svg" />
+        </div>
         <div className="t4-2">प्रश्न पत्र</div>
         <button
           className="btn-round-1"
@@ -67,9 +68,8 @@ export default () => {
         </div>
         <div className="right-content"></div>
       </div>
-      <div className="footer-1 nav">
-        <div>Prasn Patra</div>
-        <div>v0.0.1</div>
+      <div className="footer-1 center-hv-1">
+        <Language/>
       </div>
     </div>
   );
