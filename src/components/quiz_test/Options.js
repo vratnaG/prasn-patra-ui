@@ -1,6 +1,5 @@
 import React from "react";
 import Description from "./Description";
-import "../../styles/quiz.css";
 
 function Options(props) {
   function onselect(id) {

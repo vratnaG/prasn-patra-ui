@@ -7,10 +7,7 @@ import QtSection from "../components/quiz_test/QtSection";
 import QtQuestion from "../components/quiz_test/QtQuestion";
 import Explorer from "../components/quiz_test/Explorer";
 import { UserContext } from "../routes";
-import { createSecretKey } from "crypto";
-import { useToasts } from "react-toast-notifications";
 import QuizKeyPage from "./QuizKeyRequired";
-import QuizTestTop from "../components/quiz_test/QuizTestTop";
 
 const initTimer = {
   d: 0,
@@ -23,7 +20,6 @@ const initTimer = {
 function QuizTestPage() {
   const userProfile = useContext(UserContext);
   const history = useHistory();
-  const { addToast } = useToasts();
   const [instructions, setInstructions] = useState({
     text: "",
     attachments: [],
@@ -41,8 +37,7 @@ function QuizTestPage() {
   });
   const [response, setResponse] = useState({});
   const [isProtected, setProtected] = useState(false);
-  const [key, setKey] = useState({});
-
+  const [slide, setSlide] = useState("slide-in");
   // var countDownTime = 0;
   let { quizId } = useParams();
   var x;
@@ -50,18 +45,7 @@ function QuizTestPage() {
     setQuizdata(data);
     setLoading(false);
   }
-  function failedQuizKey() {
-    setProtected(true);
-    addToast(
-      <div>
-        <div className="t4-3">Invalid Key</div> Please provide correct key
-      </div>,
-      {
-        appearance: "error",
-        autoDismiss: true,
-      }
-    );
-  }
+
 
   useEffect(() => {
     const quizUrl =
@@ -112,30 +96,6 @@ function QuizTestPage() {
       window.removeEventListener("popstate", onBackButtonEvent);
     };
   }, []);
-
-  // function getProtectedQuiz() {
-  //   console.log("protected");
-
-  //   const quizUrl =
-  //     CONF.baseUrl +
-  //     "user/" +
-  //     userProfile.profile.profile.userId +
-  //     "/quizshelf/" +
-  //     quizId;
-  //   const headers = {
-  //     "quiz-key": key,
-  //   };
-
-  //   fetch(quizUrl, { headers: headers }).then((response) => {
-  //     if (!response.ok) throw new Error(response.status);
-  //     else return response.json();
-  //   })
-  //   .then((data) => {
-  //     setQuizdata(data), setLoading(false);
-  //   })
-  //   .catch((error) => failedQuizKey());
-
-  // }
 
   const onBackButtonEvent = (e) => {
     e.preventDefault();
@@ -217,8 +177,11 @@ function QuizTestPage() {
     console.log("res", newres);
   }
   function onNext() {
+    setSlide('')
+
     if (nav.page == "section") {
       setNav({ page: "question", sectionId: nav.sectionId, questionId: 0 });
+      setSlide('slide-out')
       return;
     }
     if (nav.page == "question") {
@@ -230,6 +193,7 @@ function QuizTestPage() {
           sectionId: nav.sectionId,
           questionId: nav.questionId + 1,
         });
+        setSlide('slide-out')
         return;
       }
 
@@ -240,6 +204,7 @@ function QuizTestPage() {
           sectionId: nav.sectionId + 1,
           questionId: nav.questionId,
         });
+        setSlide('slide-out')
         return;
       }
     }
@@ -254,6 +219,7 @@ function QuizTestPage() {
         sectionId: nav.sectionId - 1,
         questionId: questionId,
       });
+      setSlide('slide-in')
       return;
     }
     if (nav.page == "question" && nav.questionId - 1 >= 0) {
@@ -262,6 +228,7 @@ function QuizTestPage() {
         sectionId: nav.sectionId,
         questionId: nav.questionId - 1,
       });
+      setSlide('slide-in')
       return;
     } else {
       setNav({
@@ -269,8 +236,10 @@ function QuizTestPage() {
         sectionId: nav.sectionId,
         questionId: nav.questionId,
       });
+      setSlide('slide-in')
       return;
     }
+
   }
 
   function onNavigate(page, sectionId, questionId) {
@@ -323,6 +292,7 @@ function QuizTestPage() {
                   navigate={onNavigate}
                   submitQuiz={submitQuiz} timer={timer}
                   explorerdata={quizdata.quiz.sections}
+                  slide={slide}
                 />
               </div>
             )}

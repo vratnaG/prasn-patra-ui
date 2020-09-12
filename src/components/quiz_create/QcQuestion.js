@@ -1,9 +1,6 @@
 import React, { useState } from "react";
 import { qcAddOption, qcState } from "../../utilities/QuizCreateUtils";
 import Description from "./Description";
-import "../../styles/popup.css";
-import "../../styles/qc.css";
-import Attachment from "./Attachment";
 import Evaluation from "./Evaluation";
 import { useTranslation } from "react-i18next";
 

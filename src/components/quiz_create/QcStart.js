@@ -1,7 +1,4 @@
 import React, { useState } from "react";
-import "../../styles/qcstartpage.css";
-import "../../styles/popup.css";
-import "../../styles/qc.css";
 import { qcAddSection } from "../../utilities/QuizCreateUtils";
 import CONF from "../../config.json";
 import Loading from "../Loading";
@@ -9,7 +6,6 @@ import { useHistory } from "react-router-dom";
 import Popup from "reactjs-popup";
 import { useTranslation } from "react-i18next";
 import imgUrlResolver from '../../utilities/api';
-import QuizKeyPage from "../../pages/QuizKeyRequired";
 
 function EditLogo(props) {
   var logoUrl = CONF.defaultLogo;

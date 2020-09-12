@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import "../../styles/popup.css";
 import Attachment from "./Attachment";
 import TextArea from "./TextArea";
 import Popup from "reactjs-popup";

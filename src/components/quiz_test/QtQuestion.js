@@ -14,7 +14,7 @@ function QtQuestion(props) {
       </div>
       <div className="content-container">
         {/* <div className="left-content"></div> */}
-        <div className='main-content'>
+        <div id={props.slide} className='wrapper main-content'>
           <div className="display-t4-1">Question {props.data.id}</div>
           <Description data={props.data.questionDescription} />
           <div>

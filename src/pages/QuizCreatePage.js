@@ -1,7 +1,6 @@
 import React, { useState, useContext } from "react";
 import { useHistory } from "react-router-dom";
 import CONF from "../config.json";
-import "../styles/popup.css";
 import Popup from "reactjs-popup";
 import imgUrlResolver from '../utilities/api';
 import { useTranslation } from "react-i18next";

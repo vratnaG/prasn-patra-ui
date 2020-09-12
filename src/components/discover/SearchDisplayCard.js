@@ -1,5 +1,4 @@
 import React, { useState, useContext } from "react";
-import "../../styles/search_display_card.css";
 import axios from "axios";
 import CONF from "../../config.json";
 import { useHistory } from "react-router";

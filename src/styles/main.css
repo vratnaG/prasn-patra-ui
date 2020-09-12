@@ -18,6 +18,18 @@ body {
   );
 }
 
+.loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 16px solid #f3f3f3; /* Light grey */
+  border-top: 16px solid #3498db; /* Blue */
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 2s linear infinite;
+}
+
 input {
   border: 0;
   outline: 0;
@@ -26,6 +38,7 @@ input {
   /* color: #ccc; */
   /* width: 100%; */
 }
+
 input:focus {
   border-color: black;
 }
@@ -54,25 +67,7 @@ button:hover {
   height: 30px;
   /* background-color: black; */
 }
-.t4-1 {
-  font-size: x-large;
-}
-.t4-2 {
-  font-size: large;
-  color: gray;
-}
-.t4-3 {
-  font-size: medium;
-  color: hotpink;
-}
-.t4-4 {
-  font-size: small;
-}
-.display-t4-1 {
-  font-size: x-large;
-  margin-top: 0.5cm;
-  margin-bottom: 0.25cm;
-}
+
 .btn-round-1 {
   height: 30px;
   border-radius: 20px;
@@ -117,35 +112,7 @@ button:hover {
   padding-top: 2px;
   padding-bottom: 2px;
 }
-.square-round-1 {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 50px;
-  height: 50px;
-  border-radius: 15px;
-  /* padding-top: 15px;
-    padding-bottom: 15px; */
-  border: none;
-  color: #e7e7e7;
-  background-color: black;
-  font-size: large;
-}
 
-.square-round-2 {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 80px;
-  height: 80px;
-  border-radius: 15px;
-  /* padding-top: 15px;
-    padding-bottom: 15px; */
-  border: none;
-  color: #e7e7e7;
-  background-color: black;
-  font-size: large;
-}
 .li-content-1 {
   flex: 1 1 10vw;
   background-color: rgba(255, 255, 255, 0.7);
@@ -159,16 +126,6 @@ button:hover {
   display: flex;
   align-items: stretch;
   align-content: center;
-}
-.vspace-0 {
-  margin-top: 0.5cm;
-}
-
-.vspace-1 {
-  margin-top: 1cm;
-}
-.hspace-1 {
-  margin-left: 1cm;
 }
 
 .img-wrap {
@@ -216,26 +173,6 @@ button:hover {
 [type="file"] + label {
   font-size: small;
 }
-.loader {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border: 16px solid #f3f3f3; /* Light grey */
-  border-top: 16px solid #3498db; /* Blue */
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  animation: spin 2s linear infinite;
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
 
 .active-1 {
   width: 10px;
@@ -275,26 +212,6 @@ button:hover {
   flex-direction: row;
 }
 
-div.slide-up {
-  overflow: hidden;
-}
-div.slide-up {
-  animation: 0.5s slide-up;
-  margin-top: 0%;
-}
-
-@keyframes slide-up {
-  from {
-    margin-top: 100%;
-    height: 300%;
-  }
-
-  to {
-    margin-top: 0%;
-    height: 100%;
-  }
-}
-
 .header-1 {
   background-color: orange;
   height: 40px;
@@ -325,6 +242,7 @@ div.slide-up {
   background-color: pink;
   width: 0%;
 }
+
 .right-content-ques-panel {
   display: none;
   width: 0%;
@@ -333,6 +251,20 @@ div.slide-up {
     rgb(14, 174, 248),
     rgb(25, 119, 156)
   );
+}
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.content-container {
+  display: flex;
+  padding: 0.2em;
+  min-height: 100%;
+  margin-bottom: 4%;
+  background-color: ivory;
 }
 
 @media only screen and (min-width: 900px) {
@@ -353,20 +285,104 @@ div.slide-up {
   }
 }
 
-.page-container {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+
+div.slide-up {
+  overflow: hidden;
+}
+div.slide-up {
+  animation: 0.5s slide-up;
+  margin-top: 0%;
 }
 
-.content-container {
-  display: flex;
-  padding: 0.2em;
-  min-height: 100%;
-  margin-bottom: 4%;
-  background-color: ivory;
+@keyframes slide-up {
+  from {
+    margin-top: 100%;
+    height: 300%;
+  }
+
+  to {
+    margin-top: 0%;
+    height: 100%;
+  }
 }
 
-.yellow {
-  background-color: rgba(255, 251, 0, 0.829) !important;
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 
+===============================================================================================
+
+Tags 
+
+===============================================================================================
+*/
+
+.primary, .un-attempted{
+  background-color: darkcyan !important;
+} 
+
+.secondary, .p-correct{
+  background-color: slategray !important;
+}
+
+.success, .correct{
+  background-color: green !important;
+}
+
+.danger, .incorrect{
+  background-color: red !important;
+}
+
+.warning{
+  background-color: yellow !important;
+}
+
+.info{
+  background-color: darkgreen !important;
+}
+
+.light{
+  background-color: lavender;
+}
+
+.dark{
+  background-color: black;
+}
+
+.muted{
+  background-color:gray;
+}
+
+.white{
+  background-color: white;
+}
+
+
+/* 
+===============================================================================================
+
+Spaces 
+
+===============================================================================================
+*/
+.padding-1{
+  padding: 2px;
+}
+
+.vspace-0 {
+  margin-top: 0.5cm;
+}
+
+.vspace-1 {
+  margin-top: 1cm;
+}
+.hspace-1 {
+  margin-left: 1cm;
 }
