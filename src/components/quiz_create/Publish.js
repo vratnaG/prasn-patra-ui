@@ -34,12 +34,24 @@ function Publish(props) {
       quizdata: props.quizdata,
     });
   }
+  function publishQuiz(){
+    var pubConfirm = confirm("Sure! You can't edit this test in future once published!")
+    if(!pubConfirm) return;
 
+    setPublish("published", !props.quizdata.published)
+    props.syncQuiz({type: "upload"}, props.quizdata.id)
+  }
   return (
     <div>
       <div className="nav header-1">
         <button id="back_button" onClick={() => back()}>
           <i className="fa fa-chevron-left" />
+        </button>
+        <button
+          className="btn-round-1"
+          onClick={() => props.syncQuiz({type: "upload"}, props.quizdata.id)}
+        >
+          save
         </button>
       </div>
       <div className="content-container">
@@ -50,14 +62,14 @@ function Publish(props) {
           <div className="display-t4-1">Tags</div>
           <Tags data={props.tags} onUpdate={updateTags} />
           <div className="vspace-0" />
-          <div className="nav">
+          {/* <div className="nav">
             <label>Publish </label>{" "}
             <input
               type="checkbox"
               onChange={(e) => setPublish("published", e.target.checked)}
               checked={props.quizdata.published}
             />
-          </div>
+          </div> */}
           <div className="nav">
             <label> Expire</label>{" "}
             <DateTimePicker
@@ -72,6 +84,12 @@ function Publish(props) {
               value={new Date(props.quizdata.scheduledResult)}
             />
           </div>
+          <button
+          className="btn-round-1"
+          onClick={publishQuiz}
+        >
+          {props.quizdata.published?"Publish":"Unpublish"}
+        </button>
         </div>
         <div className='right-content'></div>
       </div>

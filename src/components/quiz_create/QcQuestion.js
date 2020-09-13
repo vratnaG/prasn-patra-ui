@@ -175,7 +175,7 @@ function QcQuestion(props) {
         </div>
         <button
           className="btn-round-1"
-          onClick={() => back()}
+          onClick={() => props.syncQuiz({type: "upload"}, props.quizdata.id)}
         >
           save
         </button>

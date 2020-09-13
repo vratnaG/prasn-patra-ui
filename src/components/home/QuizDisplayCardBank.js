@@ -15,20 +15,7 @@ function QuizDisplayCardBank(props) {
   function delFromQuizBank() {
     props.delQuiz(props.data.id);
   }
-  function previewFromQuiz() {
-    axios
-      .get(`${Conf.basURL}/quizbank/${props.data.id}`)
-      .then((response) => {
-        //console.log(response.data);
-        setPreviewData(response.data);
-        //console.log(previewData);
-      })
-      .catch((error) => {
-        console.log(error);
-      });
 
-    setPreview(!preview);
-  }
   return (
     <div className="flex-col-1 basic-card">
       <div className="flex-row-1" id={props.data.id}>
@@ -38,7 +25,7 @@ function QuizDisplayCardBank(props) {
         <div className="li-content-1">
           <div className="title">{props.data.title}</div>
           <div className="subtitle">{props.data.subTitle}</div>
-          <div className="quiz-lang">{props.data.language}</div>
+          <div className="space-btw"><div className="quiz-lang">{props.data.language}</div> <i className={props.data.published? "fa fa-check-circle":"fa fa-braille"} aria-hidden="true"/> </div>
         </div>
       </div>
       <div className="flex-space-around">

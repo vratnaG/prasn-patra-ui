@@ -120,6 +120,8 @@ function QuizEditPage() {
   }
 
   function deleteSection(sectionId) {
+    var del = confirm("Are you sure want to delete section "+sectionId)
+    if(!del)return;
     dispatch({
       nav: { page: "quiz", sectionId: "NA", questionId: "NA" },
       quizdata: qcDeleteSection(sectionId, state.quizdata),
@@ -127,6 +129,9 @@ function QuizEditPage() {
   }
 
   function deleteQuestion(index) {
+    var del = confirm("Are you sure want to delete question "+index)
+    if(!del)return;
+
     const quizdata = qcDeleteQuestion(
       index,
       state.nav.sectionId,
@@ -138,6 +143,9 @@ function QuizEditPage() {
   }
 
   function deleteOption(index) {
+    var del = confirm("Are you sure want to delete option "+index)
+    if(!del)return;
+
     const quizdata = qcDeleteOption(
       index,
       state.nav.questionId,
@@ -157,6 +165,7 @@ function QuizEditPage() {
           nav={state.nav}
           quizdata={state.quizdata}
           onDeleteSection={deleteSection}
+          syncQuiz={syncQuiz}
         />
       )}
       {state.nav.page == "section" && (
@@ -166,6 +175,7 @@ function QuizEditPage() {
           quizdata={state.quizdata}
           onDelete={deleteSection}
           deleteQuestion={deleteQuestion}
+          syncQuiz={syncQuiz}
         />
       )}
       {state.nav.page == "question" && (
@@ -175,6 +185,7 @@ function QuizEditPage() {
           quizdata={state.quizdata}
           onDelete={deleteQuestion}
           deleteOption={deleteOption}
+          syncQuiz={syncQuiz}
         />
       )}
       {state.nav.page == "option" && (
@@ -183,6 +194,7 @@ function QuizEditPage() {
           nav={state.nav}
           quizdata={state.quizdata}
           onDelete={deleteOption}
+          syncQuiz={syncQuiz}
         />
       )}
       {state.nav.page == "publish" && (
