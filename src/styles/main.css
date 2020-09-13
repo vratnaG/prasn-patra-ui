@@ -5,8 +5,8 @@ body {
   /* background-color: mediumaquamarine; */
   background-image: linear-gradient(
     to right,
-    rgb(240,240,240),
-    rgb(232,232,232)
+    rgb(240, 240, 240),
+    rgb(232, 232, 232)
   );
   padding: 0.2em;
 }
@@ -14,11 +14,11 @@ body {
 #root {
   background-image: linear-gradient(
     to right,
-    rgb(220,220,220),
-    rgb(216,216,216)
+    rgb(220, 220, 220),
+    rgb(216, 216, 216)
   );
 }
-.logo{
+.logo {
   width: 25px;
   height: 25px;
   border-radius: 50%;
@@ -180,7 +180,7 @@ button:disabled {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width:100%;
+  width: 100%;
 }
 
 .center-h-1 {
@@ -195,7 +195,7 @@ button:disabled {
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  width:80%;
+  width: 80%;
 }
 
 .center-h-w100 {
@@ -203,7 +203,7 @@ button:disabled {
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  width:100%;
+  width: 100%;
 }
 
 [type="file"] {
@@ -235,7 +235,6 @@ button:disabled {
   top: 0;
   z-index: 999;
   background-color: white;
-  padding: 1em;
 }
 .btn-psn-btm {
   position: fixed;
@@ -260,7 +259,7 @@ button:disabled {
 }
 
 .footer-1 {
-  background-color: rgb(248,248,248);
+  background-color: rgb(248, 248, 248);
   padding: 2px;
   width: 100%;
   position: fixed;
@@ -287,8 +286,8 @@ button:disabled {
 .left-content {
   background-image: linear-gradient(
     to right,
-    rgb(240,240,240),
-    rgb(232,232,232)
+    rgb(240, 240, 240),
+    rgb(232, 232, 232)
   );
   width: 0%;
 }
@@ -297,8 +296,8 @@ button:disabled {
   width: 100%;
   background-image: linear-gradient(
     to right,
-    rgb(240,240,240),
-    rgb(232,232,232)
+    rgb(240, 240, 240),
+    rgb(232, 232, 232)
   );
   padding: 0.2em;
 }
@@ -306,8 +305,8 @@ button:disabled {
 .right-content {
   background-image: linear-gradient(
     to right,
-    rgb(220,220,220),
-    rgb(216,216,216)
+    rgb(220, 220, 220),
+    rgb(216, 216, 216)
   );
   width: 0%;
 }
@@ -317,11 +316,10 @@ button:disabled {
   width: 0%;
   background-image: linear-gradient(
     to right,
-    rgb(220,220,220),
-    rgb(216,216,216)
+    rgb(220, 220, 220),
+    rgb(216, 216, 216)
   );
 }
-
 
 div.slide-up {
   overflow: hidden;
@@ -343,7 +341,6 @@ div.slide-up {
   }
 }
 
-
 @keyframes spin {
   0% {
     transform: rotate(0deg);
@@ -361,46 +358,49 @@ Tags
 ===============================================================================================
 */
 
-.primary, .un-attempted{
+.primary,
+.un-attempted {
   background-color: darkcyan !important;
-} 
+}
 
-.secondary, .p-correct{
+.secondary,
+.p-correct {
   background-color: slategray !important;
 }
 
-.success, .correct{
+.success,
+.correct {
   background-color: green !important;
 }
 
-.danger, .incorrect{
+.danger,
+.incorrect {
   background-color: red !important;
 }
 
-.warning{
+.warning {
   background-color: yellow !important;
 }
 
-.info{
+.info {
   background-color: darkgreen !important;
 }
 
-.light{
+.light {
   background-color: lavender !important;
 }
 
-.dark{
+.dark {
   background-color: black !important;
 }
 
-.muted{
-  background-color:gray !important;
+.muted {
+  background-color: gray !important;
 }
 
-.white{
+.white {
   background-color: white !important;
 }
-
 
 /* 
 ===============================================================================================
@@ -409,7 +409,7 @@ Spaces
 
 ===============================================================================================
 */
-.padding-1{
+.padding-1 {
   padding: 2px;
 }
 
@@ -423,7 +423,6 @@ Spaces
 .hspace-1 {
   margin-left: 1cm;
 }
-
 
 /* 
 ===============================================================================================

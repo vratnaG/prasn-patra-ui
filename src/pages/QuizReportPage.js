@@ -62,7 +62,7 @@ function QuizReportPage() {
           {!(quizdata || result) && <Loading />}
           {quizdata && result && (
             <div >
-              <div className="center-h-w100">
+              <div className="flex-space-around">
                 <button className="t4-1" onClick={() => prevReport()}>
                   <i className="fa fa-caret-left" />
                 </button>

@@ -17,8 +17,8 @@ function AnsDesc(props) {
             <div className="display-t4-1">Answer Description</div>
             <Description data={props.data.answerDescription} />
           </div>
+          <div className="right-content"></div>
         </div>
-        <div className="right-content"></div>
       </div>
     </div >
   );
