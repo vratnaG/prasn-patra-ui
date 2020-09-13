@@ -32,16 +32,16 @@ function QuizDisplayCardBank(props) {
   return (
     <div className="flex-col-1 basic-card">
       <div className="flex-row-1" id={props.data.id}>
-        <div className="center-hv-1">
+        <div className="center-v-1">
           <img className="square-round-1" src={props.data.logo} alt="" />
         </div>
-        <div className="flex-col-1">
+        <div className="li-content-1">
           <div className="title">{props.data.title}</div>
           <div className="subtitle">{props.data.subTitle}</div>
           <div className="quiz-lang">{props.data.language}</div>
         </div>
       </div>
-      <div className="nav">
+      <div className="flex-space-around">
         <button className="btn-round-1" onClick={delFromQuizBank}>{t("delete")}</button>
         <button className="btn-round-1" >{t("clone")}</button>
         <button className="btn-round-1" onClick={() => history.push("/edit/" + props.data.id)}>{t("edit")}</button>

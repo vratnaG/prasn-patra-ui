@@ -46,7 +46,7 @@ function EditLogoPopup(props) {
 
 
   return (
-    <div className="center-hv-1">
+    <div className="center-v-1">
       <button onClick={props.close}>&times;</button>
       <input
         type="text"
@@ -140,7 +140,7 @@ function QuizCreatePage() {
       <div className="content-container">
         <div className="left-content"></div>
         <div className='main-content'>
-          <div className="center-hv-1">
+          <div className="center-v-1">
             <div>
               <img
                 id="title_logo"

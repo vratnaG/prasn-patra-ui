@@ -11,7 +11,7 @@ function EditLogo(props) {
   var logoUrl = CONF.defaultLogo;
 
   return (
-    <div className="center-hv-1">
+    <div className="center-v-1">
       <a className="close" onClick={props.close}>
         &times;
       </a>

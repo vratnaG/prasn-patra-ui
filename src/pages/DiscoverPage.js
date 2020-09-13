@@ -4,12 +4,15 @@ import axios from "axios";
 import CONF from "../config.json";
 import { useHistory } from "react-router";
 import { UserContext } from "../routes";
+import QuizDetailPage from "../components/discover/QuizDetailPage";
+import { Language } from "./LanguagePage";
 
 function DiscoverPage() {
   const userProfile = useContext(UserContext)
   const [searchText, setSearchText] = useState("");
   const [searchResult, setSearchResult] = useState([]);
   const [skip, setSkip] = useState(0);
+  const [detail, setDetail] = useState(false);
   const history = useHistory();
 
   useEffect(() => {
@@ -36,8 +39,10 @@ function DiscoverPage() {
         console.log(err);
       });
   }
-
-  return (
+function closeDetail(){
+  setDetail(false)
+}
+  return (detail==false?
     <div className="page-container">
       <div className="nav header-1">
         <button
@@ -51,11 +56,10 @@ function DiscoverPage() {
       <div className="content-container">
         <div className="left-content"></div>
         <div className='main-content'>
-          <div className="center-hv-1">
-            <div className="search-form">
+          <div className="center-h-w100">
               <input
                 type="text"
-                id="search-box"
+                className="search-input-box"
                 placeholder="Discover..."
                 onChange={(e) => {
                   setSearchText(e.target.value);
@@ -65,13 +69,12 @@ function DiscoverPage() {
               />
               <button className="btn-square-1" onClick={(e) => getSearchResult()}>
                 search
-          </button>
-            </div>
+              </button>              
           </div>
           {
             searchResult.length ? (
-              <div className="center-hv-1">
-                <SearchResult data={searchResult} />
+              <div className="center-v-1">
+                <SearchResult data={searchResult} showDetails={setDetail}/>
                 <button
                   className="btn-round-1"
                   onClick={(e) => {
@@ -86,8 +89,8 @@ function DiscoverPage() {
         </div >
         <div className='right-content'></div>
       </div>
-      <div className="footer-1 nav"><div>Prasn Patra</div><div>v0.0.1</div></div>
-    </div>
+      <div className="footer-1 center-v-1"><Language/></div>
+    </div> : <QuizDetailPage close={closeDetail} quizId={detail}/>
   );
 }
 export default DiscoverPage;

@@ -7,10 +7,6 @@ import Popup from "reactjs-popup";
 import { useToasts } from "react-toast-notifications";
 function SearchDisplayCard(props) {
   const userProfile = useContext(UserContext)
-  const [infoactive, setInfoActive] = useState(false);
-  const onClick = () => history.push("detail/" + props.data.id);
-  const onClickPop = () => setInfoActive(false);
-  const history = useHistory();
   var keyvalue = null;
   const { addToast } = useToasts();
 
@@ -73,29 +69,29 @@ function SearchDisplayCard(props) {
   return (
     <div>
       <div className="li-body-1 quiz-display-card" id={props.data.id}>
-        <div className="center-hv-1">
+        <div className="center-v-1">
           <img className="square-round-1" src={props.data.logo} alt="" />
         </div>
         <div className="li-content-1">
           <div className="t4-2">{props.data.title}</div>
           <div className="t4-3">{props.data.subTitle}</div>
           <div className="quiz-lang">{props.data.language}</div>
-          <div className="search-add-info">
-            <div className="search-add">
-              {!props.data.protected ? <button onClick={addToQuizshelf}>Add</button> : <Popup
+          <div className="flex-space-around">
+              {!props.data.protected ? <button className="btn-round-1" onClick={addToQuizshelf}>Add</button> : <Popup
                 modal={true}
-                trigger={<button className="btn-round-1">Add <i className="fa fa-lock" /></button>}
+                trigger={<button className="btn-round-1" >Add <i className="fa fa-lock" /></button>}
                 closeOnDocumentClick={true}
               >
-                {close => <div height='400px' width='100px'><input type="text" maxLength='6' placeholder="input quiz key"
-                  onChange={(e) => keyvalue = e.target.value} /> <button onClick={() => addProtectedQuiz(close)}>Add</button><button onClick={close}>exit</button></div>}
+                {close => <div className="flex-col-1">
+                  <button className="btn-circle-1" onClick={close}>X</button>
+                  <div className="vspace-1"/>
+                  <input type="text" maxLength='6' placeholder="input quiz key"
+                  onChange={(e) => keyvalue = e.target.value} /> 
+                  <div className="vspace-1"/>
+                  <button className="btn-round-1" onClick={() => addProtectedQuiz(close)}>Add</button></div>
+                }
               </Popup>}
-            </div>
-            <div className="search-info">
-              <button onClick={onClick}>Info</button>
-              {infoactive ? <p>info not available</p> : null}
-
-            </div>
+              <button className="btn-round-1" onClick={()=>props.showDetails(props.data.id)}>Info</button>
           </div>
         </div>
       </div>

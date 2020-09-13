@@ -7,7 +7,7 @@ function SearchResult(props) {
     <div className="quiz-list-container">
       {props.data.map((quizCard) => (
         <div className="quiz-item-len">
-          <SearchDisplayCard data={quizCard} />
+          <SearchDisplayCard data={quizCard} showDetails={props.showDetails}/>
        </div>
       ))}
     </div>

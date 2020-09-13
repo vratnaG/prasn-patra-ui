@@ -17,7 +17,7 @@ function QuizListContainer(props) {
       </div>
     ))
   ) : (
-      <div className="center-hv-w100"><div>{"Click on discover to explore and add question paper"}</div></div>
+      <div className="center-v-w100"><div>{"Click on discover to explore and add question paper"}</div></div>
     );
 }
 
@@ -77,7 +77,7 @@ function QuizShelf() {
   }
 
   return (
-    <div className="center-hv-1">
+    <div className="center-v-1">
       <div className="vspace-0" />
       <button className="btn-round-1" onClick={() => history.push("/discover")}>
         {t("discover")}

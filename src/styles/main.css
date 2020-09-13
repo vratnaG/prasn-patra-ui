@@ -125,9 +125,9 @@ button:disabled {
 
 .li-content-1 {
   flex: 1 1 10vw;
-  background-color: rgba(255, 255, 255, 0.7);
+  /* background-color: rgba(255, 255, 255, 0.7); */
   text-align: left;
-  border: 2px solid white;
+  /* border: 2px solid white; */
   border-radius: 2px;
   /* margin: 2vmin; */
   padding: 2vmin;
@@ -167,16 +167,39 @@ button:disabled {
   justify-content: center;
 }
 
-.center-hv-1 {
+.center-v-1 {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
 }
 
-.center-hv-w100 {
+.center-v-w100 {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width:100%;
+}
+
+.center-h-1 {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.center-h-w80 {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width:80%;
+}
+
+.center-h-w100 {
+  display: flex;
+  flex-direction: row;
   justify-content: center;
   align-items: center;
   width:100%;

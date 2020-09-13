@@ -13,7 +13,7 @@ function QtInstruction(props) {
                 </div>
                 <div className='right-content'></div>
             </div>
-            <div className="footer-1 nav"><div className="center-hv-1 btn-psn-btm">
+            <div className="footer-1 nav"><div className="center-v-1 btn-psn-btm">
                 <button className="btn-round-1" onClick={() => props.start(true)}>Start</button>
             </div></div>
         </div>

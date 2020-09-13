@@ -68,7 +68,7 @@ export default () => {
         </div>
         <div className="right-content"></div>
       </div>
-      <div className="footer-1 center-hv-1">
+      <div className="footer-1 center-v-1">
         <Language/>
       </div>
     </div>

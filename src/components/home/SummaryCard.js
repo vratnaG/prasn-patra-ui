@@ -30,7 +30,7 @@ function SummaryCard(props) {
   }, []);
 
   return (
-    <div className="center-hv-1">
+    <div className="center-v-1">
       <div className="summary-card">
       <div className="t4-2">Summary</div>
       {data}

@@ -37,7 +37,7 @@ function Attachment(props) {
   }
 
   return (
-    <div className="center-hv-1">
+    <div className="center-v-1">
       
       <div>
       <button className="btn-circle-1 float-right" onClick={props.close}>X</button>

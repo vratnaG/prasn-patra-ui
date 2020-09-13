@@ -21,7 +21,7 @@ function QuizListContainer(props) {
       </div>
     ))
     : (
-      <div className="center-hv-w100"><div>{"Create Your first Question Paper"}</div></div>
+      <div className="center-v-w100"><div>{"Create Your first Question Paper"}</div></div>
     );
 }
 
@@ -89,7 +89,7 @@ function QuizBank() {
   }
 
   return (
-    <div className="center-hv-1">
+    <div className="center-v-1">
       <div className="vspace-0" />
       <button
         className="btn-round-1"
