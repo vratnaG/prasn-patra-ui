@@ -4,6 +4,8 @@ import CONF from "../config.json";
 import Report from "../components/reports/Report";
 import Loading from "../components/Loading";
 import { UserContext } from "../routes";
+import { Language } from "./LanguagePage";
+
 function QuizReportPage() {
   const userProfile = useContext(UserContext)
   const [result, setResult] = useState(null);
@@ -13,8 +15,8 @@ function QuizReportPage() {
   let { quizId } = useParams();
   const history = useHistory();
   useEffect(() => {
-    const evalUrl = CONF.baseUrl +"user/"+userProfile.profile.profile.userId + "/quizbank/" + quizId + "/evaluate"
-    const quizUrl = CONF.baseUrl +"user/"+userProfile.profile.profile.userId + "/quizshelf/" + quizId
+    const evalUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizbank/" + quizId + "/evaluate"
+    const quizUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizshelf/" + quizId
     fetch(evalUrl)
       .then((response) => response.json())
       .then((data) => {
@@ -43,39 +45,42 @@ function QuizReportPage() {
   }
 
   return (
-    <div>
-      <div className="display-t4-1">
-        Report Card
+    <div className="page-container">
+      <div className="header-1">
         <button
-          className="btn-circle-1 float-right"
           onClick={() => history.push("/")}
         >
-          X
+          <i className="fa fa-chevron-left" />
         </button>
       </div>
-      {!(quizdata || result) && <Loading />}
-      {quizdata && result && (
-        <div>
-          <div className="nav">
-            <button onClick={() => prevReport()}>
-              <i className="fa fa-chevron-left" />
-            </button>
+      <div className="content-container">
+        <div className="left-content"></div>
+        <div className="main-content">
+          <div className="display-t4-1">
+            Report Card
+      </div>
+          {!(quizdata || result) && <Loading />}
+          {quizdata && result && (
+            <div >
+              <div className="center-h-w100">
+                <button className="t4-1" onClick={() => prevReport()}>
+                  <i className="fa fa-caret-left" />
+                </button>
 
-            <div className="li-content-1 t4-3">
-              {new Date(result[reportCursor].datetime).toString()}
+                <div className="btn-circle-1">{reportCursor + 1}</div>
+                {/* {new Date(result[reportCursor].datetime).toString()} */}
+                <button className="t4-1" onClick={() => nextReport()}>
+                  <i className="fa fa-caret-right" />
+                </button>
+              </div>
+              <div className="vspace-1" />
+              <Report data={quizdata.quiz.sections} report={result[reportCursor]} />
             </div>
-            <button onClick={() => nextReport()}>
-              <i className="fa fa-chevron-right" />
-            </button>
-          </div>
-          <div className="vspace-1"/>
-          <div className="nav t4-3">
-            <label>Times Attempted</label>
-            <label>{result.length}</label>
-          </div>
-          <Report data={quizdata.quiz.sections} report={result[reportCursor]} />
+          )}
         </div>
-      )}
+        <div className='right-content'></div>
+      </div>
+      <div className="footer-1 center-v-1"><Language /></div>
     </div>
   );
 }
