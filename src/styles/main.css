@@ -216,12 +216,10 @@ button:disabled {
 }
 
 .active-1 {
-  width: 10px;
-  background-color: black;
+  background-color: darkcyan;
 }
 .inactive-1 {
-  width: 10px;
-  background-color: gray;
+  background-color: none;
 }
 .float-left {
   float: left;

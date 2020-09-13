@@ -2,6 +2,13 @@ import React from "react";
 import Description from "./Description";
 
 function Options(props) {
+
+  function activeClass(item){
+    return props.response[props.questionId] &&
+                props.response[props.questionId].includes(item.id)
+                  ? "selected"
+                  : ""
+  }
   function onselect(id) {
     
     if (props.type == "multi-select-mcq" && props.response[props.questionId]) {
@@ -42,15 +49,10 @@ function Options(props) {
       )}
       {props.questionType == "single-select-mcq" &&
         props.data.map((item, index) => (
-          <div className="li-body-1" onClick={() => {onselect(item.id);}}>
+          <div className={"li-body-1 "+activeClass(item)} onClick={() => {onselect(item.id);}}>
              {/* <div className="t4-3">Option {item.id}</div> */}
             <div
-              className={
-                props.response[props.questionId] &&
-                props.response[props.questionId][0] == item.id
-                  ? "active-1"
-                  : "inactive-1"
-              }
+              className={"card-bar-w10px "+activeClass(item)}
               onClick={() => {
                 console.log("selected", item.id);
                 console.log("res", props.response);
@@ -58,28 +60,23 @@ function Options(props) {
               }}
             />
            
-            <div className="li-content-1">
+            <div className={"li-content-1 test-option-content "+activeClass(item)}>
               <Description data={item.optionDescription} />
             </div>
           </div>
         ))}
       {props.questionType == "multi-select-mcq" &&
         props.data.map((item, index) => (
-          <div className="li-body-1" onClick={() => {onselect(item.id);}}>
+          <div className={"li-body-1"} onClick={() => {onselect(item.id);}}>
              {/* <div className="t4-3">Option {item.id}</div> */}
             <div
-              className={
-                props.response[props.questionId] &&
-                props.response[props.questionId].includes(item.id)
-                  ? "active-1"
-                  : "inactive-1"
-              }
+              className={"card-bar-w10px "+activeClass(item)}
               onClick={() => {
                 onselect(item.id);
               }}
             />
            
-            <div className="li-content-1">
+            <div className={"li-content-1 test-option-content "+activeClass(item)}>
               <Description data={item.optionDescription} />
             </div>
           </div>
