@@ -46,7 +46,7 @@ function QuizReportPage() {
 
   return (
     <div className="page-container">
-      <div className="header-1">
+      <div className="header-1 nav">
         <button
           onClick={() => history.push("/")}
         >

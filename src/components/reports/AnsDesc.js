@@ -4,7 +4,7 @@ function AnsDesc(props) {
   return (
     <div>
       <div className="top-start">
-        <div className="header-1">
+        <div className="header-1 nav">
           <button onClick={() => props.close()}>
             <i className="fa fa-chevron-left" />
           </button>
