@@ -188,8 +188,8 @@ function QcStart(props) {
               value={props.quizdata.quiz.language}
               onChange={(e) => updateQuiz("language", e.target.value)}
             >
-              <option value="english">{t("english")}</option>
-              <option value="hindi">{t("hindi")}</option>
+              <option value="English">{t("english")}</option>
+              <option value="Hindi">{t("hindi")}</option>
             </select>
           </div>
           <div className="vspace-0" />
