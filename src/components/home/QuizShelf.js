@@ -44,19 +44,24 @@ function QuizShelf() {
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(reducer, initialState);
   const [reload, setReload] = useState(true);
+  const [skip, setSkip] = useState(0);
+
+  function setLimit() {
+    setSkip(skip + 10);
+  }
 
   useEffect(() => {
     console.log("quiz_shelf:", state);
-    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizshelf/"
+    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizshelf?skip=" + skip + "&limit=10";
     axios
       .get(shelfUrl)
       .then((response) => {
-        dispatch({ type: "FETCH_SUCCESS", payload: response.data });
+        dispatch({ type: "FETCH_SUCCESS", payload: [...state.data, ...response.data] });
       })
       .catch((error) => {
         dispatch({ type: "FETCH_ERROR" });
       });
-  }, [reload]);
+  }, [reload, skip]);
 
   function delFromQuizshelf(quesId) {
 
@@ -87,10 +92,13 @@ function QuizShelf() {
         <div className="quiz-item-loading-container">
           <Loading />
         </div>
-      ) : (
-          <div className="quiz-list-container">
-            <QuizListContainer data={state.data} delQuiz={delFromQuizshelf} />
-          </div>
+      ) : (<div>
+        <div className="quiz-list-container">
+          <QuizListContainer data={state.data} delQuiz={delFromQuizshelf} />
+        </div>
+        <div className="center-h-1"><button onClick={() => setLimit()}>Show more</button></div>
+      </div>
+
         )}
       {state.error ? state.error : null}
     </div>

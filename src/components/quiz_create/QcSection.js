@@ -82,11 +82,11 @@ function QcSection(props) {
           <i className="fa fa-chevron-left" />
         </button>
         <div className="flex-raster-1">
-          <button> 
+          <button>
             Section {props.nav.sectionId + 1}
           </button>
         </div>
-        <button className="btn-round-1" onClick={() => props.syncQuiz({type: "upload"}, props.quizdata.id)}>
+        <button className="btn-round-1" onClick={() => { props.syncQuiz({ type: "upload" }, props.quizdata.id); back() }}>
           save
         </button>
       </div>

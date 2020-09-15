@@ -166,16 +166,16 @@ function QcQuestion(props) {
           <i className="fa fa-chevron-left" />
         </button>
         <div className="flex-raster-1">
-          <button onClick={() => back()}> 
-            Section {props.nav.sectionId + 1} {"  "} <i className="fa fa-angle-right" /> 
+          <button onClick={() => back()}>
+            Section {props.nav.sectionId + 1} {"  "} <i className="fa fa-angle-right" />
           </button>
           <button className="">
             Question {props.nav.questionId + 1}
-          </button>          
+          </button>
         </div>
         <button
           className="btn-round-1"
-          onClick={() => props.syncQuiz({type: "upload"}, props.quizdata.id)}
+          onClick={() => { props.syncQuiz({ type: "upload" }, props.quizdata.id); back() }}
         >
           save
         </button>
@@ -243,8 +243,8 @@ function QcQuestion(props) {
             nav={props.nav}
             quizdata={props.quizdata}
           />
-        <div className="vspace-1"></div>
-        <button className="btn-round-1 danger" onClick={() => props.onDelete(props.nav.questionId, props.nav.sectionId)}>remove</button>
+          <div className="vspace-1"></div>
+          <button className="btn-round-1 danger" onClick={() => props.onDelete(props.nav.questionId, props.nav.sectionId)}>remove</button>
         </div>
         <div className='right-content'></div>
       </div>

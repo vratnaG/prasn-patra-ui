@@ -6,7 +6,7 @@ import CONF from "../../config.json";
 import Loading from "../Loading";
 import { useTranslation } from "react-i18next";
 import axios from "axios"
-import {UserContext} from '../../routes';
+import { UserContext } from '../../routes';
 
 // import QuizFullBody from "./QuizFullBody";
 
@@ -51,26 +51,31 @@ function QuizBank() {
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(reducer, initialState);
   const [reload, setReload] = useState(true);
+  const [skip, setSkip] = useState(0);
+
+  function setLimit() {
+    setSkip(skip + 10);
+  }
 
   useEffect(() => {
     console.log("quiz_bank:", state);
-    const bankUrl = CONF.baseUrl +"user/"+ userProfile.profile.profile.userId + "/quizbank"
+    const bankUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizbank?skip=" + skip + "&limit=10"
 
     axios
       .get(bankUrl)
       .then((response) => {
-        dispatch({ type: "FETCH_SUCCESS", payload: response.data });
+        dispatch({ type: "FETCH_SUCCESS", payload: [...state.data, ...response.data] });
       })
       .catch((error) => {
         dispatch({ type: "FETCH_ERROR" });
       });
-  }, [reload]);
+  }, [reload, skip]);
 
   function delFromQuizshelf(quesId) {
 
-    if (!confirm("Are you sure you want to delete \n"+quesId)) return;
+    if (!confirm("Are you sure you want to delete \n" + quesId)) return;
 
-    const bankUrl = CONF.baseUrl +"user/"+ userProfile.profile.profile.userId + "/quizbank/"+ quesId
+    const bankUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizbank/" + quesId
     axios
       .delete(bankUrl)
       .then((res) => {
@@ -104,10 +109,12 @@ function QuizBank() {
         <div className="quiz-item-loading-container">
           <Loading />
         </div>
-      ) : (
-          <div className="quiz-list-container">
-            <QuizListContainer data={state.data} delFromQuizshelf={delFromQuizshelf} />
-          </div>
+      ) : (<div>
+        <div className="quiz-list-container">
+          <QuizListContainer data={state.data} delFromQuizshelf={delFromQuizshelf} />
+        </div>
+        <div className="center-h-1"><button onClick={() => setLimit()}>Show more</button></div>
+      </div>
         )}
       {state.error ? state.error : null}
     </div>

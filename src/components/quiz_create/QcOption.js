@@ -54,18 +54,18 @@ export default function QcOption(props) {
           <i className="fa fa-chevron-left" />
         </button>
         <div className="flex-raster-1">
-          <button onClick={() => backToSection()}> 
-            Section {props.nav.sectionId + 1} {"  "} <i className="fa fa-angle-right" /> 
+          <button onClick={() => backToSection()}>
+            Section {props.nav.sectionId + 1} {"  "} <i className="fa fa-angle-right" />
           </button>
           <button className="" onClick={() => back()}>
-            Question {props.nav.questionId + 1} {"  "} <i className="fa fa-angle-right" /> 
-          </button>          
+            Question {props.nav.questionId + 1} {"  "} <i className="fa fa-angle-right" />
+          </button>
           <button>Option {props.nav.optionId + 1}</button>
         </div>
 
         <button
           className="btn-round-1"
-          onClick={() => props.syncQuiz({type: "upload"}, props.quizdata.id)}
+          onClick={() => { props.syncQuiz({ type: "upload" }, props.quizdata.id); back() }}
         >
           save
         </button>
@@ -89,7 +89,7 @@ export default function QcOption(props) {
               <label htmlFor="is-correct-ans" className="t4-2">Correct Answer </label>
 
               <input
-              id="is-correct-ans" 
+                id="is-correct-ans"
                 type="checkbox"
                 onChange={(e) =>
                   e.target.checked
@@ -101,7 +101,7 @@ export default function QcOption(props) {
             </div>
           )}
           {quesType === "multi-select-mcq" && (
-              <div className="">
+            <div className="">
               <label htmlFor="is-correct-ans" className="t4-2">Correct Answer </label>
               <input
                 id="is-correct-ans"
