@@ -36,6 +36,10 @@ body {
   animation: spin 2s linear infinite;
 }
 
+.spin {
+  animation: spin 2s linear infinite;
+}
+
 input {
   border: 0;
   outline: 0;
