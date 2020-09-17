@@ -54,3 +54,46 @@
   width: fit-content;
   height: 20px;
 }
+
+.avatar-1{
+  width: 100px;
+  height: 100px;
+  padding: 2px;
+  background-color: darkgrey;
+}
+
+.avatar-1:hover{
+  opacity: 0.7;
+  background-color: gray;
+}
+
+.container {
+  position: relative;
+ 
+}
+
+/* Make the image responsive */
+.container .avatar-1 {
+  width: 100px;
+  height: 100px;
+}
+
+/* Style the button and place it in the middle of the container/image */
+.container .holder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  
+  width: 100%;
+  transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  background: none;
+  opacity: 0.9;
+  border: none;
+  cursor: pointer;
+}
+.avatar-1  .holder:hover{
+  /* width: 100px;
+  height: 100px; */
+  background-color: gray;
+}

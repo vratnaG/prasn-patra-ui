@@ -56,6 +56,7 @@ function AppRouter() {
   const [user, dispatch] = useReducer(reducer, initialState);
 
   function handleRefresh(token) {
+    sessionStorage.setItem("token", token)
     console.log(
       "Called every time the token is refreshed so you can update it locally",
       token
@@ -63,6 +64,7 @@ function AppRouter() {
   }
 
    function handleLoginSuccess(token) {
+    sessionStorage.setItem("token", token)
     const username = JSON.parse(atob(token.split(".")[1])).preferred_username;
     console.log("username: ", username);
     // sessionStorage.setItem("username", "guest")

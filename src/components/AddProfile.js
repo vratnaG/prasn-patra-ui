@@ -1,23 +1,26 @@
 import React, { useState, useContext } from "react";
 import { UserContext } from "../routes";
 import Upload from "./Upload";
-import imgUrlResolver from '../utilities/api';
-
+import imgUrlResolver from "../utilities/api";
+const initialProfile = {
+  name: "",
+  gender: null,
+  avatarUrl: "http://picsum.photos/100",
+  relation: "self",
+};
 export default function AddProfile(props) {
-  const [name, setName] = useState("");
-  const [relation, setRelation] = useState("self");
-  const [propic, setPropic] = useState('');
+  const [profDetail, setProfDetail] = useState(
+    props.data ? props.data : initialProfile
+  );
 
-  function onSuccess(data) {
-    setPropic(data);
+  function setProfileAttr(attr, value){
+    let profile = {...profDetail};
+    profile[attr] = value;
+    setProfDetail(profile)
   }
 
   function onCreate() {
-    const profile = {
-      name: name,
-      relation: relation,
-    };
-    props.onCreate(profile);
+    props.onCreate(profDetail);
   }
   return (
     <div>
@@ -26,25 +29,40 @@ export default function AddProfile(props) {
           <i className="fa fa-chevron-left" />
         </button>
       </div>
-      <div>
-        {propic ?
-          <div className="center-h-1"><img className="top-logo-1" height="80px" width="80px" src={imgUrlResolver(propic)} />
-          </div>
-          : <Upload onSuccess={onSuccess} />}
-      </div>
       <div className="display-t4-1">Create Profile </div>
-      <div className="square-round-1">{name ? name[0] : "P"}</div>
+      <div className="container">
+        <img
+          className="avatar-1"
+          src={imgUrlResolver(profDetail.avatarUrl)}
+          alt="Snow"
+        />
+        <div className="holder center-h-1">
+          
+          <Upload
+            onSuccess={(data) =>
+              setProfDetail(() => {
+                return { ...profDetail, avatarUrl: data };
+              })
+            }
+            for={<i className="btn-circle-1 fa fa-pencil" />}
+          />
+        </div>
+      </div>
       <div className="vspace-0" />
       <div>
         <input
           placeholder="Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
+          value={profDetail.name}
+          onChange={(e) => setProfileAttr("name", e.target.value)
+          }
         />
       </div>
       <div className="vspace-0" />
       <div>
-        <select value={relation} onChange={(e) => setRelation(e.target.value)}>
+        <select
+          value={profDetail.relation}
+          onChange={(e) => setProfileAttr("relation", e.target.value)}
+        >
           <option value="self">Self</option>
           <option value="son">Son</option>
           <option value="daughter">Daughter</option>
@@ -52,7 +70,7 @@ export default function AddProfile(props) {
       </div>
       <div className="vspace-1" />
       <button className="btn-round-1" onClick={onCreate}>
-        Create
+        {props.data?"Update":"Create"}
       </button>
     </div>
   );

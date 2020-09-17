@@ -24,7 +24,7 @@ function Upload(props) {
 
 
     return (
-        <div className="center-v-1">
+        <div>
             {isUploading && <div className="fa-3x spin"><i className="fa fa-spinner" /></div>}
             {!isUploading && <div><input type="file" id="q-logo-file" onChange={(e) => uploadFile(e)} />
                 {props.for ? <button><label htmlFor="q-logo-file" > {props.for}</label></button> : <button className="btn-square-1">
