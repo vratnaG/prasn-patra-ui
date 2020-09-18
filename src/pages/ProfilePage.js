@@ -20,11 +20,7 @@ function Profiles(props) {
             {props.mode == edit && (
               <div className="padding-1">
                 <div className="container">
-                  <img
-                    className="avatar-1"
-                    src={imgUrlResolver(item.avatarUrl)}
-                    alt="Snow"
-                  />
+                <img className="avatar-1" src={imgUrlResolver( item.avatarUrl)} alt="Snow" />
                   <div className="holder center-h-1">
                     <button
                       className="btn-circle-1 "
