@@ -176,7 +176,7 @@ export default function ProfilePage(props) {
   function deleteProfile(id) {
     const confirmed = confirm("are you sure want to delete");
     if (!confirmed) return;
-    console.log("deleting...");
+    console.log("deleting...", id, profile.profile );
     const url =
       CONF.baseUrl + "user/" + profile.profile.username + "/profile/" + id;
 
@@ -185,6 +185,7 @@ export default function ProfilePage(props) {
     })
       .then((response) => response.json())
       .then((data) => {
+        if (profile.profile.profile.userId == id) profile.profileDispatch({ type: "profile", data: undefined });
         loadProfiles();
         addToast(
           <div>
