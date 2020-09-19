@@ -303,6 +303,7 @@ function QuizTestPage() {
           data={quizdata.quiz.sections}
           nav={nav}
           navigate={onNavigate}
+          response={response}
         />
       )}
     </div>

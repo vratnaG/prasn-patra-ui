@@ -2,6 +2,13 @@ import React from "react";
 
 
 export function ExploreView(props) {
+  function activeClass(questionId){
+    console.log("active response", props.response)
+    return props.response && props.response[questionId] && 
+                props.response[questionId].length
+                  ? "primary"
+                  : ""
+  }
   return (<div>
     {props.data.map((item, i) => (
       <div>
@@ -13,7 +20,7 @@ export function ExploreView(props) {
           {item.questions.map((ques, j) => (
             <div className="padding-1">
               <div
-                className="square-round-1"
+                className={"square-round-1 "+activeClass(ques.id)}
                 onClick={() => props.navigate("question", i, j)}
               >
                 Q {ques.id}
@@ -44,7 +51,7 @@ function Explorer(props) {
           X
         </button>
       </div>
-      <ExploreView data={props.data} navigate={props.navigate} />
+      <ExploreView data={props.data} navigate={props.navigate} response={props.response}/>
     </div>
   );
 }

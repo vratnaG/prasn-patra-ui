@@ -16,7 +16,7 @@ function QtSection(props) {
           <Description data={props.data.description} />
           <QuestionItrator prev={props.prev} next={props.next} navigate={props.navigate} />
         </div>
-        <div className='right-content-ques-panel'><ExploreView data={props.explorerdata} navigate={props.navigate} /></div>
+        <div className='right-content-ques-panel'><ExploreView data={props.explorerdata} navigate={props.navigate} response={props.response}/></div>
       </div>
     </div>
   );
