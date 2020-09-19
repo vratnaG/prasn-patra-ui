@@ -12,16 +12,19 @@ function Options(props) {
   function onselect(id) {
     
     if (props.type == "multi-select-mcq" && props.response[props.questionId]) {
-      
+      console.log("multi select type")
       if (props.response[props.questionId].includes(id)) {
         const response = props.response[props.questionId].filter((item)=> item!=id)
         props.saveResponse(props.questionId, response);
       } else {
-        console.log("multi select type")
+        
         const response = [...props.response[props.questionId], id]
         props.saveResponse(props.questionId, response);
       }
-    }else {
+    }else if(props.type == "single-select-mcq" && props.response[props.questionId] && props.response[props.questionId].includes(id)){
+      props.saveResponse(props.questionId, []);
+    }
+    else{
       props.saveResponse(props.questionId, [id]);
     }
   }
