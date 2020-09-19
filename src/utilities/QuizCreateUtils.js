@@ -21,7 +21,7 @@ export function qcDeleteQuestion(questionId, sectionId, quizdata) {
   return newquizdata;
 }
 export function qcDeleteOption(optionId, questionId, sectionId, quizdata) {
-  console.log("Delete Option", )
+  console.log("Delete Option");
   let questions = quizdata.quiz.sections[sectionId].questions;
   let options = questions[questionId].options.filter(
     (_, index) => index !== optionId
@@ -36,9 +36,11 @@ export function qcDeleteOption(optionId, questionId, sectionId, quizdata) {
       "option",
       newquizdata.quiz.sections[sectionId].questions[questionId].options[j]
     );
-    newquizdata.quiz.sections[sectionId].questions[questionId].options[j].id = j;
+    newquizdata.quiz.sections[sectionId].questions[questionId].options[
+      j
+    ].id = j;
   }
-  return newquizdata
+  return newquizdata;
 }
 export function qcDeleteSection(sectionId, quizdata) {
   let sections = quizdata.quiz.sections;
@@ -63,6 +65,15 @@ export function qcAddSection(quizdata) {
 }
 
 export function qcAddQuestion(sectionId, quizdata) {
+  const quesLen = quizdata.quiz.sections[sectionId].questions.length;
+  const evaluationScheme =
+    quesLen > 0
+      ? quizdata.quiz.sections[sectionId].questions[quesLen-1].evaluationScheme
+      : {
+          negMarkFraction: 0,
+          partialScore: false,
+          maxScore: 1,
+        };
   const question = {
     id: 1,
     type: "single-select-mcq",
@@ -72,11 +83,7 @@ export function qcAddQuestion(sectionId, quizdata) {
     },
     options: [],
     answerDescription: { text: "", attachments: [] },
-    evaluationScheme: {
-      negMarkFraction: 0,
-      partialScore: false,
-      maxScore: 1,
-    },
+    evaluationScheme: evaluationScheme,
   };
   let newquizdata = quizdata;
   newquizdata.quiz.sections[sectionId].questions.push(question);
