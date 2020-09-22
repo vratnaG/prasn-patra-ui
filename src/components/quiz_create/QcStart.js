@@ -135,7 +135,7 @@ function QcStart(props) {
     <div>
       {loading && <Loading />}
       <div className="nav header-1">
-        <button id="back_button" onClick={() => history.push("/")}>
+        <button id="back_button" onClick={() => history.push("/?view=quiz_bank")}>
           <i className="fa fa-chevron-left" />
         </button>
         <button className="btn-round-1" onClick={() => publish_init()}>
@@ -206,7 +206,7 @@ function QcStart(props) {
             <label>Protected</label>
             <input
               type="checkbox"
-              checked={props.quizdata.quiz.protected}
+              checked={props.quizdata.quiz.protected ? true : false}
               onChange={(e) => updateQuiz("protected", e.target.checked)}
             />
           </div>

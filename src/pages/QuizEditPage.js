@@ -59,7 +59,7 @@ function QuizEditPage() {
   const userProfile = useContext(UserContext);
   const [state, dispatch] = useReducer(reducer, initialState);
   const [instruction, setInstruction] = useState(description);
-  const [tags, setTags] = useState({ tags: ["mcq"] });
+  const [tags, setTags] = useState({ tags: [] });
   let { quizId } = useParams();
   const { addToast } = useToasts();
 
@@ -120,8 +120,8 @@ function QuizEditPage() {
   }
 
   function deleteSection(sectionId) {
-    var del = confirm("Are you sure want to delete section "+sectionId)
-    if(!del)return;
+    var del = confirm("Are you sure want to delete section " + sectionId)
+    if (!del) return;
     dispatch({
       nav: { page: "quiz", sectionId: "NA", questionId: "NA" },
       quizdata: qcDeleteSection(sectionId, state.quizdata),
@@ -129,8 +129,8 @@ function QuizEditPage() {
   }
 
   function deleteQuestion(index) {
-    var del = confirm("Are you sure want to delete question "+index)
-    if(!del)return;
+    var del = confirm("Are you sure want to delete question " + index)
+    if (!del) return;
 
     const quizdata = qcDeleteQuestion(
       index,
@@ -143,8 +143,8 @@ function QuizEditPage() {
   }
 
   function deleteOption(index) {
-    var del = confirm("Are you sure want to delete option "+index)
-    if(!del)return;
+    var del = confirm("Are you sure want to delete option " + index)
+    if (!del) return;
 
     const quizdata = qcDeleteOption(
       index,

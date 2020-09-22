@@ -17,7 +17,7 @@ function QuizListContainer(props) {
   return props.data.length
     ? props.data.map((quizCard) => (
       <div className="quiz-item-len">
-        <QuizDisplayCardBank data={quizCard} delQuiz={props.delFromQuizshelf} />
+        <QuizDisplayCardBank data={quizCard} delQuiz={props.delFromQuizshelf} cloneCreate={props.cloneCreate} />
       </div>
     ))
     : (
@@ -50,17 +50,55 @@ function QuizBank() {
   const history = useHistory();
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(reducer, initialState);
-  const [reload, setReload] = useState(true);
+  //const [reload, setReload] = useState(true);
   const [skip, setSkip] = useState(0);
 
   function setLimit() {
     setSkip(skip + 10);
   }
+  function removeItem(Id) {
+    const data = state.data.filter(data => Id != data.id)
+    dispatch({ type: "FETCH_SUCCESS", payload: data });
+  }
+
+  function createNewQuizClone(data) {
+    let newData = { ...data }
+    newData.quiz.title = newData.quiz.title + " clone (xyz)";
+    delete newData.id
+    delete newData.quiz.code
+    delete newData.published;
+    console.log("cloninig", newData);
+    const url = `${CONF.baseUrl}user/${userProfile.profile.profile.userId}/quizbank`
+    axios
+      .post(
+        url,
+        newData
+      )
+      .then((res) => {
+        console.log("clone", res.status);
+        history.push("edit/" + res.data.id)
+      })
+      .catch((err) => {
+        //console.log(err);
+        alert(JSON.stringify(err));
+      });
+  }
+  function cloneCreate(quiz_id) {
+    axios
+      .get(`${CONF.baseUrl}user/${userProfile.profile.profile.userId}/quizbank/${quiz_id}`)
+      .then((data) => {
+        createNewQuizClone(data.data)
+        console.log(data)
+      })
+      .catch((err) => {
+        //console.log(err);
+        alert("ERROR: " + JSON.stringify(err));
+      });
+  }
 
   useEffect(() => {
     console.log("quiz_bank:", state);
     const bankUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizbank?skip=" + skip + "&limit=10"
-
     axios
       .get(bankUrl)
       .then((response) => {
@@ -69,7 +107,7 @@ function QuizBank() {
       .catch((error) => {
         dispatch({ type: "FETCH_ERROR" });
       });
-  }, [reload, skip]);
+  }, [skip]);
 
   function delFromQuizshelf(quesId) {
 
@@ -79,7 +117,8 @@ function QuizBank() {
     axios
       .delete(bankUrl)
       .then((res) => {
-        setReload(!reload);
+        removeItem(quesId);
+        //setReload(!reload);
         //console.log(res.status);
         // alert(JSON.stringify(res.data));
       })
@@ -92,7 +131,7 @@ function QuizBank() {
   function addButtonStatus() {
     setAddQuizButton(!addquizbutton);
   }
-
+  console.log('data', state);
   return (
     <div className="center-v-1">
       <div className="vspace-0" />
@@ -111,7 +150,7 @@ function QuizBank() {
         </div>
       ) : (<div>
         <div className="quiz-list-container">
-          <QuizListContainer data={state.data} delFromQuizshelf={delFromQuizshelf} />
+          <QuizListContainer data={state.data} delFromQuizshelf={delFromQuizshelf} cloneCreate={cloneCreate} />
         </div>
         <div className="center-h-1"><button onClick={() => setLimit()}>Show more</button></div>
       </div>

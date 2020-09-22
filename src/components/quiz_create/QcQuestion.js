@@ -6,9 +6,9 @@ import { useTranslation } from "react-i18next";
 
 function OptionList(props) {
   return (
-    <div onClick={() => props.onEdit(index)}>
+    <div >
       {props.data.map((item, index) => (
-        <div>
+        <div onClick={() => props.onEdit(index)}>
           {index != 0 && (
             <div className="li-sep-1">
               <hr />

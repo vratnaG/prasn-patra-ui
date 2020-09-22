@@ -43,13 +43,16 @@ function QuizShelf() {
   const history = useHistory();
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(reducer, initialState);
-  const [reload, setReload] = useState(true);
+  //const [reload, setReload] = useState(true);
   const [skip, setSkip] = useState(0);
 
   function setLimit() {
     setSkip(skip + 10);
   }
-
+  function removeItem(Id) {
+    const data = state.data.filter(data => Id != data.id)
+    dispatch({ type: "FETCH_SUCCESS", payload: data });
+  }
   useEffect(() => {
     console.log("quiz_shelf:", state);
     const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizshelf?skip=" + skip + "&limit=10";
@@ -61,7 +64,7 @@ function QuizShelf() {
       .catch((error) => {
         dispatch({ type: "FETCH_ERROR" });
       });
-  }, [reload, skip]);
+  }, [skip]);
 
   function delFromQuizshelf(quesId) {
 
@@ -71,8 +74,9 @@ function QuizShelf() {
     axios
       .delete(shelfUrl)
       .then((res) => {
+        removeItem(quesId);
         //console.log(res.status);
-        setReload(!reload);
+        //setReload(!reload);
         // alert(JSON.stringify(res.data));
       })
       .catch((err) => {

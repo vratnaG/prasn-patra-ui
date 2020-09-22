@@ -133,7 +133,7 @@ function QuizCreatePage() {
   return (
     <div className="page-container">
       <div className="nav header-1">
-        <button onClick={() => history.push("/")}>
+        <button onClick={() => history.push("/?view=quiz_bank")}>
           <i className="fa fa-chevron-left" />
         </button>
       </div>
