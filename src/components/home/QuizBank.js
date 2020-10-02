@@ -98,7 +98,7 @@ function QuizBank() {
 
   useEffect(() => {
     console.log("quiz_bank:", state);
-    const bankUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizbank?skip=" + skip + "&limit=10"
+    const bankUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra/?skip=" + skip + "&limit=10"
     axios
       .get(bankUrl)
       .then((response) => {
@@ -113,7 +113,7 @@ function QuizBank() {
 
     if (!confirm("Are you sure you want to delete \n" + quesId)) return;
 
-    const bankUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizbank/" + quesId
+    const bankUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra/" + quesId
     axios
       .delete(bankUrl)
       .then((res) => {

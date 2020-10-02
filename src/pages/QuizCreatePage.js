@@ -7,15 +7,15 @@ import { useTranslation } from "react-i18next";
 import { UserContext } from "../routes";
 
 const initialState = {
-  id: null,
-  quiz: {
-    type: "quiz",
-    language: "English",
-    logo: "http://picsum.photos/150",
-    title: "",
-    subTitle: "",
-    sections: [],
-  },
+  code: null,
+  type: "quiz",
+  language: "English",
+  logo: "http://picsum.photos/150",
+  title: "",
+  subTitle: "",
+  tags: [],
+  instructions: { text: "", attachments: [] },
+  sections: [],
   published: false,
   expire: new Date().toISOString(),
   scheduledResult: new Date().toISOString(),
@@ -79,25 +79,25 @@ function QuizCreatePage() {
   const { t } = useTranslation();
   const history = useHistory();
 
-  const [quizdata, setQuizdata] = useState(initialState);
+  const [prasnPatra, setPrasnPatra] = useState(initialState);
 
   function updateQuiz(attr, value) {
     console.log("updating");
-    let newquizdata = { ...quizdata };
-    newquizdata.quiz[attr] = value;
-    setQuizdata(newquizdata);
+    let newprasnPatra = { ...prasnPatra };
+    newprasnPatra[attr] = value;
+    setPrasnPatra(newprasnPatra);
   }
 
   function quiz_init() {
-    const bankUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizbank"
+    const bankUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra/"
     fetch(bankUrl, {
       method: "POST",
-      body: JSON.stringify(quizdata),
+      body: JSON.stringify(prasnPatra),
     })
       .then((response) => response.json())
       .then((data) => {
         console.log("quiz created: ", data);
-        init_instr(data.id);
+        //init_instr(data.id);
         history.push("/edit/" + data.id);
       });
   }
@@ -145,7 +145,7 @@ function QuizCreatePage() {
               <img
                 id="title_logo"
                 className="title_logo"
-                src={imgUrlResolver(quizdata.quiz.logo)}
+                src={imgUrlResolver(prasnPatra.logo)}
                 alt="Avatar"
                 width="150"
                 height="150"
@@ -168,7 +168,7 @@ function QuizCreatePage() {
                 type="text"
                 id="quiz_title"
                 className="t4-2"
-                value={quizdata.quiz.title}
+                value={prasnPatra.title}
                 placeholder="Enter title"
                 onChange={(e) => updateQuiz("title", e.target.value)}
               />
@@ -177,7 +177,7 @@ function QuizCreatePage() {
                 type="text"
                 id="quiz_subtitle"
                 className="t4-3"
-                value={quizdata.quiz.subTitle}
+                value={prasnPatra.subTitle}
                 placeholder="Enter subtitle"
                 onChange={(e) => updateQuiz("subTitle", e.target.value)}
               />
@@ -185,11 +185,11 @@ function QuizCreatePage() {
               <select
                 id="quiz_language"
                 className="btn-round-1"
-                value={quizdata.quiz.language}
+                value={prasnPatra.language}
                 onChange={(e) => updateQuiz("language", e.target.value)}
               >
-                <option value="English">{t("english")}</option>
-                <option value="Hindi">{t("hindi")}</option>
+                <option value="en">{t("english")}</option>
+                <option value="hi">{t("hindi")}</option>
               </select>
             </div>
 

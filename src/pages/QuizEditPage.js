@@ -16,16 +16,14 @@ const initialState = {
     sectionId: "NA",
     questionId: "NA",
   },
-  quizdata: {
+  prasnPatra: {
     id: null,
-    quiz: {
-      type: "quiz",
-      language: "English",
-      logo: "http://picsum.photos/150",
-      title: "",
-      subTitle: "",
-      sections: []
-    },
+    type: "quiz",
+    language: "English",
+    logo: "http://picsum.photos/150",
+    title: "",
+    subTitle: "",
+    sections: [],
     published: false,
     expire: new Date().toISOString(),
     scheduledResult: new Date().toISOString(),
@@ -41,25 +39,11 @@ const reducer = (state, action) => {
   console.log("dispatch called");
   console.log(action);
   return action;
-  //   switch (action.nav.page) {
-  //     case "quiz":
-  //       return {
-  //         nav: action.nav,
-  //         quizdata: state.quizdata,
-  //       };
-  //     default:
-  //       return {
-  //         nav: { page: "home", sectionId: "NA", questionId: "NA" },
-  //         quizdata: state.quizdata,
-  //       };
-  //   }
 };
 
 function QuizEditPage() {
   const userProfile = useContext(UserContext);
   const [state, dispatch] = useReducer(reducer, initialState);
-  const [instruction, setInstruction] = useState(description);
-  const [tags, setTags] = useState({ tags: [] });
   let { quizId } = useParams();
   const { addToast } = useToasts();
 
@@ -76,46 +60,36 @@ function QuizEditPage() {
   function syncQuiz(action, id, nav = state.nav) {
     console.log("syncing.....");
     const baseUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId
-    const quizUrl = baseUrl + "/quizbank/" + id
-    const instrUrl = baseUrl + "/quizbank/" + id + "/instructions"
+    const quizUrl = baseUrl + "/prasn-patra/" + id
+    const publishUrl = baseUrl + "/prasn-patra/" + id + "/publish/"
     const tagUrl = baseUrl + "/quizbank/" + id + "/tags"
 
     if (action.type == "upload") {
       fetch(quizUrl, {
         method: "PUT",
-        body: JSON.stringify(state.quizdata),
+        body: JSON.stringify(state.prasnPatra),
       })
         .then((response) => response.json())
         .then((data) => addToast("synced", {
           appearance: 'success',
           autoDismiss: true,
         }));
-
-      fetch(instrUrl, {
-        method: "PUT",
-        body: JSON.stringify(instruction),
-      })
-        .then((response) => response.json())
-        .then((data) => console.log("synced: ", data));
-
-      fetch(tagUrl, {
-        method: "PUT",
-        body: JSON.stringify(tags),
-      })
-        .then((response) => response.json())
-        .then((data) => console.log("synced: ", data));
     }
-
+    if (action.type == "publish") {
+      fetch(publishUrl, {
+        method: "POST",
+        body: JSON.stringify(state.prasnPatra),
+      })
+        .then((response) => response.json())
+        .then((data) => addToast("publish", {
+          appearance: 'success',
+          autoDismiss: true,
+        }));
+    }
     if (action.type === "download") {
-      fetch(instrUrl)
-        .then((response) => response.json())
-        .then((data) => setInstruction(data));
-      fetch(tagUrl)
-        .then((response) => response.json())
-        .then((data) => setTags(data));
       fetch(quizUrl)
         .then((response) => response.json())
-        .then((data) => dispatch({ nav: nav, quizdata: data }));
+        .then((data) => dispatch({ nav: nav, prasnPatra: data }));
     }
   }
 
@@ -124,7 +98,7 @@ function QuizEditPage() {
     if (!del) return;
     dispatch({
       nav: { page: "quiz", sectionId: "NA", questionId: "NA" },
-      quizdata: qcDeleteSection(sectionId, state.quizdata),
+      prasnPatra: qcDeleteSection(sectionId, state.prasnPatra),
     });
   }
 
@@ -132,29 +106,29 @@ function QuizEditPage() {
     var del = confirm("Are you sure want to delete question " + index)
     if (!del) return;
 
-    const quizdata = qcDeleteQuestion(
+    const prasnPatra = qcDeleteQuestion(
       index,
       state.nav.sectionId,
-      state.quizdata
+      state.prasnPatra
     );
     let nav = state.nav
     nav.page = "section"
-    dispatch({ nav: state.nav, quizdata: quizdata });
+    dispatch({ nav: state.nav, prasnPatra: prasnPatra });
   }
 
   function deleteOption(index) {
     var del = confirm("Are you sure want to delete option " + index)
     if (!del) return;
 
-    const quizdata = qcDeleteOption(
+    const prasnPatra = qcDeleteOption(
       index,
       state.nav.questionId,
       state.nav.sectionId,
-      state.quizdata
+      state.prasnPatra
     );
     let nav = state.nav
     nav.page = "question"
-    dispatch({ nav: nav, quizdata: quizdata });
+    dispatch({ nav: nav, prasnPatra: prasnPatra });
   }
   console.log("redux", state);
   return (
@@ -163,7 +137,7 @@ function QuizEditPage() {
         <QcStart
           dispatch={dispatch}
           nav={state.nav}
-          quizdata={state.quizdata}
+          prasnPatra={state.prasnPatra}
           onDeleteSection={deleteSection}
           syncQuiz={syncQuiz}
         />
@@ -172,7 +146,7 @@ function QuizEditPage() {
         <QcSection
           dispatch={dispatch}
           nav={state.nav}
-          quizdata={state.quizdata}
+          prasnPatra={state.prasnPatra}
           onDelete={deleteSection}
           deleteQuestion={deleteQuestion}
           syncQuiz={syncQuiz}
@@ -182,7 +156,7 @@ function QuizEditPage() {
         <QcQuestion
           dispatch={dispatch}
           nav={state.nav}
-          quizdata={state.quizdata}
+          prasnPatra={state.prasnPatra}
           onDelete={deleteQuestion}
           deleteOption={deleteOption}
           syncQuiz={syncQuiz}
@@ -192,7 +166,7 @@ function QuizEditPage() {
         <QcOption
           dispatch={dispatch}
           nav={state.nav}
-          quizdata={state.quizdata}
+          prasnPatra={state.prasnPatra}
           onDelete={deleteOption}
           syncQuiz={syncQuiz}
         />
@@ -201,17 +175,13 @@ function QuizEditPage() {
         <Publish
           dispatch={dispatch}
           nav={state.nav}
-          quizdata={state.quizdata}
-          instruction={instruction}
-          tags={tags.tags}
-          setInstruction={setInstruction}
-          setTags={setTags}
+          prasnPatra={state.prasnPatra}
           syncQuiz={syncQuiz}
         />
       )}
       {/* <div className="vspace-1" />
-      <button className="btn-round-1" onClick={() => syncQuiz({type: "upload"}, state.quizdata.id)}>
-        {state.quizdata.published ? "Publish" : "Save as draft"}
+      <button className="btn-round-1" onClick={() => syncQuiz({type: "upload"}, state.prasnPatra.id)}>
+        {state.prasnPatra.published ? "Publish" : "Save as draft"}
       </button> */}
     </div>
   );

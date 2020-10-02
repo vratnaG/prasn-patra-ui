@@ -6,10 +6,11 @@ import "./styles/shapes.css";
 import "./styles/fonts.css";
 import "./styles/cards.css";
 
-import TranslationService from "./services/TranslationService"
+import TranslationService from "./services/TranslationService";
 
-const renderApp = () => ReactDOM.render(<AppRouter/>, document.getElementById("root"));
+const renderApp = () =>
+  ReactDOM.render(<AppRouter />, document.getElementById("root"));
 
-TranslationService.initLang("en")
+TranslationService.initLang("en");
 
-renderApp()
+renderApp();

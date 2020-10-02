@@ -52,15 +52,8 @@ function QuizTestPage() {
       CONF.baseUrl +
       "user/" +
       userProfile.profile.profile.userId +
-      "/quizshelf/" +
-      quizId;
-    const instrUrl =
-      CONF.baseUrl +
-      "user/" +
-      userProfile.profile.profile.userId +
-      "/quizbank/" +
-      quizId +
-      "/instructions";
+      "/prasn-patra-shelf/" +
+      quizId + "/";
 
     fetch(quizUrl)
       .then((response) => {
@@ -71,12 +64,6 @@ function QuizTestPage() {
         setQuizdata(data), setLoading(false);
       })
       .catch((error) => setProtected(true));
-
-    fetch(instrUrl)
-      .then((response) => response.json())
-      .then((data) => {
-        setInstructions(data);
-      });
 
     window.history.pushState(null, null, window.location.pathname);
     window.addEventListener("popstate", onBackButtonEvent);
@@ -110,10 +97,10 @@ function QuizTestPage() {
     }
   };
   useEffect(() => {
-    if (!started || !quizdata.quiz.maxTimeSec) return;
+    if (!started || !quizdata.maxTimeSec) return;
 
     const countDownTime =
-      new Date().getTime() + quizdata.quiz.maxTimeSec * 1000;
+      new Date().getTime() + quizdata.maxTimeSec * 1000;
     const intervalId = setInterval(() => startTimer(countDownTime), 1000);
     x = intervalId;
     console.log("interval id", intervalId);
@@ -185,7 +172,7 @@ function QuizTestPage() {
       return;
     }
     if (nav.page == "question") {
-      let qlen = quizdata.quiz.sections[nav.sectionId].questions.length;
+      let qlen = quizdata.sections[nav.sectionId].questions.length;
 
       if (nav.questionId + 1 < qlen) {
         setNav({
@@ -197,7 +184,7 @@ function QuizTestPage() {
         return;
       }
 
-      let slen = quizdata.quiz.sections.length;
+      let slen = quizdata.sections.length;
       if (nav.sectionId + 1 < slen) {
         setNav({
           page: "section",
@@ -213,7 +200,7 @@ function QuizTestPage() {
   function onPrev() {
     if (nav.page == "section" && nav.sectionId - 1 >= 0) {
       let questionId =
-        quizdata.quiz.sections[nav.sectionId - 1].questions.length - 1;
+        quizdata.sections[nav.sectionId - 1].questions.length - 1;
       setNav({
         page: "question",
         sectionId: nav.sectionId - 1,
@@ -261,7 +248,7 @@ function QuizTestPage() {
       ) : (
           <div>
             {started == false && (
-              <QtInstruction data={instructions} start={setStarted} />
+              <QtInstruction data={quizdata.instructions} start={setStarted} />
             )}
             {/* {started && (
               <QuizTestTop submitQuiz={submitQuiz} timer={timer} />
@@ -269,19 +256,19 @@ function QuizTestPage() {
             {started && nav.page === "section" && (
               <QtSection
                 id={nav.sectionId}
-                data={quizdata.quiz.sections[nav.sectionId]}
+                data={quizdata.sections[nav.sectionId]}
                 prev={onPrev}
                 next={onNext}
                 navigate={onNavigate}
                 submitQuiz={submitQuiz} timer={timer}
-                explorerdata={quizdata.quiz.sections}
+                explorerdata={quizdata.sections}
               />
             )}
             {started && nav.page === "question" && (
               <div>
                 <QtQuestion
                   data={
-                    quizdata.quiz.sections[nav.sectionId].questions[
+                    quizdata.sections[nav.sectionId].questions[
                     nav.questionId
                     ]
                   }
@@ -291,7 +278,7 @@ function QuizTestPage() {
                   next={onNext}
                   navigate={onNavigate}
                   submitQuiz={submitQuiz} timer={timer}
-                  explorerdata={quizdata.quiz.sections}
+                  explorerdata={quizdata.sections}
                   slide={slide}
                 />
               </div>
@@ -300,7 +287,7 @@ function QuizTestPage() {
         )}
       {started && nav.page === "explorer" && (
         <Explorer
-          data={quizdata.quiz.sections}
+          data={quizdata.sections}
           nav={nav}
           navigate={onNavigate}
           response={response}

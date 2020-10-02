@@ -28,7 +28,7 @@ function DiscoverPage() {
   function getSearchResult() {
     console.log(searchText);
     console.log(skip);
-    const discUrl = `${CONF.baseUrl}user/${userProfile.profile.profile.userId}/quizsearch?q=${searchText}&limit=5&skip=${skip}`
+    const discUrl = `${CONF.baseUrl}user/${userProfile.profile.profile.userId}/prasn-patra-search/?search=${searchText}&limit=5&skip=${skip}`
     axios
       .get(discUrl)
       .then((res) => {
@@ -39,10 +39,10 @@ function DiscoverPage() {
         console.log(err);
       });
   }
-function closeDetail(){
-  setDetail(false)
-}
-  return (detail==false?
+  function closeDetail() {
+    setDetail(false)
+  }
+  return (detail == false ?
     <div className="page-container">
       <div className="nav header-1">
         <button
@@ -57,24 +57,24 @@ function closeDetail(){
         <div className="left-content"></div>
         <div className='main-content'>
           <div className="center-h-w100">
-              <input
-                type="text"
-                className="search-input-box"
-                placeholder="Discover..."
-                onChange={(e) => {
-                  setSearchText(e.target.value);
-                  setSkip(0);
-                  setSearchResult([]);
-                }}
-              />
-              <button className="btn-square-1" onClick={(e) => getSearchResult()}>
-                search
-              </button>              
+            <input
+              type="text"
+              className="search-input-box"
+              placeholder="Discover..."
+              onChange={(e) => {
+                setSearchText(e.target.value);
+                setSkip(0);
+                setSearchResult([]);
+              }}
+            />
+            <button className="btn-square-1" onClick={(e) => getSearchResult()}>
+              search
+              </button>
           </div>
           {
             searchResult.length ? (
               <div className="center-v-1">
-                <SearchResult data={searchResult} showDetails={setDetail}/>
+                <SearchResult data={searchResult} showDetails={setDetail} />
                 <button
                   className="btn-round-1"
                   onClick={(e) => {
@@ -89,8 +89,8 @@ function closeDetail(){
         </div >
         <div className='right-content'></div>
       </div>
-      <div className="footer-1 center-v-1"><Language/></div>
-    </div> : <QuizDetailPage close={closeDetail} quizId={detail}/>
+      <div className="footer-1 center-v-1"><Language /></div>
+    </div> : <QuizDetailPage close={closeDetail} quizId={detail} />
   );
 }
 export default DiscoverPage;

@@ -39,7 +39,7 @@ function OptionList(props) {
 function QcQuestion(props) {
   const { t } = useTranslation();
   const questionType =
-    props.quizdata.quiz.sections[props.nav.sectionId].questions[
+    props.prasnPatra.sections[props.nav.sectionId].questions[
       props.nav.questionId
     ].type;
 
@@ -51,7 +51,7 @@ function QcQuestion(props) {
         sectionId: props.nav.sectionId,
         questionId: "NA",
       },
-      quizdata: props.quizdata,
+      prasnPatra: props.prasnPatra,
     });
   }
 
@@ -61,35 +61,35 @@ function QcQuestion(props) {
       props.nav.sectionId,
       props.nav.questionId,
       optionId,
-      props.quizdata
+      props.prasnPatra
     );
     props.dispatch(newState);
   }
 
   function addOption() {
-    console.log("qd-0", props.quizdata);
+    console.log("qd-0", props.prasnPatra);
     const optionId =
-      props.quizdata.quiz.sections[props.nav.sectionId].questions[
+      props.prasnPatra.sections[props.nav.sectionId].questions[
         props.nav.questionId
       ].options.length;
-    const newquizdata = qcAddOption(
+    const newPrasnPatra = qcAddOption(
       props.nav.questionId,
       props.nav.sectionId,
-      props.quizdata
+      props.prasnPatra
     );
     const newState = qcState(
       "option",
       props.nav.sectionId,
       props.nav.questionId,
       optionId,
-      newquizdata
+      newPrasnPatra
     );
     props.dispatch(newState);
   }
 
   function updateType(value) {
     const optionsLen =
-      props.quizdata.quiz.sections[props.nav.sectionId].questions[
+      props.prasnPatra.sections[props.nav.sectionId].questions[
         props.nav.questionId
       ].length;
     console.log("sub str", value.substring(0, 6));
@@ -99,20 +99,20 @@ function QcQuestion(props) {
       let r = confirm("Type change will delete all your previous options");
       if (r) {
         // setquestionType(value);
-        let data = { ...props.quizdata };
-        data.quiz.sections[props.nav.sectionId].questions[
+        let data = { ...props.prasnPatra };
+        data.sections[props.nav.sectionId].questions[
           props.nav.questionId
         ].options = [];
 
-        props.quizdata.quiz.sections[props.nav.sectionId].questions[
+        props.prasnPatra.sections[props.nav.sectionId].questions[
           props.nav.questionId
         ].type = value;
-        const newquizdata = qcAddOption(
+        const newPrasnPatra = qcAddOption(
           props.nav.questionId,
           props.nav.sectionId,
-          props.quizdata
+          props.prasnPatra
         );
-        props.dispatch({ nav: props.nav, quizdata: newquizdata });
+        props.dispatch({ nav: props.nav, prasnPatra: newPrasnPatra });
       }
       return;
     }
@@ -121,41 +121,41 @@ function QcQuestion(props) {
       let r = confirm("Type change will delete all your previous options");
       if (r) {
         // setquestionType(value);
-        props.quizdata.quiz.sections[props.nav.sectionId].questions[
+        props.prasnPatra.sections[props.nav.sectionId].questions[
           props.nav.questionId
         ].type = value;
-        props.quizdata.quiz.sections[props.nav.sectionId].questions[
+        props.prasnPatra.sections[props.nav.sectionId].questions[
           props.nav.questionId
         ].options = [];
 
-        props.dispatch({ nav: props.nav, quizdata: props.quizdata });
+        props.dispatch({ nav: props.nav, prasnPatra: props.prasnPatra });
       }
       return;
     }
     // setquestionType(currType);
-    props.quizdata.quiz.sections[props.nav.sectionId].questions[
+    props.prasnPatra.sections[props.nav.sectionId].questions[
       props.nav.questionId
     ].type = value;
-    props.dispatch({ nav: props.nav, quizdata: props.quizdata });
+    props.dispatch({ nav: props.nav, prasnPatra: props.prasnPatra });
   }
 
   function updateQuesDesc(data) {
-    props.quizdata.quiz.sections[props.nav.sectionId].questions[
+    props.prasnPatra.sections[props.nav.sectionId].questions[
       props.nav.questionId
     ].questionDescription = data;
     props.dispatch({
       nav: props.nav,
-      quizdata: props.quizdata,
+      prasnPatra: props.prasnPatra,
     });
   }
 
   function updateAnsDesc(data) {
-    props.quizdata.quiz.sections[props.nav.sectionId].questions[
+    props.prasnPatra.sections[props.nav.sectionId].questions[
       props.nav.questionId
     ].answerDescription = data;
     props.dispatch({
       nav: props.nav,
-      quizdata: props.quizdata,
+      prasnPatra: props.prasnPatra,
     });
   }
 
@@ -175,7 +175,7 @@ function QcQuestion(props) {
         </div>
         <button
           className="btn-round-1"
-          onClick={() => { props.syncQuiz({ type: "upload" }, props.quizdata.id); back() }}
+          onClick={() => { props.syncQuiz({ type: "upload" }, props.prasnPatra.id); back() }}
         >
           save
         </button>
@@ -188,7 +188,7 @@ function QcQuestion(props) {
           <Description
             onUpdate={updateQuesDesc}
             data={
-              props.quizdata.quiz.sections[props.nav.sectionId].questions[
+              props.prasnPatra.sections[props.nav.sectionId].questions[
                 props.nav.questionId
               ].questionDescription
             }
@@ -198,7 +198,7 @@ function QcQuestion(props) {
           <select
             className="btn-round-1"
             value={
-              props.quizdata.quiz.sections[props.nav.sectionId].questions[
+              props.prasnPatra.sections[props.nav.sectionId].questions[
                 props.nav.questionId
               ].type
             }
@@ -213,7 +213,7 @@ function QcQuestion(props) {
           <div className="display-t4-1">{t("options")}</div>
           <OptionList
             data={
-              props.quizdata.quiz.sections[props.nav.sectionId].questions[
+              props.prasnPatra.sections[props.nav.sectionId].questions[
                 props.nav.questionId
               ].options
             }
@@ -231,7 +231,7 @@ function QcQuestion(props) {
           <Description
             onUpdate={updateAnsDesc}
             data={
-              props.quizdata.quiz.sections[props.nav.sectionId].questions[
+              props.prasnPatra.sections[props.nav.sectionId].questions[
                 props.nav.questionId
               ].answerDescription
             }
@@ -241,7 +241,7 @@ function QcQuestion(props) {
           <Evaluation
             dispatch={props.dispatch}
             nav={props.nav}
-            quizdata={props.quizdata}
+            prasnPatra={props.prasnPatra}
           />
           <div className="vspace-1"></div>
           <button className="btn-round-1 danger" onClick={() => props.onDelete(props.nav.questionId, props.nav.sectionId)}>remove</button>

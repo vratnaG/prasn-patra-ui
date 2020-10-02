@@ -78,21 +78,21 @@ function SectionList(props) {
 
 function QcStart(props) {
   const { t } = useTranslation();
-  console.log("start", props.quizdata);
+  console.log("start", props.prasnPatra);
   const [logo, setLogo] = useState(false);
   const [loading, setLoading] = useState(false);
   const history = useHistory();
 
   function updateQuiz(attr, value) {
-    let quizdata = props.quizdata;
-    quizdata.quiz[attr] = value;
+    let prasnPatra = props.prasnPatra;
+    prasnPatra[attr] = value;
     props.dispatch({
       nav: {
         page: "quiz",
         sectionId: "NA",
         questionId: "NA",
       },
-      quizdata: quizdata,
+      prasnPatra: prasnPatra,
     });
   }
 
@@ -100,10 +100,10 @@ function QcStart(props) {
     props.dispatch({
       nav: {
         page: "section",
-        sectionId: props.quizdata.quiz.sections.length,
+        sectionId: props.prasnPatra.sections.length,
         questionId: "NA",
       },
-      quizdata: qcAddSection(props.quizdata),
+      prasnPatra: qcAddSection(props.prasnPatra),
     });
   }
 
@@ -114,7 +114,7 @@ function QcStart(props) {
         sectionId: index,
         questionId: "NA",
       },
-      quizdata: props.quizdata,
+      prasnPatra: props.prasnPatra,
     });
   }
 
@@ -127,7 +127,7 @@ function QcStart(props) {
         questionId: "NA",
         optionId: "NA",
       },
-      quizdata: props.quizdata,
+      prasnPatra: props.prasnPatra,
     });
   }
 
@@ -158,14 +158,14 @@ function QcStart(props) {
                 {(close) => <EditLogo updateQuiz={updateQuiz} close={close} />}
               </Popup>
 
-              <img className="top-logo-1" src={imgUrlResolver(props.quizdata.quiz.logo)} />
+              <img className="top-logo-1" src={imgUrlResolver(props.prasnPatra.logo)} />
             </div>
             <div className="li-content-1">
               <div>
                 <input
                   className="t4-2"
                   type="text"
-                  value={props.quizdata.quiz.title}
+                  value={props.prasnPatra.title}
                   placeholder="Enter title"
                   onChange={(e) => updateQuiz("title", e.target.value)}
                 />
@@ -174,7 +174,7 @@ function QcStart(props) {
                 <input
                   className="t4-3"
                   type="text"
-                  value={props.quizdata.quiz.subTitle}
+                  value={props.prasnPatra.subTitle}
                   placeholder="Enter subtitle"
                   onChange={(e) => updateQuiz("subTitle", e.target.value)}
                 />
@@ -185,11 +185,11 @@ function QcStart(props) {
           <div>
             <select
               className="btn-round-1"
-              value={props.quizdata.quiz.language}
+              value={props.prasnPatra.language}
               onChange={(e) => updateQuiz("language", e.target.value)}
             >
-              <option value="English">{t("english")}</option>
-              <option value="Hindi">{t("hindi")}</option>
+              <option value="en">{t("english")}</option>
+              <option value="hi">{t("hindi")}</option>
             </select>
           </div>
           <div className="vspace-0" />
@@ -198,7 +198,7 @@ function QcStart(props) {
 
             <input
               type="number"
-              value={props.quizdata.quiz.maxTimeSec ? props.quizdata.quiz.maxTimeSec : 0}
+              value={props.prasnPatra.maxTimeSec}
               onChange={(e) => updateQuiz("maxTimeSec", e.target.value)}
             />
           </div>
@@ -206,14 +206,14 @@ function QcStart(props) {
             <label>Protected</label>
             <input
               type="checkbox"
-              checked={props.quizdata.quiz.protected ? true : false}
+              checked={props.prasnPatra.protected ? true : false}
               onChange={(e) => updateQuiz("protected", e.target.checked)}
             />
           </div>
-          {props.quizdata.quiz.protected && <p>Key will be available after publishing</p>}
+          {props.prasnPatra.protected && <p>Key will be available after publishing</p>}
           <div>
             <div className="display-t4-1">Sections</div>
-            <SectionList data={props.quizdata.quiz.sections} onEdit={editSection} />
+            <SectionList data={props.prasnPatra.sections} onEdit={editSection} />
             <div className="vspace-1" />
             <button className="btn-round-1" onClick={() => addSection()}>
               {t("add_section")}

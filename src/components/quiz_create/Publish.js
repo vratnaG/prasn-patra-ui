@@ -3,27 +3,12 @@ import Description from "./Description";
 import Tags from "./Tags";
 import DateTimePicker from "react-datetime-picker";
 function Publish(props) {
-
-  function updateInstruction(value) {
-    console.log("value", value);
-    props.setInstruction(value);
+  function setPrasnPatra(attr, value) {
+    let prasnPatra = { ...props.prasnPatra };
+    prasnPatra[attr] = value;
     props.dispatch({
       nav: props.nav,
-      quizdata: props.quizdata,
-    });
-  }
-
-  function updateTags(value) {
-    console.log(value);
-    props.setTags({ tags: value });
-  }
-
-  function setPublish(attr, value) {
-    let quizdata = { ...props.quizdata };
-    quizdata[attr] = value;
-    props.dispatch({
-      nav: props.nav,
-      quizdata: quizdata,
+      prasnPatra: prasnPatra,
     });
   }
   function back() {
@@ -31,15 +16,17 @@ function Publish(props) {
     nav.page = "quiz";
     props.dispatch({
       nav: nav,
-      quizdata: props.quizdata,
+      prasnPatra: props.prasnPatra,
     });
   }
-  function publishQuiz(){
+  function publishQuiz() {
     var pubConfirm = confirm("Sure! You can't edit this test in future once published!")
-    if(!pubConfirm) return;
+    if (!pubConfirm) return;
 
-    setPublish("published", !props.quizdata.published)
-    props.syncQuiz({type: "upload"}, props.quizdata.id)
+    props.syncQuiz({ type: "upload" }, props.prasnPatra.id)
+    props.syncQuiz({ type: "publish" }, props.prasnPatra.id)
+    setPrasnPatra("published", !props.prasnPatra.published)
+
   }
   return (
     <div>
@@ -49,7 +36,8 @@ function Publish(props) {
         </button>
         <button
           className="btn-round-1"
-          onClick={() => props.syncQuiz({type: "upload"}, props.quizdata.id)}
+          onClick={() => props.syncQuiz({ type: "upload" }, props.prasnPatra.id)}
+          disabled={props.prasnPatra.published}
         >
           save
         </button>
@@ -58,38 +46,38 @@ function Publish(props) {
         <div className="left-content"></div>
         <div className='main-content'>
           <div className="display-t4-1">Instructions</div>
-          <Description data={props.instruction} onUpdate={updateInstruction} />
+          <Description data={props.prasnPatra.instructions} onUpdate={(instr) => setPrasnPatra("instructions", instr)} />
           <div className="display-t4-1">Tags</div>
-          <Tags data={props.tags} onUpdate={updateTags} />
+          <Tags data={props.prasnPatra.tags} onUpdate={(instr) => setPrasnPatra("tags", instr)} />
           <div className="vspace-0" />
           {/* <div className="nav">
             <label>Publish </label>{" "}
             <input
               type="checkbox"
-              onChange={(e) => setPublish("published", e.target.checked)}
-              checked={props.quizdata.published}
+              onChange={(e) => setPrasnPatra("published", e.target.checked)}
+              checked={props.prasnPatra.published}
             />
           </div> */}
           <div className="nav">
             <label> Expire</label>{" "}
             <DateTimePicker
-              onChange={(val) => setPublish("expire", val)}
-              value={new Date(props.quizdata.expire)}
+              onChange={(val) => setPrasnPatra("expire", val)}
+              value={new Date(props.prasnPatra.expire)}
             />
           </div>
           <div className="nav">
             <label>Result</label>{" "}
             <DateTimePicker
-              onChange={(val) => setPublish("scheduledResult", val)}
-              value={new Date(props.quizdata.scheduledResult)}
+              onChange={(val) => setPrasnPatra("scheduledResult", val)}
+              value={new Date(props.prasnPatra.scheduledResult)}
             />
           </div>
           <button
-          className="btn-round-1"
-          onClick={publishQuiz}
-        >
-          {props.quizdata.published?"Publish":"Unpublish"}
-        </button>
+            className="btn-round-1"
+            onClick={publishQuiz}
+          >
+            {props.prasnPatra.published ? "Publish" : "Unpublish"}
+          </button>
         </div>
         <div className='right-content'></div>
       </div>

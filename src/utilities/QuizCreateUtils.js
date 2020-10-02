@@ -1,79 +1,79 @@
 import qcQuizData from "../mocs/quizsample.json";
 import { Switch } from "react-router";
 
-export function qcDeleteQuestion(questionId, sectionId, quizdata) {
-  let sections = quizdata.quiz.sections;
+export function qcDeleteQuestion(questionId, sectionId, prasnPatra) {
+  let sections = prasnPatra.sections;
   let questions = sections[sectionId].questions.filter(
     (_, index) => index !== questionId
   );
-  var newquizdata = quizdata;
-  newquizdata.quiz.sections[sectionId].questions = questions;
+  var newPrasnPatra = prasnPatra;
+  newPrasnPatra.sections[sectionId].questions = questions;
   //update questionId
   var qId = 0;
   for (var i = 0; i < sections.length; i++) {
-    if (newquizdata.quiz.sections[i].questions.length > 0)
-      for (var j = 0; j < newquizdata.quiz.sections[i].questions.length; j++) {
-        console.log("ques", newquizdata.quiz.sections[i].questions[j]);
-        newquizdata.quiz.sections[i].questions[j].id = qId;
+    if (newPrasnPatra.sections[i].questions.length > 0)
+      for (var j = 0; j < newPrasnPatra.sections[i].questions.length; j++) {
+        console.log("ques", newPrasnPatra.sections[i].questions[j]);
+        newPrasnPatra.sections[i].questions[j].id = qId;
         qId++;
       }
   }
-  return newquizdata;
+  return newPrasnPatra;
 }
-export function qcDeleteOption(optionId, questionId, sectionId, quizdata) {
+export function qcDeleteOption(optionId, questionId, sectionId, prasnPatra) {
   console.log("Delete Option");
-  let questions = quizdata.quiz.sections[sectionId].questions;
+  let questions = prasnPatra.sections[sectionId].questions;
   let options = questions[questionId].options.filter(
     (_, index) => index !== optionId
   );
-  var newquizdata = quizdata;
-  newquizdata.quiz.sections[sectionId].questions[questionId].options = options;
+  var newPrasnPatra = prasnPatra;
+  newPrasnPatra.sections[sectionId].questions[questionId].options = options;
 
   const optionLen =
-    newquizdata.quiz.sections[sectionId].questions[questionId].options.length;
+    newPrasnPatra.sections[sectionId].questions[questionId].options.length;
   for (var j = 0; j < optionLen; j++) {
     console.log(
       "option",
-      newquizdata.quiz.sections[sectionId].questions[questionId].options[j]
+      newPrasnPatra.sections[sectionId].questions[questionId].options[j]
     );
-    newquizdata.quiz.sections[sectionId].questions[questionId].options[
+    newPrasnPatra.sections[sectionId].questions[questionId].options[
       j
     ].id = j;
   }
-  return newquizdata;
+  return newPrasnPatra;
 }
-export function qcDeleteSection(sectionId, quizdata) {
-  let sections = quizdata.quiz.sections;
+export function qcDeleteSection(sectionId, prasnPatra) {
+  let sections = prasnPatra.sections;
   sections = sections.filter((_, index) => index !== sectionId);
-  let newquizdata = quizdata;
-  newquizdata.quiz.sections = sections;
-  return newquizdata;
+  let newPrasnPatra = prasnPatra;
+  newPrasnPatra.sections = sections;
+  return newPrasnPatra;
 }
 
-export function qcAddSection(quizdata) {
+export function qcAddSection(prasnPatra) {
   const section = {
-    id: quizdata.quiz.sections.length,
+    id: prasnPatra.sections.length,
     description: {
       text: "",
       attachments: [],
     },
     questions: [],
   };
-  let newquizdata = quizdata;
-  newquizdata.quiz.sections.push(section);
-  return newquizdata;
+  let newPrasnPatra = prasnPatra;
+  newPrasnPatra.sections.push(section);
+  return newPrasnPatra;
 }
 
-export function qcAddQuestion(sectionId, quizdata) {
-  const quesLen = quizdata.quiz.sections[sectionId].questions.length;
+export function qcAddQuestion(sectionId, prasnPatra) {
+  const quesLen = prasnPatra.sections[sectionId].questions.length;
   const evaluationScheme =
     quesLen > 0
-      ? quizdata.quiz.sections[sectionId].questions[quesLen-1].evaluationScheme
+      ? prasnPatra.sections[sectionId].questions[quesLen - 1].evaluationScheme
       : {
-          negMarkFraction: 0,
-          partialScore: false,
-          maxScore: 1,
-        };
+        negMarkFraction: 0,
+        partialScore: false,
+        maxScore: 1,
+      };
   const question = {
     id: 1,
     type: "single-select-mcq",
@@ -85,23 +85,23 @@ export function qcAddQuestion(sectionId, quizdata) {
     answerDescription: { text: "", attachments: [] },
     evaluationScheme: evaluationScheme,
   };
-  let newquizdata = quizdata;
-  newquizdata.quiz.sections[sectionId].questions.push(question);
-  return newquizdata;
+  let newPrasnPatra = prasnPatra;
+  newPrasnPatra.sections[sectionId].questions.push(question);
+  return newPrasnPatra;
 }
 
-export function qcAddOption(questionId, sectionId, quizdata) {
-  console.log("qd-1", quizdata);
+export function qcAddOption(questionId, sectionId, prasnPatra) {
+  console.log("qd-1", prasnPatra);
   const option = {
-    id: quizdata.quiz.sections[sectionId].questions[questionId].options.length,
+    id: prasnPatra.sections[sectionId].questions[questionId].options.length,
     optionDescription: { text: "", attachments: [] },
     correctAnswer: "no",
     optionSpeech: null,
     answerDescription: [],
   };
 
-  quizdata.quiz.sections[sectionId].questions[questionId].options.push(option);
-  return quizdata;
+  prasnPatra.sections[sectionId].questions[questionId].options.push(option);
+  return prasnPatra;
 }
 
 export function qcState(
@@ -109,7 +109,7 @@ export function qcState(
   secId = "NA",
   quesId = "NA",
   optionId = "NA",
-  quizdata = qcQuizData
+  prasnPatra = qcQuizData
 ) {
   return {
     nav: {
@@ -118,6 +118,6 @@ export function qcState(
       questionId: quesId,
       optionId: optionId,
     },
-    quizdata: quizdata,
+    prasnPatra: prasnPatra,
   };
 }

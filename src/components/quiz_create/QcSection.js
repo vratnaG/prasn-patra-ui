@@ -40,7 +40,7 @@ function QcSection(props) {
   function back() {
     props.dispatch({
       nav: { page: "quiz", sectionId: "NA", questionId: "NA" },
-      quizdata: props.quizdata,
+      prasnPatra: props.prasnPatra,
     });
   }
 
@@ -51,15 +51,15 @@ function QcSection(props) {
         sectionId: props.nav.sectionId,
         questionId: index,
       },
-      quizdata: props.quizdata,
+      prasnPatra: props.prasnPatra,
     });
   }
 
   function updateSecDesc(data) {
-    props.quizdata.quiz.sections[props.nav.sectionId].description = data;
+    props.prasnPatra.sections[props.nav.sectionId].description = data;
     props.dispatch({
       nav: props.nav,
-      quizdata: props.quizdata,
+      prasnPatra: props.prasnPatra,
     });
   }
 
@@ -69,9 +69,9 @@ function QcSection(props) {
       nav: {
         page: "question",
         sectionId: sectionId,
-        questionId: props.quizdata.quiz.sections[sectionId].questions.length,
+        questionId: props.prasnPatra.sections[sectionId].questions.length,
       },
-      quizdata: qcAddQuestion(sectionId, props.quizdata),
+      prasnPatra: qcAddQuestion(sectionId, props.prasnPatra),
     });
   }
 
@@ -86,7 +86,7 @@ function QcSection(props) {
             Section {props.nav.sectionId + 1}
           </button>
         </div>
-        <button className="btn-round-1" onClick={() => { props.syncQuiz({ type: "upload" }, props.quizdata.id); back() }}>
+        <button className="btn-round-1" onClick={() => { props.syncQuiz({ type: "upload" }, props.prasnPatra.id); back() }}>
           save
         </button>
       </div>
@@ -96,12 +96,12 @@ function QcSection(props) {
           <div className="display-t4-1">Section Description</div>
           <Description
             onUpdate={updateSecDesc}
-            data={props.quizdata.quiz.sections[props.nav.sectionId].description}
+            data={props.prasnPatra.sections[props.nav.sectionId].description}
           />
 
           <div className="display-t4-1">{t("questions")}</div>
           <QuestionList
-            data={props.quizdata.quiz.sections[props.nav.sectionId].questions}
+            data={props.prasnPatra.sections[props.nav.sectionId].questions}
             onEdit={editQuestion}
           />
 

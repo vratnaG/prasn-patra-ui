@@ -14,11 +14,11 @@ const style = {
 };
 export default function QcOption(props) {
   const quesType =
-    props.quizdata.quiz.sections[props.nav.sectionId].questions[
+    props.prasnPatra.sections[props.nav.sectionId].questions[
       props.nav.questionId
     ].type;
   const corrtAns =
-    props.quizdata.quiz.sections[props.nav.sectionId].questions[
+    props.prasnPatra.sections[props.nav.sectionId].questions[
       props.nav.questionId
     ].options[props.nav.optionId].correctAnswer;
 
@@ -26,25 +26,25 @@ export default function QcOption(props) {
     let nav = { ...props.nav };
     nav.page = "question";
 
-    props.dispatch({ nav: nav, quizdata: props.quizdata });
+    props.dispatch({ nav: nav, prasnPatra: props.prasnPatra });
   }
 
   function updateCorrectAns(value) {
-    props.quizdata.quiz.sections[props.nav.sectionId].questions[
+    props.prasnPatra.sections[props.nav.sectionId].questions[
       props.nav.questionId
     ].options[props.nav.optionId].correctAnswer = value;
-    props.dispatch({ nav: props.nav, quizdata: props.quizdata });
+    props.dispatch({ nav: props.nav, prasnPatra: props.prasnPatra });
   }
   function updateOptionDesc(value) {
-    props.quizdata.quiz.sections[props.nav.sectionId].questions[
+    props.prasnPatra.sections[props.nav.sectionId].questions[
       props.nav.questionId
     ].options[props.nav.optionId].optionDescription = value;
-    props.dispatch({ nav: props.nav, quizdata: props.quizdata });
+    props.dispatch({ nav: props.nav, prasnPatra: props.prasnPatra });
   }
 
   function backToSection(value) {
     props.nav.page = "section"
-    props.dispatch({ nav: props.nav, quizdata: props.quizdata });
+    props.dispatch({ nav: props.nav, prasnPatra: props.prasnPatra });
   }
 
   return (
@@ -65,7 +65,7 @@ export default function QcOption(props) {
 
         <button
           className="btn-round-1"
-          onClick={() => { props.syncQuiz({ type: "upload" }, props.quizdata.id); back() }}
+          onClick={() => { props.syncQuiz({ type: "upload" }, props.prasnPatra.id); back() }}
         >
           save
         </button>
@@ -78,7 +78,7 @@ export default function QcOption(props) {
           <Description
             onUpdate={updateOptionDesc}
             data={
-              props.quizdata.quiz.sections[props.nav.sectionId].questions[
+              props.prasnPatra.sections[props.nav.sectionId].questions[
                 props.nav.questionId
               ].options[props.nav.optionId].optionDescription
             }

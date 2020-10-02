@@ -42,7 +42,7 @@ export default function AddProfile(props) {
           <i className="fa fa-chevron-left" />
         </button>
       </div>
-      <div className="display-t4-1">Create Profile </div>
+      <div className="display-t4-1">{props.data ? "Update Profile" : "Create Profile"}</div>
       <div className="container">
         <img
           className="avatar-1"

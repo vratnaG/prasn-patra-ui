@@ -3,20 +3,20 @@ import { qcState } from "../../utilities/QuizCreateUtils";
 
 function Evaluation(props) {
   const maxScore =
-    props.quizdata.quiz.sections[props.nav.sectionId].questions[
+    props.prasnPatra.sections[props.nav.sectionId].questions[
       props.nav.questionId
     ].evaluationScheme.maxScore;
   const negMarkFraction =
-    props.quizdata.quiz.sections[props.nav.sectionId].questions[
+    props.prasnPatra.sections[props.nav.sectionId].questions[
       props.nav.questionId
     ].evaluationScheme.negMarkFraction;
   const partialScore =
-    props.quizdata.quiz.sections[props.nav.sectionId].questions[
+    props.prasnPatra.sections[props.nav.sectionId].questions[
       props.nav.questionId
     ].evaluationScheme.partialScore;
 
   function updateEval(attr, value) {
-    props.quizdata.quiz.sections[props.nav.sectionId].questions[
+    props.prasnPatra.sections[props.nav.sectionId].questions[
       props.nav.questionId
     ].evaluationScheme[attr] = value;
     const newState = qcState(
@@ -24,7 +24,7 @@ function Evaluation(props) {
       props.nav.sectionId,
       props.nav.questionId,
       props.nav.optionId,
-      props.quizdata
+      props.prasnPatra
     );
     props.dispatch(newState);
   }
