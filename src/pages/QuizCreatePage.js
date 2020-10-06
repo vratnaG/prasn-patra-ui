@@ -16,9 +16,9 @@ const initialState = {
   tags: [],
   instructions: { text: "", attachments: [] },
   sections: [],
-  published: false,
-  expire: new Date().toISOString(),
-  scheduledResult: new Date().toISOString(),
+  // published: false,
+  // expire: new Date().toISOString(),
+  // scheduledResult: new Date().toISOString(),
 };
 
 const description = {

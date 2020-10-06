@@ -4,10 +4,10 @@ import AnsDesc from "./AnsDesc";
 
 function ScoreCard(props) {
   const history = useHistory();
-  console.log("explorer", props.data);
+  console.log("explorer", props.report);
   const [detail, setdetail] = useState(false);
-  const textcenter = { textAlign: "center", }
   function scoreClass(id) {
+    console.log("id", id)
     if (!props.report.questionWise[id].attempted) return "un-attempted";
     if (
       props.report.questionWise[id].score ==
@@ -61,7 +61,7 @@ function ScoreCard(props) {
               </div>
               <div className="nav t4-2">
                 <label>Time </label>
-                <label>{(new Date(props.report.datetime)).toLocaleDateString()}{" "}{(new Date(props.report.datetime)).toLocaleTimeString()}</label>
+                <label>{(new Date(props.report.finishedAt)).toLocaleDateString()}{" "}{(new Date(props.report.finishedAt)).toLocaleTimeString()}</label>
               </div>
             </div>
           </div>

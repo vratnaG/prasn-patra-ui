@@ -9,7 +9,7 @@ function QuizTestTop(props) {
                     Finish
                 </button>
                 <button className={"btn-round-1 " + props.timer.flag}>
-                    {props.timer.h + ":" + props.timer.m + ":" + props.timer.s}
+                    <i className="fa fa-lg fa-clock-o"/>{"  "+ props.timer.h + ":" + props.timer.m + ":" + props.timer.s}
                 </button>
             </div>
 

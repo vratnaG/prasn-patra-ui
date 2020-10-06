@@ -30,6 +30,7 @@
     "i18next-browser-languagedetector": "^6.0.0",
     "jsonforms": "^1.4.4",
     "keycloak-js": "^10.0.2",
+    "query-string": "^6.13.4",
     "react": "^16.13.1",
     "react-beforeunload": "^2.2.2",
     "react-datetime-picker": "^3.0.2",

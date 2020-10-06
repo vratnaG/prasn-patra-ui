@@ -9,14 +9,14 @@ import { Language } from "./LanguagePage";
 function QuizReportPage() {
   const userProfile = useContext(UserContext)
   const [result, setResult] = useState(null);
-  const [quizdata, setQuizdata] = useState(null);
+  const [prasnPatra, setPrasnPatra] = useState(null);
   const [reportCursor, setReportCursor] = useState(0);
 
   let { quizId } = useParams();
   const history = useHistory();
   useEffect(() => {
     const evalUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizbank/" + quizId + "/evaluate"
-    const quizUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizshelf/" + quizId
+    const quizUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/" + quizId +"/answers/"
     fetch(evalUrl)
       .then((response) => response.json())
       .then((data) => {
@@ -27,7 +27,7 @@ function QuizReportPage() {
     fetch(quizUrl)
       .then((response) => response.json())
       .then((data) => {
-        setQuizdata(data);
+        setPrasnPatra(data);
       });
 
     return () => {
@@ -39,6 +39,7 @@ function QuizReportPage() {
     const cursor = reportCursor + 1;
     if (cursor < result.length) setReportCursor(cursor);
   }
+
   function nextReport() {
     const cursor = reportCursor - 1;
     if (cursor >= 0) setReportCursor(cursor);
@@ -59,8 +60,8 @@ function QuizReportPage() {
           <div className="display-t4-1">
             Report Card
       </div>
-          {!(quizdata || result) && <Loading />}
-          {quizdata && result && (
+          {!(prasnPatra && result) && <Loading />}
+          {prasnPatra && result && (
             <div >
               <div className="flex-space-around">
                 <button className="t4-1" onClick={() => prevReport()}>
@@ -74,7 +75,7 @@ function QuizReportPage() {
                 </button>
               </div>
               <div className="vspace-1" />
-              <Report data={quizdata.quiz.sections} report={result[reportCursor]} />
+              <Report data={prasnPatra.sections} report={result[reportCursor]} />
             </div>
           )}
         </div>

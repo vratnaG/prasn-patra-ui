@@ -55,7 +55,7 @@ function QuizShelf() {
   }
   useEffect(() => {
     console.log("quiz_shelf:", state);
-    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizshelf?skip=" + skip + "&limit=10";
+    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/?skip=" + skip + "&limit=10";
     axios
       .get(shelfUrl)
       .then((response) => {
@@ -70,7 +70,7 @@ function QuizShelf() {
 
     if (!confirm("Are you sure you want to delete \n" + quesId)) return;
 
-    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizshelf/" + quesId
+    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/" + quesId
     axios
       .delete(shelfUrl)
       .then((res) => {

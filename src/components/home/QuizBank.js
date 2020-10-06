@@ -61,33 +61,11 @@ function QuizBank() {
     dispatch({ type: "FETCH_SUCCESS", payload: data });
   }
 
-  function createNewQuizClone(data) {
-    let newData = { ...data }
-    newData.quiz.title = newData.quiz.title + " clone (xyz)";
-    delete newData.id
-    delete newData.quiz.code
-    delete newData.published;
-    console.log("cloninig", newData);
-    const url = `${CONF.baseUrl}user/${userProfile.profile.profile.userId}/quizbank`
-    axios
-      .post(
-        url,
-        newData
-      )
-      .then((res) => {
-        console.log("clone", res.status);
-        history.push("edit/" + res.data.id)
-      })
-      .catch((err) => {
-        //console.log(err);
-        alert(JSON.stringify(err));
-      });
-  }
   function cloneCreate(quiz_id) {
     axios
-      .get(`${CONF.baseUrl}user/${userProfile.profile.profile.userId}/quizbank/${quiz_id}`)
+      .post(`${CONF.baseUrl}user/${userProfile.profile.profile.userId}/prasn-patra/${quiz_id}/clone/`)
       .then((data) => {
-        createNewQuizClone(data.data)
+        history.push("edit/" + data.data.id)
         console.log(data)
       })
       .catch((err) => {

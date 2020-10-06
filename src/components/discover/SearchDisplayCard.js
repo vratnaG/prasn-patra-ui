@@ -24,13 +24,13 @@ function SearchDisplayCard(props) {
   }
   function addProtectedQuiz(close) {
     console.log('value', keyvalue)
-    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizshelf"
+    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/"
     const headers = {
       "quiz-key": keyvalue,
     };
     axios
       .post(shelfUrl, {
-        quizId: props.data.id,
+        ppId: props.data.id,
       }, {
         headers: headers
       })
@@ -49,10 +49,10 @@ function SearchDisplayCard(props) {
 
   function addToQuizshelf() {
     console.log('protected', props.data.published);
-    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizshelf"
+    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/"
     axios
       .post(shelfUrl, {
-        quizId: props.data.id,
+        ppId: props.data.id,
       }, {
         headers: {}
       })

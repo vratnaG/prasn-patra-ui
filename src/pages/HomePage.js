@@ -67,11 +67,11 @@ export default () => {
             </div>
             <div className="tab-content ">
               <Panel>
-                <SummaryCard for={"quizshelf"} />
+                <SummaryCard for={"prasn-patra-shelf/"} />
                 <QuizShelf />
               </Panel>
               <Panel>
-                <SummaryCard for={"quizbank"} />
+                <SummaryCard for={"prasn-patra/"} />
                 <QuizBank />
               </Panel>
             </div>

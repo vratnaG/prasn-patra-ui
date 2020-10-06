@@ -23,8 +23,8 @@ function QuizDisplayCard(props) {
       </div>
       <div className="flex-space-around">
           <button className="btn-round-1" onClick={delFromQuizshelf}>{t("delete")}</button>
-          <button className="btn-round-1" onClick={() => history.push('/test/' + props.data.quizId)}>{t("take_test")}</button>
-          <button className="btn-round-1" onClick={() => history.push('/result/' + props.data.quizId)} disabled={!props.data.completed}>{t("reports")}</button>
+          <button className="btn-round-1" onClick={() => history.push('/test/' + props.data.ppId)}>{t("take_test")}</button>
+          <button className="btn-round-1" onClick={() => history.push('/result/' + props.data.ppId)} disabled={!props.data.completed}>{t("reports")}</button>
       </div>
     </div>
   );
