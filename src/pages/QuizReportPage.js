@@ -54,12 +54,11 @@ function QuizReportPage() {
           <i className="fa fa-chevron-left" />
         </button>
       </div>
+      <h3>Report Card</h3>
+
       <div className="content-container">
         <div className="left-content"></div>
         <div className="main-content">
-          <div className="display-t4-1">
-            Report Card
-      </div>
           {!(prasnPatra && result) && <Loading />}
           {prasnPatra && result && (
             <div >

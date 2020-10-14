@@ -38,7 +38,7 @@ export default () => {
   return (
     <div className="page-container">
       <div className="nav header-1">
-        <div onClick={() => history.push("/language")}>
+        <div >
           <img className="logo" src="/favicon.svg" />
         </div>
         <div className="t4-2">प्रश्न पत्र</div>

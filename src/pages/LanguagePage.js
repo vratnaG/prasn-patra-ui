@@ -1,6 +1,7 @@
 import React from "react";
 import TranslationService from "../services/TranslationService";
 import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
+import Heading from "../components/Heading";
 
 const langs = [
   {
@@ -49,7 +50,7 @@ export default function LanguagePage(props) {
   }
   return (
     <div>
-      <div className="display-t4-1">Language</div>
+      <Heading>Language</Heading>
       <Language onSuccess={onSuccess} box={true}/>
     </div>
   )
