@@ -89,15 +89,14 @@ function QuizShelf() {
     <div className="center-v-1">
       <div className="vspace-0" />
       <button className="btn-round-1" onClick={() => history.push("/discover")}>
-        {t("discover")}
+        {t("discover")} <i className="fa fa-search"/>
       </button>
-      <div className="vspace-0" />
       {state.loading ? (
         <div className="quiz-item-loading-container">
           <Loading />
         </div>
       ) : (<div>
-        <div className="quiz-list-container">
+        <div className="flex-raster-1">
           <QuizListContainer data={state.data} delQuiz={delFromQuizshelf} />
         </div>
         <div className="center-h-1"><button onClick={() => setLimit()}>Show more</button></div>

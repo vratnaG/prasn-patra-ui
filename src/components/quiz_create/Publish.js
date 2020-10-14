@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
 import Description from "./Description";
 import Tags from "./Tags";
-import DateTimePicker from "react-datetime-picker";
+// import DateTimePicker from "react-datetime-picker";
+import DateTimePicker from "@bit/nexxtway.react-rainbow.date-time-picker";
+import Heading from "../Heading";
 function Publish(props) {
   function setPrasnPatra(attr, value) {
     let prasnPatra = { ...props.prasnPatra };
@@ -20,13 +22,14 @@ function Publish(props) {
     });
   }
   function publishQuiz() {
-    var pubConfirm = confirm("Sure! You can't edit this test in future once published!")
+    var pubConfirm = confirm(
+      "Sure! You can't edit this test in future once published!"
+    );
     if (!pubConfirm) return;
 
-    props.syncQuiz({ type: "upload" }, props.prasnPatra.id)
-    props.syncQuiz({ type: "publish" }, props.prasnPatra.id)
-    setPrasnPatra("published", !props.prasnPatra.published)
-
+    props.syncQuiz({ type: "upload" }, props.prasnPatra.id);
+    props.syncQuiz({ type: "publish" }, props.prasnPatra.id);
+    setPrasnPatra("published", !props.prasnPatra.published);
   }
   return (
     <div>
@@ -36,52 +39,53 @@ function Publish(props) {
         </button>
         <button
           className="btn-round-1"
-          onClick={() => props.syncQuiz({ type: "upload" }, props.prasnPatra.id)}
+          onClick={() =>
+            props.syncQuiz({ type: "upload" }, props.prasnPatra.id)
+          }
           disabled={props.prasnPatra.published}
         >
-          save
+          Save <i className="fa fa-save"/>
         </button>
       </div>
       <div className="content-container">
         <div className="left-content"></div>
-        <div className='main-content'>
-          <div className="display-t4-1">Instructions</div>
-          <Description data={props.prasnPatra.instructions} onUpdate={(instr) => setPrasnPatra("instructions", instr)} />
-          <div className="display-t4-1">Tags</div>
-          <Tags data={props.prasnPatra.tags} onUpdate={(instr) => setPrasnPatra("tags", instr)} />
-          <div className="vspace-0" />
-          {/* <div className="nav">
-            <label>Publish </label>{" "}
-            <input
-              type="checkbox"
-              onChange={(e) => setPrasnPatra("published", e.target.checked)}
-              checked={props.prasnPatra.published}
-            />
-          </div> */}
-          <div className="nav">
-            <label> Expire</label>{" "}
+        <div className="main-content">
+          <Heading>Instructions </Heading>
+          <Description
+            data={props.prasnPatra.instructions}
+            onUpdate={(instr) => setPrasnPatra("instructions", instr)}
+          />
+          <Heading>Tags</Heading>
+          <Tags
+            data={props.prasnPatra.tags}
+            onUpdate={(instr) => setPrasnPatra("tags", instr)}
+          />
+          <Heading>Publish</Heading>
+          <div className="rainbow-p-horizontal_xx-large ">
             <DateTimePicker
+              label="Expire"
               onChange={(val) => setPrasnPatra("expire", val)}
               value={new Date(props.prasnPatra.expire)}
             />
           </div>
-          <div className="nav">
-            <label>Result</label>{" "}
+          <div className="rainbow-p-horizontal_xx-large ">
             <DateTimePicker
+              label="Result"
               onChange={(val) => setPrasnPatra("scheduledResult", val)}
               value={new Date(props.prasnPatra.scheduledResult)}
             />
           </div>
-          <button
-            className="btn-round-1"
-            onClick={publishQuiz}
-          >
-            {props.prasnPatra.published ? "Publish" : "Unpublish"}
+          <div className="vspace-1"/>
+          <button className="btn-round-1" onClick={publishQuiz}>
+            {"Publish"} <i className="fa fa-send"/>
           </button>
         </div>
-        <div className='right-content'></div>
+        <div className="right-content"></div>
       </div>
-      <div className="footer-1 nav"><div>Prasn Patra</div><div>v0.0.1</div></div>
+      <div className="footer-1 nav">
+        <div>Prasn Patra</div>
+        <div>v0.0.1</div>
+      </div>
     </div>
   );
 }

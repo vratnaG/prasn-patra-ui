@@ -13,8 +13,8 @@
 
 .display-t4-1 {
   font-size: x-large;
-  margin-top: 0.5cm;
-  margin-bottom: 0.25cm;
+
+
 }
 
 .title{
@@ -24,4 +24,42 @@
 .subtitle{
     font-size: 0.8rem;
     color: darkcyan;
+}
+.display-label{
+  display: flex;
+  align-items: center;
+  color: gray;
+}
+.line {
+  flex: 1;
+  border-bottom: 2px solid gray;
+  margin-left: 5px;
+}
+.send-right{
+  display: flex;
+justify-content: flex-end;
+  width: 100%;
+}
+.tag-text{
+  background-color: whitesmoke;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.rainbow-m-horizontal_xx-large {
+  margin-right: 3rem;
+  margin-left: 3rem;
+}
+.rainbow-p-horizontal_xx-large {
+  padding-right: 3rem;
+  padding-left: 3rem;
+}
+.rainbow-p-vertical_large {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
 }

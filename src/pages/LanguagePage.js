@@ -22,6 +22,7 @@ const langs = [
 export function Language(props) {
   function setLang(val) {
     TranslationService.initLang(val);
+    localStorage.setItem("lang", val);
     props.onSuccess?props.onSuccess():null
   }
   return (

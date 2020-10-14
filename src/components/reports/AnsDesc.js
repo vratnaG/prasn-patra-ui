@@ -1,4 +1,5 @@
 import React from "react";
+import Heading from "../Heading";
 import Description from "../quiz_test/Description";
 function AnsDesc(props) {
   return (
@@ -12,9 +13,9 @@ function AnsDesc(props) {
         <div className="content-container">
           <div className="left-content"></div>
           <div className="main-content">
-            <div className="display-t4-1">Question Description</div>
+            <Heading>Question Description</Heading>
             <Description data={props.data.questionDescription} />
-            <div className="display-t4-1">Answer Description</div>
+            <Heading>Answer Description</Heading>
             <Description data={props.data.answerDescription} />
           </div>
           <div className="right-content"></div>

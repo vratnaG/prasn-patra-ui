@@ -71,11 +71,9 @@ function Description(props) {
         onDelete={deleteAttch}
         setAttchText={setAttchText}
       />
-      <div className="vspace-0" />
-
       <Popup
         modal={true}
-        trigger={<button className="btn-round-1">Attachments</button>}
+        trigger={<div className="send-right"><button className="btn-circle-1"><i class="fa fa-paperclip" aria-hidden="true"/></button></div>}
         closeOnDocumentClick={true}
       >
         {close => <Attachment data={props.data} onUpdate={props.onUpdate} close={close}/>}

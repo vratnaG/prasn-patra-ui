@@ -5,6 +5,7 @@ import Conf from "../../config.json";
 import { useHistory } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Loading from "../Loading";
+import imgUrlResolver from "../../utilities/api";
 
 function QuizDisplayCardBank(props) {
   const { t } = useTranslation();
@@ -24,7 +25,7 @@ function QuizDisplayCardBank(props) {
     <div className="flex-col-1 basic-card">
       <div className="flex-row-1" id={props.data.id}>
         <div className="center-v-1">
-          <img className="square-round-1" src={props.data.logo} alt="" />
+          <img className="square-round-1" src={imgUrlResolver(props.data.logo)} alt="" />
         </div>
         <div className="li-content-1">
           <div className="title">{props.data.title}</div>
@@ -33,9 +34,9 @@ function QuizDisplayCardBank(props) {
         </div>
       </div>
       <div className="flex-space-around">
-        <button className="btn-round-1" onClick={delFromQuizBank}>{t("delete")}</button>
-        <button className="btn-round-1" onClick={cloneQuiz}>{t("clone")}</button>
-        <button className="btn-round-1" onClick={() => history.push("/edit/" + props.data.id)}>{t("edit")}</button>
+        <button onClick={delFromQuizBank}><i className="fa fa-trash" aria-hidden="true"/></button>
+        <button onClick={cloneQuiz}><i className="fa fa-clone" aria-hidden="true"/></button>
+        <button onClick={() => history.push("/edit/" + props.data.id)}><i className="fa fa-pencil" aria-hidden="true"/></button>
       </div>
     </div>
   );

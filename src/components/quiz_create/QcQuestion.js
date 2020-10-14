@@ -3,10 +3,11 @@ import { qcAddOption, qcState } from "../../utilities/QuizCreateUtils";
 import Description from "./Description";
 import Evaluation from "./Evaluation";
 import { useTranslation } from "react-i18next";
+import Heading from "../Heading";
 
 function OptionList(props) {
   return (
-    <div >
+    <div>
       {props.data.map((item, index) => (
         <div onClick={() => props.onEdit(index)}>
           {index != 0 && (
@@ -158,24 +159,23 @@ function QcQuestion(props) {
       prasnPatra: props.prasnPatra,
     });
   }
-
+  function backToStart() {
+    props.nav.page = "quiz";
+    props.dispatch({ nav: props.nav, prasnPatra: props.prasnPatra });
+  }
   return (
     <div>
       <div className="nav header-1">
         <button onClick={() => back()}>
           <i className="fa fa-chevron-left" />
         </button>
-        <div className="flex-raster-1">
-          <button onClick={() => back()}>
-            Section {props.nav.sectionId + 1} {"  "} <i className="fa fa-angle-right" />
-          </button>
-          <button className="">
-            Question {props.nav.questionId + 1}
-          </button>
-        </div>
+
         <button
           className="btn-round-1"
-          onClick={() => { props.syncQuiz({ type: "upload" }, props.prasnPatra.id); back() }}
+          onClick={() => {
+            props.syncQuiz({ type: "upload" }, props.prasnPatra.id);
+            back();
+          }}
         >
           save
         </button>
@@ -183,8 +183,8 @@ function QcQuestion(props) {
 
       <div className="content-container">
         <div className="left-content"></div>
-        <div className='main-content'>
-          <div className="display-t4-1">{t("question_description")}</div>
+        <div className="main-content">
+          <Heading>Question Description</Heading>
           <Description
             onUpdate={updateQuesDesc}
             data={
@@ -193,8 +193,7 @@ function QcQuestion(props) {
               ].questionDescription
             }
           />
-
-          <div className="display-t4-1">{t("question_type")}</div>
+          <div className="vspace-0" />
           <select
             className="btn-round-1"
             value={
@@ -204,13 +203,13 @@ function QcQuestion(props) {
             }
             onChange={(e) => updateType(e.target.value)}
           >
-            <option value="single-select-mcq">{t("single_select_mcq")}</option>
-            <option value="multi-select-mcq">{t("multi_select_mcq")}</option>
-            <option value="input-text">{t("input_text")}</option>
-            <option value="input-number">{t("input_number")}</option>
+            <option value="single-select-mcq">single select mcq</option>
+            <option value="multi-select-mcq">multi select mcq</option>
+            <option value="input-text">text input</option>
+            <option value="input-number">number input</option>
           </select>
 
-          <div className="display-t4-1">{t("options")}</div>
+          <Heading>Options</Heading>
           <OptionList
             data={
               props.prasnPatra.sections[props.nav.sectionId].questions[
@@ -221,13 +220,17 @@ function QcQuestion(props) {
           />
 
           {questionType === "input-text" ||
-            questionType === "input-number" ? null : (
-              <button className="btn-round-1 vspace-1" onClick={() => addOption()}>
-                Add Option
+          questionType === "input-number" ? null : (
+            <div className="send-right">
+              <button
+                className="btn-round-1 vspace-0"
+                onClick={() => addOption()}
+              >
+                {t("add")} <i className="fa fa-plus" />
               </button>
-            )}
-
-          <div className="display-t4-1">Answer Description</div>
+            </div>
+          )}
+          <Heading>Answer Description</Heading>
           <Description
             onUpdate={updateAnsDesc}
             data={
@@ -236,19 +239,31 @@ function QcQuestion(props) {
               ].answerDescription
             }
           />
-
-          <div className="display-t4-1">Evaluation Scheme</div>
+          <Heading>Evaluation Scheme</Heading>
           <Evaluation
             dispatch={props.dispatch}
             nav={props.nav}
             prasnPatra={props.prasnPatra}
           />
-          <div className="vspace-1"></div>
-          <button className="btn-round-1 danger" onClick={() => props.onDelete(props.nav.questionId, props.nav.sectionId)}>remove</button>
+          <Heading>More</Heading>
+          <button
+            className="btn-round-1 danger"
+            onClick={() =>
+              props.onDelete(props.nav.questionId, props.nav.sectionId)
+            }
+          >
+            Delete <i className="fa fa-trash" />
+          </button>
         </div>
-        <div className='right-content'></div>
+        <div className="right-content"></div>
       </div>
-      <div className="footer-1 nav"><div>Prasn Patra</div><div>v0.0.1</div></div>
+      <div className="footer-1 nav">
+        <div class="breadcrumb flat">
+          <div onClick={() => backToStart()}>Start</div>
+          <div onClick={() => back()}>Section {props.nav.sectionId + 1}</div>
+          <div className="active">Question {props.nav.questionId + 1}</div>
+        </div>
+      </div>
     </div>
   );
 }

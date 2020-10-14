@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { qcState } from "../../utilities/QuizCreateUtils";
 import Description from "./Description";
 import Attachment from "./Attachment";
+import Heading from "../Heading";
 
 const style = {
   position: "fixed",
@@ -42,30 +43,26 @@ export default function QcOption(props) {
     props.dispatch({ nav: props.nav, prasnPatra: props.prasnPatra });
   }
 
-  function backToSection(value) {
-    props.nav.page = "section"
+  function backToSection() {
+    props.nav.page = "section";
     props.dispatch({ nav: props.nav, prasnPatra: props.prasnPatra });
   }
-
+  function backToStart() {
+    props.nav.page = "quiz";
+    props.dispatch({ nav: props.nav, prasnPatra: props.prasnPatra });
+  }
   return (
     <div disabled={true}>
       <div className="nav header-1">
         <button onClick={() => back()}>
           <i className="fa fa-chevron-left" />
         </button>
-        <div className="flex-raster-1">
-          <button onClick={() => backToSection()}>
-            Section {props.nav.sectionId + 1} {"  "} <i className="fa fa-angle-right" />
-          </button>
-          <button className="" onClick={() => back()}>
-            Question {props.nav.questionId + 1} {"  "} <i className="fa fa-angle-right" />
-          </button>
-          <button>Option {props.nav.optionId + 1}</button>
-        </div>
-
         <button
           className="btn-round-1"
-          onClick={() => { props.syncQuiz({ type: "upload" }, props.prasnPatra.id); back() }}
+          onClick={() => {
+            props.syncQuiz({ type: "upload" }, props.prasnPatra.id);
+            back();
+          }}
         >
           save
         </button>
@@ -73,8 +70,8 @@ export default function QcOption(props) {
 
       <div className="content-container">
         <div className="left-content"></div>
-        <div className='main-content'>
-          <div className="display-t4-1">Option Description</div>
+        <div className="main-content">
+          <Heading>Option Description</Heading>
           <Description
             onUpdate={updateOptionDesc}
             data={
@@ -86,7 +83,9 @@ export default function QcOption(props) {
           <div className="vspace-0" />
           {quesType === "single-select-mcq" && (
             <div className="">
-              <label htmlFor="is-correct-ans" className="t4-2">Correct Answer </label>
+              <label htmlFor="is-correct-ans" className="t4-2">
+                Correct Answer{" "}
+              </label>
 
               <input
                 id="is-correct-ans"
@@ -102,7 +101,9 @@ export default function QcOption(props) {
           )}
           {quesType === "multi-select-mcq" && (
             <div className="">
-              <label htmlFor="is-correct-ans" className="t4-2">Correct Answer </label>
+              <label htmlFor="is-correct-ans" className="t4-2">
+                Correct Answer{" "}
+              </label>
               <input
                 id="is-correct-ans"
                 type="checkbox"
@@ -113,7 +114,6 @@ export default function QcOption(props) {
                 }
                 checked={corrtAns == "yes"}
               />
-
             </div>
           )}
           {quesType === "input-text" && (
@@ -136,12 +136,31 @@ export default function QcOption(props) {
               />
             </div>
           )}
-          <div className="vspace-1"></div>
-          <button className="btn-round-1 danger" onClick={() => props.onDelete(props.nav.questionId, props.nav.sectionId)}>remove</button>
+          <Heading>More</Heading>
+          <button
+            className="btn-round-1 danger"
+            onClick={() =>
+              props.onDelete(props.nav.questionId, props.nav.sectionId)
+            }
+          >
+            Delete <i className="fa fa-trash" />
+          </button>
         </div>
-        <div className='right-content'></div>
+        <div className="right-content"></div>
       </div>
-      <div className="footer-1 nav"><div>Prasn Patra</div><div>v0.0.1</div></div>
+      <div className="footer-1 nav">
+      <div class="breadcrumb flat">
+            <div onClick={() => backToStart()}>Start</div>
+            <div onClick={() => backToSection()}>
+              Section {props.nav.sectionId + 1}
+            </div>
+            <div onClick={() => back()}>
+              {" "}
+              Question {props.nav.questionId + 1}
+            </div>
+            <div className="active"> Option {props.nav.optionId + 1}</div>
+          </div>
+      </div>
     </div>
   );
 }

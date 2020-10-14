@@ -5,6 +5,7 @@ import Popup from "reactjs-popup";
 import imgUrlResolver from '../utilities/api';
 import { useTranslation } from "react-i18next";
 import { UserContext } from "../routes";
+import EditLogoPopup from "../components/EditLogoPopup";
 
 const initialState = {
   code: null,
@@ -20,59 +21,6 @@ const initialState = {
   // expire: new Date().toISOString(),
   // scheduledResult: new Date().toISOString(),
 };
-
-const description = {
-  text: "Instructions",
-  attachments: [],
-};
-
-function EditLogoPopup(props) {
-  var logoUrl = CONF.defaultLogo;
-  function uploadFile(evt) {
-    var file = evt.target.files[0]
-    var data = new FormData();
-    data.append("file", file);
-    data.append("filename", "qt.jpg");
-    var url = CONF.imgBaseURL;
-    fetch(url, {
-      method: 'POST',
-      body: data
-    })
-      .then((response) => response.json())
-      .then((data) => logoUrl = data.url);
-
-  }
-
-
-
-  return (
-    <div className="center-v-1">
-      <button onClick={props.close}>&times;</button>
-      <input
-        type="text"
-        placeholder={"enter URL"}
-        onChange={(e) => {
-          logoUrl = e.target.value;
-        }}
-      />
-      <div className="display-t4-1">Or</div>
-      <input type="file" id="q-logo-file" onChange={(e) => uploadFile(e)} />
-      <button className="btn-square-1">
-        <label for="q-logo-file">Upload</label>
-      </button>
-      <div className="vspace-0" />
-      <button
-        className="btn-round-1"
-        onClick={() => {
-          props.onUpdate("logo", logoUrl);
-          props.close();
-        }}
-      >
-        update
-      </button>
-    </div>
-  );
-}
 
 function QuizCreatePage() {
   const userProfile = useContext(UserContext)
@@ -101,35 +49,7 @@ function QuizCreatePage() {
         history.push("/edit/" + data.id);
       });
   }
-  function init_instr(id) {
 
-    const tagUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId +
-      "/quizbank/" + id + "/tags"
-
-    const instrUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId +
-      "/quizbank/" + id + "/instructions"
-
-    fetch(tagUrl, {
-      method: "POST",
-      body: JSON.stringify({ tags: [] }),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        console.log("tags created: ", data);
-      });
-
-    fetch(instrUrl, {
-      method: "POST",
-      body: JSON.stringify(description),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        console.log("instructions created: ", data);
-      });
-  }
-  //  if(!initialized){
-  //   UserService.initKeycloak()
-  //  }
   return (
     <div className="page-container">
       <div className="nav header-1">
@@ -141,25 +61,22 @@ function QuizCreatePage() {
         <div className="left-content"></div>
         <div className='main-content'>
           <div className="center-v-1">
-            <div>
+            <div className="logo-container"> 
               <img
-                id="title_logo"
-                className="title_logo"
+                className="logo-wh100"
                 src={imgUrlResolver(prasnPatra.logo)}
                 alt="Avatar"
-                width="150"
-                height="150"
               />
               <Popup
                 modal={true}
                 trigger={
-                  <button className="btn-round-1">
+                  <button className="top-right btn-circle-1">
                     <i className="fa fa-pencil" />
                   </button>
                 }
                 closeOnDocumentClick={true}
               >
-                {(close) => <EditLogoPopup onUpdate={updateQuiz} close={close} />}
+                {(close) => <EditLogoPopup onUpdate={(val)=>updateQuiz("logo", val)} close={close} />}
               </Popup>
             </div>
             <div className="vspace-1" />

@@ -133,11 +133,12 @@ function AppRouter() {
                 <Language />
               </Route>
 
-              <Route path="/discover">
+              <PrivateRoute path="/discover"
+              component={() => (
                 <ProfileWrap>
                   <DiscoverPage />
-                </ProfileWrap>
-              </Route>
+                </ProfileWrap>)}
+              />
 
               <Route path="/detail/:quizId">
                 <QuizDetailPage />

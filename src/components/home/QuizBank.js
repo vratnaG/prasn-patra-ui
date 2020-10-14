@@ -119,15 +119,14 @@ function QuizBank() {
           addButtonStatus(), history.push("/create");
         }}
       >
-        {t("create_quiz")}
+        {t("create_quiz")} <i className="fa fa-pencil"/>
       </button>
-      <div className="vspace-0" />
       {state.loading ? (
         <div className="quiz-item-loading-container">
           <Loading />
         </div>
       ) : (<div>
-        <div className="quiz-list-container">
+        <div className="flex-raster-1">
           <QuizListContainer data={state.data} delFromQuizshelf={delFromQuizshelf} cloneCreate={cloneCreate} />
         </div>
         <div className="center-h-1"><button onClick={() => setLimit()}>Show more</button></div>

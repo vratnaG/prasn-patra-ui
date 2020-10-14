@@ -4,7 +4,10 @@ const defaultStyle = {
   display: "block",
   overflow: "hidden",
   resize: "none",
-  width: "90%",
+  fontFamily: "inherit",
+  fontSize: "inherit",
+  width: "100%"
+  // color: "mediumSpringGreen",
   // backgroundColor: "mediumSpringGreen"
 };
 

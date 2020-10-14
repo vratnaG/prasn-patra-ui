@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import TextArea from "./TextArea";
 import CONF from '../../config.json';
 import { useTranslation } from "react-i18next";
+import Upload from "../Upload";
 
 function Attachment(props) {
   const {t} = useTranslation();
@@ -9,22 +10,6 @@ function Attachment(props) {
   const [data, setData] = useState("text");
   const [caption, setCaption] = useState(null);
   console.log("sec desc", props.data);
-
-  function uploadFile(evt) {
-    var file = evt.target.files[0]
-    var data = new FormData();
-    data.append("file", file);
-    data.append("filename", file.filename);
-    var url = CONF.imgBaseURL;
-    fetch(url, {
-      method: 'POST',
-      body: data
-    })
-    .then((response) => response.json())
-    .then((data) => setData(data.url));
-    
-  }
-
 
   function addAttch() {
     props.data.attachments.push({
@@ -74,8 +59,7 @@ function Attachment(props) {
       {attachType === "image" && (
         <div>
           <div className="display-t4-1">Or</div>
-          <input type="file" id="q-logo-file" onChange={(evt)=>uploadFile(evt)}/>
-      <button className="btn-square-1"><label for="q-logo-file" >{t("upload")}</label></button>
+          <Upload onSuccess={setData}/>
           <input
             type="text"
             placeholder="caption"

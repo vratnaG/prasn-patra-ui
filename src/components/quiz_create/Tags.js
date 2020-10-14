@@ -20,17 +20,19 @@ function Tags(props) {
     <div className="flex-raster-1">
       {props.data.map((item, index) => (
         <div className="tag-item-1">
-          <label>{item}</label>
+          <label className="tag-text">{item}</label>
           <button onClick={() => deleteTag(index)}>
             <i className="fa fa-close" />
           </button>
         </div>
       ))}
       <div className="tag-item-1">
-        <input onChange={(e) => setTag(e.target.value)} value={tag} />
-        <button className="btn-circle-1" onClick={() => addTag(tag)}>
-          <i className="fa fa-plus" />
-        </button>
+        <div className="nav">
+          <input onChange={(e) => setTag(e.target.value)} value={tag} />
+          <button className="btn-circle-1" onClick={() => addTag(tag)}>
+            <i className="fa fa-plus" />
+          </button>
+        </div>
       </div>
     </div>
   );

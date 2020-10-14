@@ -1,7 +1,11 @@
 import React, { useState } from "react";
-import { qcAddQuestion, qcDeleteQuestion } from "../../utilities/QuizCreateUtils";
+import {
+  qcAddQuestion,
+  qcDeleteQuestion,
+} from "../../utilities/QuizCreateUtils";
 import Description from "./Description";
 import { useTranslation } from "react-i18next";
+import Heading from "../Heading";
 
 function QuestionList(props) {
   return (
@@ -35,6 +39,7 @@ function QuestionList(props) {
     </div>
   );
 }
+
 function QcSection(props) {
   const { t } = useTranslation();
   function back() {
@@ -74,50 +79,71 @@ function QcSection(props) {
       prasnPatra: qcAddQuestion(sectionId, props.prasnPatra),
     });
   }
-
+  function backToStart() {
+    props.nav.page = "quiz";
+    props.dispatch({ nav: props.nav, prasnPatra: props.prasnPatra });
+  }
   return (
     <div>
       <div className="nav header-1">
         <button onClick={() => back()}>
           <i className="fa fa-chevron-left" />
         </button>
-        <div className="flex-raster-1">
-          <button>
-            Section {props.nav.sectionId + 1}
-          </button>
-        </div>
-        <button className="btn-round-1" onClick={() => { props.syncQuiz({ type: "upload" }, props.prasnPatra.id); back() }}>
+
+        <button
+          className="btn-round-1"
+          onClick={() => {
+            props.syncQuiz({ type: "upload" }, props.prasnPatra.id);
+            back();
+          }}
+        >
           save
         </button>
       </div>
       <div className="content-container">
         <div className="left-content"></div>
-        <div className='main-content'>
-          <div className="display-t4-1">Section Description</div>
+        <div className="main-content">
+          <Heading>Section Description</Heading>
+
           <Description
             onUpdate={updateSecDesc}
             data={props.prasnPatra.sections[props.nav.sectionId].description}
           />
-
-          <div className="display-t4-1">{t("questions")}</div>
+          <Heading>Questions</Heading>
+          <div className="vspace-0" />
           <QuestionList
             data={props.prasnPatra.sections[props.nav.sectionId].questions}
             onEdit={editQuestion}
           />
 
           <div className="vspace-1" />
+          <div className="send-right">
+            <button
+              className="btn-round-1"
+              onClick={() => addQuestion(props.nav.sectionId)}
+            >
+              {t("add")} <i className="fa fa-plus" />
+            </button>
+          </div>
+
+          <div className="vspace-1" />
+          <Heading>More</Heading>
+          <div className="vspace-0" />
           <button
-            className="btn-round-1"
-            onClick={() => addQuestion(props.nav.sectionId)}
+            className="btn-round-1 danger"
+            onClick={() => props.onDelete(props.nav.sectionId)}
           >
-            {t("add_question")}
+            Delete <i className="fa fa-trash" />
           </button>
-          <div className="vspace-1"></div>
-          <button className="btn-round-1 danger" onClick={() => props.onDelete(props.nav.sectionId)}>remove</button>
         </div>
-        <div className='right-content'></div>
+        <div className="right-content"></div>
       </div>
-      <div className="footer-1 nav"><div>Prasn Patra</div><div>v0.0.1</div></div>
+      <div className="footer-1 nav">
+        <div class="breadcrumb flat">
+          <div onClick={backToStart}>Start</div>
+          <div className="active">Section {props.nav.sectionId + 1}</div>
+        </div>
+      </div>
     </div>
   );
 }

@@ -13,7 +13,12 @@ function Profiles(props) {
 
   return (
     <div>
-      <div className="display-t4-1">Profiles</div>
+      <div className="vspace-1" />
+          <div className="display-label">
+            <div className="display-t4-1">Profiles</div>
+            <div className="line"></div>{" "}
+          </div>
+          <div className="vspace-0" />
       <div className="flex-raster-1 ">
         {props.data.map((item) => (
           <div>
@@ -259,7 +264,8 @@ export default function ProfilePage(props) {
             deleteProfile={deleteProfile}
             editProfile={editProfile}
           />
-          <div className="vspace-0" />
+          <div className="vspace-1" />
+          <div className="vspace-1" />
           <div className="center-h-w100">
             <button
               className="btn-square-1"

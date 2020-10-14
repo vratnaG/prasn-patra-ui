@@ -52,14 +52,6 @@ export default () => {
       <div className="content-container">
         <div className="left-content"></div>
         <div className="main-content">
-          {/* <div className="App">
-            <h1>Tabs and query string example</h1>
-            <Tabs activeKey={value} onSelect={onSetValue}>
-              <Tab eventKey="water" title="Water" >All set </Tab>
-              <Tab eventKey="coffe" title="Coffe" >1</Tab>
-              <Tab eventKey="tea" title="Tea" >2</Tab>
-            </Tabs>
-          </div> */}
           <Tabs className="tabs">
             <div className="tab-buttons">
               <Tab >{t("quiz_shelf")}</Tab>
@@ -67,10 +59,12 @@ export default () => {
             </div>
             <div className="tab-content ">
               <Panel>
+                <div className="vspace-0" />
                 <SummaryCard for={"prasn-patra-shelf/"} />
                 <QuizShelf />
               </Panel>
               <Panel>
+                <div className="vspace-0" />
                 <SummaryCard for={"prasn-patra/"} />
                 <QuizBank />
               </Panel>

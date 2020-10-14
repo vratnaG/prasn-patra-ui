@@ -5,44 +5,34 @@ import Loading from "../Loading";
 import { useHistory } from "react-router-dom";
 import Popup from "reactjs-popup";
 import { useTranslation } from "react-i18next";
-import imgUrlResolver from '../../utilities/api';
+import imgUrlResolver from "../../utilities/api";
+import TextArea from "./TextArea";
+import Upload from "../Upload";
+import EditLogoPopup from "../EditLogoPopup";
+import Heading from "../Heading";
 
-function EditLogo(props) {
-  var logoUrl = CONF.defaultLogo;
+const titleStyle = {
+  display: "block",
+  overflow: "hidden",
+  resize: "none",
+  width: "90%",
+  fontFamily: "inherit",
+  fontSize: "inherit",
+  fontSize: "x-large",
+  // backgroundColor: "mediumSpringGreen"
+};
 
-  return (
-    <div className="center-v-1">
-      <a className="close" onClick={props.close}>
-        &times;
-      </a>
-      <input
-        type="text"
-        placeholder={"enter URL"}
-        onChange={(e) => {
-          logoUrl = e.target.value;
-        }}
-      />
-      <div className="display-t4-1">Or</div>
+const subtitleStyle = {
+  display: "block",
+  overflow: "hidden",
+  resize: "none",
+  width: "90%",
+  fontFamily: "inherit",
+  fontSize: "inherit",
+  color: "mediumSpringGreen",
+  // backgroundColor: "mediumSpringGreen"
+};
 
-      <input type="file" id="q-logo-file" />
-
-      <button className="btn-square-1">
-        <label for="q-logo-file">Upload</label>
-      </button>
-
-      <div className="vspace-0" />
-      <button
-        className="btn-round-1"
-        onClick={() => {
-          props.updateQuiz("logo", logoUrl);
-          props.close();
-        }}
-      >
-        Update
-      </button>
-    </div>
-  );
-}
 function SectionList(props) {
   return (
     <div>
@@ -135,63 +125,81 @@ function QcStart(props) {
     <div>
       {loading && <Loading />}
       <div className="nav header-1">
-        <button id="back_button" onClick={() => history.push("/?view=quiz_bank")}>
+        <button
+          id="back_button"
+          onClick={() => history.push("/?view=quiz_bank")}
+        >
           <i className="fa fa-chevron-left" />
         </button>
-        <button className="btn-round-1" onClick={() => publish_init()}>
-          {t("publish")}
+        <button
+          className="btn-round-1"
+          onClick={() =>
+            props.syncQuiz({ type: "upload" }, props.prasnPatra.id)
+          }
+        >
+          {t("save")} <i className="fa fa-save" />
         </button>
       </div>
       <div className="content-container">
         <div className="left-content"></div>
-        <div className='main-content'>
-          <div className="top-body-1">
-            <div className="img-wrap">
+        <div className="main-content">
+          <div className="flex-row-1">
+            <div className="logo-container">
+              <img
+                className="logo-wh100"
+                src={imgUrlResolver(props.prasnPatra.logo)}
+              />
               <Popup
                 trigger={
-                  <button className="close" onClick={() => setLogo(true)}>
+                  <button
+                    className="btn-circle-1 top-right"
+                    onClick={() => setLogo(true)}
+                  >
                     <i className="fa fa-pencil" />
                   </button>
                 }
                 modal
               >
-                {(close) => <EditLogo updateQuiz={updateQuiz} close={close} />}
+                {(close) => (
+                  <EditLogoPopup
+                    onUpdate={(val) => updateQuiz("logo", val)}
+                    close={close}
+                  />
+                )}
               </Popup>
-
-              <img className="top-logo-1" src={imgUrlResolver(props.prasnPatra.logo)} />
             </div>
             <div className="li-content-1">
-              <div>
-                <input
-                  className="t4-2"
+              <div className="title">
+                <TextArea
+                  // style={titleStyle}
                   type="text"
                   value={props.prasnPatra.title}
                   placeholder="Enter title"
-                  onChange={(e) => updateQuiz("title", e.target.value)}
+                  updateText={(value) => updateQuiz("title", value)}
                 />
               </div>
-              <div>
-                <input
-                  className="t4-3"
+              <div className="subtitle">
+                <TextArea
+                  // style={subtitleStyle}
                   type="text"
                   value={props.prasnPatra.subTitle}
                   placeholder="Enter subtitle"
-                  onChange={(e) => updateQuiz("subTitle", e.target.value)}
+                  updateText={(value) => updateQuiz("subTitle", value)}
                 />
+              </div>
+              <div>
+                <select
+                  className="btn-round-1"
+                  value={props.prasnPatra.language}
+                  onChange={(e) => updateQuiz("language", e.target.value)}
+                >
+                  <option value="en">{t("english")}</option>
+                  <option value="hi">{t("hindi")}</option>
+                </select>
               </div>
             </div>
           </div>
 
-          <div>
-            <select
-              className="btn-round-1"
-              value={props.prasnPatra.language}
-              onChange={(e) => updateQuiz("language", e.target.value)}
-            >
-              <option value="en">{t("english")}</option>
-              <option value="hi">{t("hindi")}</option>
-            </select>
-          </div>
           <div className="vspace-0" />
           <div className="nav">
             <label>Max Time in Sec</label>
@@ -210,19 +218,34 @@ function QcStart(props) {
               onChange={(e) => updateQuiz("protected", e.target.checked)}
             />
           </div>
-          {props.prasnPatra.protected && <p>Key will be available after publishing</p>}
+          {props.prasnPatra.protected && (
+            <p>Key will be available after publishing</p>
+          )}
           <div>
-            <div className="display-t4-1">Sections</div>
-            <SectionList data={props.prasnPatra.sections} onEdit={editSection} />
+            <Heading>Sections</Heading>
+            <SectionList
+              data={props.prasnPatra.sections}
+              onEdit={editSection}
+            />
             <div className="vspace-1" />
-            <button className="btn-round-1" onClick={() => addSection()}>
-              {t("add_section")}
-            </button>
+            <div className="send-right">
+              <button className="btn-round-1" onClick={() => addSection()}>
+                {t("add")} <i className="fa fa-plus" />
+              </button>
+            </div>
           </div>
+          <Heading>More</Heading>
+          <button className="btn-round-1" onClick={() => publish_init()}>
+            {t("publish")}
+          </button>
         </div>
-        <div className='right-content'></div>
+        <div className="right-content"></div>
       </div>
-      <div className="footer-1 nav"><div>Prasn Patra</div><div>v0.0.1</div></div>
+      <div className="footer-1 nav">
+        <div class="breadcrumb flat">
+          <div className="active">Start</div>
+        </div>
+      </div>
     </div>
   );
 }

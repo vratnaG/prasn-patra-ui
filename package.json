@@ -10,6 +10,8 @@
   "author": "Anand Ratna",
   "license": "ISC",
   "dependencies": {
+    "@bit/nexxtway.react-rainbow.date-picker": "^1.10.0",
+    "@bit/nexxtway.react-rainbow.date-time-picker": "^1.10.0",
     "@emotion/core": "^10.0.34",
     "@jsonforms/core": "^2.3.2",
     "@jsonforms/material-renderers": "^2.3.2",

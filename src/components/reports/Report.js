@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
+import Heading from "../Heading";
 import AnsDesc from "./AnsDesc";
 
 function ScoreCard(props) {
@@ -65,13 +66,13 @@ function ScoreCard(props) {
               </div>
             </div>
           </div>
-          <div className="display-t4-1">Question Wise</div>
+          <Heading>Question Wise</Heading>
           {props.data.map((item, i) => (
             <div>
               <div
                 className="nav"
               >
-                <div className="title">Section {item.id}</div>
+                <div className="title">Section {i+1}</div>
               </div>
 
               <div className="flex-raster-1">
@@ -89,9 +90,9 @@ function ScoreCard(props) {
             </div>
           ))}
           <div className="vspace-1" />
+          <Heading>Colour Code</Heading>
           <div className="center-h-1">
             <div className="color-card">
-              <div className="t4-1">Colour Code</div>
               <div className="tab-body-1">
                 <div className="nav padding-1">
                   <div className="btn-circle-1 correct"> </div>
