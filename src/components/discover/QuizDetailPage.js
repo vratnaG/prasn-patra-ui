@@ -1,6 +1,6 @@
 import React, { useEffect, useContext, useReducer } from "react";
 import { useHistory } from "react-router";
-import { apiReducer } from "../../utilities/api";
+import imgUrlResolver, { apiReducer } from "../../utilities/api";
 import Loading from "../Loading";
 import { UserContext } from "../../routes";
 import { useTranslation } from "react-i18next";
@@ -19,9 +19,9 @@ function QuizDetailPage(props) {
   const [state, dispatch] = useReducer(apiReducer, initialState);
   useEffect(() => {
     console.log("quiz_shelf:", state);
-    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/overview/" + props.quizId
+    const detailUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/overview/" + props.quizId
     axios
-      .get(shelfUrl)
+      .get(detailUrl)
       .then((response) => {
         dispatch({ type: "FETCH_SUCCESS", payload: response.data });
       })
@@ -44,10 +44,12 @@ function QuizDetailPage(props) {
       </div>
       {state.loading && <Loading/>}
       <div className="center-v-w100">{state.error}</div>
-      {!state.error &&
+      {!state.loading && !state.error &&
         <div>
+          <img className="logo-wh100" src={imgUrlResolver(state.data.logo)}/>
           <div>{state.data.title}</div>
-          <div>{state.data.subTitle}</div>      
+          <div>{state.data.subTitle}</div> 
+          <div>{state.data.expire}</div>      
         </div>
       }
     </div>

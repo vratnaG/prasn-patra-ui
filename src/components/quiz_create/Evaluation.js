@@ -38,6 +38,7 @@ function Evaluation(props) {
             updateEval("negMarkFraction", e.target.value);
           }}
           value={negMarkFraction}
+          disabled={props.disabled?true:false}
         />
       </div>
       <div className="nav">
@@ -48,6 +49,7 @@ function Evaluation(props) {
             updateEval("partialScore", e.target.checked);
           }}
           checked={partialScore}
+          disabled={props.disabled?true:false}
         />
       </div>
       <div className="nav">
@@ -58,6 +60,7 @@ function Evaluation(props) {
             updateEval("maxScore", e.target.value);
           }}
           value={maxScore}
+          disabled={props.disabled?true:false}
         />
       </div>
     </div>

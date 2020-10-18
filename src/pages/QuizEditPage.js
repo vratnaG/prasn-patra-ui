@@ -121,7 +121,7 @@ function QuizEditPage() {
     if (!del) return;
 
     const prasnPatra = qcDeleteOption(
-      index,
+      state.nav.optionId,
       state.nav.questionId,
       state.nav.sectionId,
       state.prasnPatra
@@ -140,6 +140,7 @@ function QuizEditPage() {
           prasnPatra={state.prasnPatra}
           onDeleteSection={deleteSection}
           syncQuiz={syncQuiz}
+          disabled={state.prasnPatra.published}
         />
       )}
       {state.nav.page == "section" && (
@@ -150,6 +151,7 @@ function QuizEditPage() {
           onDelete={deleteSection}
           deleteQuestion={deleteQuestion}
           syncQuiz={syncQuiz}
+          disabled={state.prasnPatra.published}
         />
       )}
       {state.nav.page == "question" && (
@@ -160,6 +162,7 @@ function QuizEditPage() {
           onDelete={deleteQuestion}
           deleteOption={deleteOption}
           syncQuiz={syncQuiz}
+          disabled={state.prasnPatra.published}
         />
       )}
       {state.nav.page == "option" && (
@@ -169,6 +172,7 @@ function QuizEditPage() {
           prasnPatra={state.prasnPatra}
           onDelete={deleteOption}
           syncQuiz={syncQuiz}
+          disabled={state.prasnPatra.published}
         />
       )}
       {state.nav.page == "publish" && (
@@ -177,6 +181,7 @@ function QuizEditPage() {
           nav={state.nav}
           prasnPatra={state.prasnPatra}
           syncQuiz={syncQuiz}
+          disabled={state.prasnPatra.published}
         />
       )}
       {/* <div className="vspace-1" />

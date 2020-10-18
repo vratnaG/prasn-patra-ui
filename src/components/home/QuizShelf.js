@@ -70,7 +70,7 @@ function QuizShelf() {
 
     if (!confirm("Are you sure you want to delete \n" + quesId)) return;
 
-    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/" + quesId
+    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/" + quesId +"/"
     axios
       .delete(shelfUrl)
       .then((res) => {

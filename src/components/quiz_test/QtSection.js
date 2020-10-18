@@ -1,7 +1,7 @@
 import React from "react";
 import Description from "./Description";
 import QuestionItrator from "./QuestionItrator";
-import QuizTestTop from "./QuizTestTop"
+import QuizTestTop from "./QuizTestTop";
 import { ExploreView } from "./Explorer";
 
 function QtSection(props) {
@@ -11,12 +11,23 @@ function QtSection(props) {
         <QuizTestTop submitQuiz={props.submitQuiz} timer={props.timer} />
       </div>
       <div className="content-container">
-        <div className='main-content'>
+        <div className="main-content">
           <div className="display-t4-1">Section {props.data.id}</div>
           <Description data={props.data.description} />
-          <QuestionItrator prev={props.prev} next={props.next} navigate={props.navigate} />
+          <QuestionItrator
+            prev={props.prev}
+            next={props.next}
+            navigate={props.navigate}
+            slide={props.slide}
+          />
         </div>
-        <div className='right-content-ques-panel'><ExploreView data={props.explorerdata} navigate={props.navigate} response={props.response}/></div>
+        <div className="right-content-ques-panel">
+          <ExploreView
+            data={props.explorerdata}
+            navigate={props.navigate}
+            response={props.response}
+          />
+        </div>
       </div>
     </div>
   );

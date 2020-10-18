@@ -10,6 +10,7 @@ import TextArea from "./TextArea";
 import Upload from "../Upload";
 import EditLogoPopup from "../EditLogoPopup";
 import Heading from "../Heading";
+import ProtectedKey from "./ProtectedKey";
 
 const titleStyle = {
   display: "block",
@@ -136,6 +137,7 @@ function QcStart(props) {
           onClick={() =>
             props.syncQuiz({ type: "upload" }, props.prasnPatra.id)
           }
+          disabled={props.disabled?true:false}
         >
           {t("save")} <i className="fa fa-save" />
         </button>
@@ -154,6 +156,7 @@ function QcStart(props) {
                   <button
                     className="btn-circle-1 top-right"
                     onClick={() => setLogo(true)}
+                    disabled={props.disabled?true:false}
                   >
                     <i className="fa fa-pencil" />
                   </button>
@@ -176,6 +179,7 @@ function QcStart(props) {
                   value={props.prasnPatra.title}
                   placeholder="Enter title"
                   updateText={(value) => updateQuiz("title", value)}
+                  disabled={props.disabled?true:false}
                 />
               </div>
               <div className="subtitle">
@@ -185,6 +189,7 @@ function QcStart(props) {
                   value={props.prasnPatra.subTitle}
                   placeholder="Enter subtitle"
                   updateText={(value) => updateQuiz("subTitle", value)}
+                  disabled={props.disabled?true:false}
                 />
               </div>
               <div>
@@ -192,6 +197,7 @@ function QcStart(props) {
                   className="btn-round-1"
                   value={props.prasnPatra.language}
                   onChange={(e) => updateQuiz("language", e.target.value)}
+                  disabled={props.disabled?true:false}
                 >
                   <option value="en">{t("english")}</option>
                   <option value="hi">{t("hindi")}</option>
@@ -208,6 +214,7 @@ function QcStart(props) {
               type="number"
               value={props.prasnPatra.maxTimeSec}
               onChange={(e) => updateQuiz("maxTimeSec", e.target.value)}
+              disabled={props.disabled?true:false}
             />
           </div>
           <div className="nav">
@@ -216,11 +223,15 @@ function QcStart(props) {
               type="checkbox"
               checked={props.prasnPatra.protected ? true : false}
               onChange={(e) => updateQuiz("protected", e.target.checked)}
+              disabled={props.disabled?true:false}
             />
           </div>
-          {props.prasnPatra.protected && (
-            <p>Key will be available after publishing</p>
-          )}
+          {props.prasnPatra.protected &&
+            (props.prasnPatra.published ? (
+              <ProtectedKey ppId={props.prasnPatra.id} />
+            ) : (
+              <p>Key will be available after publishing</p>
+            ))}
           <div>
             <Heading>Sections</Heading>
             <SectionList
@@ -229,7 +240,11 @@ function QcStart(props) {
             />
             <div className="vspace-1" />
             <div className="send-right">
-              <button className="btn-round-1" onClick={() => addSection()}>
+              <button
+                className="btn-round-1"
+                onClick={() => addSection()}
+                disabled={props.disabled ? true : false}
+              >
                 {t("add")} <i className="fa fa-plus" />
               </button>
             </div>

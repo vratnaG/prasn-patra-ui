@@ -3,6 +3,8 @@ import "../../styles/quizlist.css";
 import { useHistory } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import imgUrlResolver from "../../utilities/api";
+import Popup from "reactjs-popup";
+import Share from "../Share";
 
 function QuizDisplayCard(props) {
   const { t } = useTranslation();
@@ -31,6 +33,12 @@ function QuizDisplayCard(props) {
               {!props.data.completed && <i className="fa fa-ban fa-stack-2x text-error" aria-hidden="true"/>}
             </span>
           </button>
+          <Popup trigger={<button><i className="fa fa-share"/></button>}
+            modal={true}
+            closeOnDocumentClick={true}
+          >
+            <Share message={props.data.title} link={"http://192.168.43.66:8080/test/"+props.data.ppId}/>
+          </Popup>
       </div>
     </div>
   );

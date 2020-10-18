@@ -6,7 +6,6 @@ import { useHistory } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Loading from "../Loading";
 import imgUrlResolver from "../../utilities/api";
-
 function QuizDisplayCardBank(props) {
   const { t } = useTranslation();
   const [preview, setPreview] = useState(false);
@@ -36,7 +35,7 @@ function QuizDisplayCardBank(props) {
       <div className="flex-space-around">
         <button onClick={delFromQuizBank}><i className="fa fa-trash" aria-hidden="true"/></button>
         <button onClick={cloneQuiz}><i className="fa fa-clone" aria-hidden="true"/></button>
-        <button onClick={() => history.push("/edit/" + props.data.id)}><i className="fa fa-pencil" aria-hidden="true"/></button>
+  <button onClick={() => history.push("/edit/" + props.data.id)}>{props.data.published?<i className="fa fa-eye" aria-hidden="true"/> : <i className="fa fa-pencil" aria-hidden="true"/>}</button>
       </div>
     </div>
   );

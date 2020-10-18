@@ -9,51 +9,75 @@ import Explorer from "../components/quiz_test/Explorer";
 import { UserContext } from "../routes";
 import QuizKeyPage from "./QuizKeyRequired";
 
+const _questionView = 0;
+const _sectionView = 1;
+const _explorerView = 2;
+
 const initTimer = {
-  d: 0,
-  h: 0,
-  m: 0,
-  s: 0,
-  flag: "danger",
+  d: "--",
+  h: "--",
+  m: "--",
+  s: "--",
+  flag: "yellow",
 };
 
+const initNav = {
+  page: _sectionView,
+  sectionId: 0,
+  questionId: 0,
+}
 function QuizTestPage() {
   const userProfile = useContext(UserContext);
   const history = useHistory();
-  const [instructions, setInstructions] = useState({
-    text: "",
-    attachments: [],
-  });
-  const [isBackButtonClicked, setBackbuttonPress] = useState(false);
-
+  const [isBackButtonClicked, setBackButtonPress] = useState(false);
   const [timer, setTimer] = useState(initTimer);
-  const [quizdata, setQuizdata] = useState({ quiz: { sections: [] } });
+  const [prasnPatra, setPrasnPatra] = useState({ sections: [] });
   const [loading, setLoading] = useState(true);
   const [started, setStarted] = useState(false);
-  const [nav, setNav] = useState({
-    page: "section",
-    sectionId: 0,
-    questionId: 0,
-  });
-  const [response, setResponse] = useState({});
+  const [ppResponse, setResponse] = useState({});
   const [isProtected, setProtected] = useState(false);
-  const [slide, setSlide] = useState("slide-in");
+  const [slide, setSlide] = useState("start");
+  const [nav, setNav] = useState(initNav);
+  const [timeOut, setTimeOut] = useState(false)
   // var countDownTime = 0;
   let { quizId } = useParams();
-  var x;
+  var _intervalId;
   function setQuizData(data) {
-    setQuizdata(data);
+    setPrasnPatra(data);
     setLoading(false);
   }
 
+  function disableNavDir() {
+    let nSection = prasnPatra.sections.length;
+    let nQuestion = 0;
+    nSection
+      ? (nQuestion = prasnPatra.sections[nSection - 1].questions.length)
+      : 0;
+    if (nav.page == _sectionView && nav.sectionId == 0) {
+      setSlide("start");
+      return;
+    }
+    if (nSection == nav.sectionId + 1 && nQuestion == nav.questionId + 1) {
+      setSlide("end");
+      return;
+    }
+    setSlide("NA");
+  }
 
+  useEffect(() => {
+    disableNavDir();
+    return () => {
+      console.log("cleaned");
+    };
+  }, [nav]);
   useEffect(() => {
     const quizUrl =
       CONF.baseUrl +
       "user/" +
       userProfile.profile.profile.userId +
       "/prasn-patra-shelf/" +
-      quizId + "/";
+      quizId +
+      "/";
 
     fetch(quizUrl)
       .then((response) => {
@@ -61,13 +85,14 @@ function QuizTestPage() {
         else return response.json();
       })
       .then((data) => {
-        setQuizdata(data), setLoading(false);
+        setPrasnPatra(data), setLoading(false);
       })
       .catch((error) => setProtected(true));
+  }, []);
 
+  useEffect(() => {
     window.history.pushState(null, null, window.location.pathname);
     window.addEventListener("popstate", onBackButtonEvent);
-
     //logic for showing popup warning on page refresh
     window.onbeforeunload = function () {
       if (window.location.pathname.substring(0, 6) == "/test/") {
@@ -75,47 +100,60 @@ function QuizTestPage() {
         return "Are you sure";
       }
     };
-
     return () => {
       if (started == "reload") {
         submitQuiz();
       }
       window.removeEventListener("popstate", onBackButtonEvent);
     };
-  }, []);
+  }, [])
 
   const onBackButtonEvent = (e) => {
     e.preventDefault();
     if (!isBackButtonClicked) {
       if (window.confirm("Do you want to leave this test")) {
-        setBackbuttonPress(true);
+        setBackButtonPress(true);
         history.push("/");
       } else {
         window.history.pushState(null, null, window.location.pathname);
-        setBackbuttonPress(false);
+        setBackButtonPress(false);
       }
     }
   };
-  useEffect(() => {
-    if (!started || !quizdata.maxTimeSec) return;
 
-    const countDownTime =
-      new Date().getTime() + quizdata.maxTimeSec * 1000;
+  useEffect(() => {
+    if (!started || !prasnPatra.maxTimeSec) return;
+
+    const countDownTime = new Date().getTime() + prasnPatra.maxTimeSec * 1000;
     const intervalId = setInterval(() => startTimer(countDownTime), 1000);
-    x = intervalId;
+    _intervalId = intervalId;
     console.log("interval id", intervalId);
     return () => {
-      clearTimeout(intervalId);
+      clearTimeout(_intervalId);
     };
   }, [started]);
 
+  useEffect(() => {
+    if(!timeOut) return;
+    clearTimeout(_intervalId);
+    submitQuiz()
+    return () => {
+      console.log("cleaned")
+    }
+  }, [timeOut])
   // Update the count down every 1 second
   function startTimer(countDownTime) {
-    console.log("timer started");
+    // If the count down is finished, write some text
+    console.log("timer click");
+
     var now = new Date().getTime();
     // Find the distance between now and the count down date
     var distance = countDownTime - now;
-
+    if (distance < 0) {
+      console.log("timed out")
+      clearTimeout(_intervalId);
+      setTimeOut(true)
+    }
     // Time calculations for days, hours, minutes and seconds
     var days = Math.floor(distance / (1000 * 60 * 60 * 24));
     var hours = Math.floor(
@@ -123,110 +161,105 @@ function QuizTestPage() {
     );
     var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
     var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-    const val = hours + ":" + minutes + ":" + seconds;
+    
     let timeElapsed = distance / countDownTime;
+
     setTimer({
       d: days,
       h: hours,
       m: minutes,
       s: seconds,
-      flag: timeElapsed > 0.90 ? "incorrect" : timeElapsed > 0.70 ? "yellow" : "correct",
+      flag:
+        timeElapsed > 0.9
+          ? "incorrect"
+          : timeElapsed > 0.7
+          ? "yellow"
+          : "correct",
     });
-    // If the count down is finished, write some text
-    if (distance < 0) {
-      clearInterval(x);
-      setTimer(initTimer);
-      submitQuiz();
-    }
   }
   function submitQuiz() {
+    const body =  {...ppResponse}
+    console.log("submitting...", body)
     const evalUrl =
       CONF.baseUrl +
       "user/" +
       userProfile.profile.profile.userId +
       "/quizbank/" +
-      quizdata.id +
+      prasnPatra.id +
       "/evaluate";
+
     fetch(evalUrl, {
       method: "POST",
-      body: JSON.stringify(response),
+      body: JSON.stringify(body),
     })
-      .then((response) => response.json())
+      .then((r) => r.json())
       .then((data) => {
-        history.push("/result/" + quizdata.id);
-        // history.push("/feedback?" + JSON.stringify(data));
+        console.log(data)
+        history.push("/result/" + prasnPatra.id);
       });
   }
   function saveResponse(qid, res) {
-    let newres = { ...response };
-    newres[qid] = res;
-    setResponse(newres);
-    console.log("res", newres);
+    let _ppResponse = { ...ppResponse };
+    _ppResponse[qid] = res;
+    setResponse(_ppResponse);
+    console.log("res", _ppResponse);
   }
   function onNext() {
-    setSlide('')
-
-    if (nav.page == "section") {
-      setNav({ page: "question", sectionId: nav.sectionId, questionId: 0 });
-      setSlide('slide-out')
+    if (nav.page == _sectionView) {
+      setNav({ page: _questionView, sectionId: nav.sectionId, questionId: 0 });
       return;
     }
-    if (nav.page == "question") {
-      let qlen = quizdata.sections[nav.sectionId].questions.length;
+    if (nav.page == _questionView) {
+      let qlen = prasnPatra.sections[nav.sectionId].questions.length;
 
       if (nav.questionId + 1 < qlen) {
         setNav({
-          page: "question",
+          page: _questionView,
           sectionId: nav.sectionId,
           questionId: nav.questionId + 1,
         });
-        setSlide('slide-out')
         return;
       }
 
-      let slen = quizdata.sections.length;
+      let slen = prasnPatra.sections.length;
       if (nav.sectionId + 1 < slen) {
         setNav({
-          page: "section",
+          page: _sectionView,
           sectionId: nav.sectionId + 1,
           questionId: nav.questionId,
         });
-        setSlide('slide-out')
         return;
       }
     }
   }
 
   function onPrev() {
-    if (nav.page == "section" && nav.sectionId - 1 >= 0) {
+    if (nav.page == _sectionView && nav.sectionId - 1 >= 0) {
+      let sectionId = nav.sectionId - 1;
       let questionId =
-        quizdata.sections[nav.sectionId - 1].questions.length - 1;
+        prasnPatra.sections[nav.sectionId - 1].questions.length - 1;
       setNav({
-        page: "question",
-        sectionId: nav.sectionId - 1,
+        page: _questionView,
+        sectionId: sectionId,
         questionId: questionId,
       });
-      setSlide('slide-in')
       return;
     }
-    if (nav.page == "question" && nav.questionId - 1 >= 0) {
+    if (nav.page == _questionView && nav.questionId - 1 >= 0) {
       setNav({
-        page: "question",
+        page: nav.page,
         sectionId: nav.sectionId,
         questionId: nav.questionId - 1,
       });
-      setSlide('slide-in')
       return;
     } else {
       setNav({
-        page: "section",
+        page: _sectionView,
         sectionId: nav.sectionId,
-        questionId: nav.questionId,
+        questionId: 0,
       });
-      setSlide('slide-in')
       return;
     }
-
   }
 
   function onNavigate(page, sectionId, questionId) {
@@ -243,54 +276,55 @@ function QuizTestPage() {
         isProtected ? (
           <QuizKeyPage success={setQuizData} quizId={quizId} />
         ) : (
-            <Loading />
-          )
+          <Loading />
+        )
       ) : (
-          <div>
-            {started == false && (
-              <QtInstruction data={quizdata.instructions} start={setStarted} />
-            )}
-            {/* {started && (
+        <div>
+          {started == false && (
+            <QtInstruction data={prasnPatra.instructions} start={setStarted} />
+          )}
+          {/* {started && (
               <QuizTestTop submitQuiz={submitQuiz} timer={timer} />
             )} */}
-            {started && nav.page === "section" && (
-              <QtSection
-                id={nav.sectionId}
-                data={quizdata.sections[nav.sectionId]}
+          {started && nav.page === _sectionView && (
+            <QtSection
+              id={nav.sectionId}
+              data={prasnPatra.sections[nav.sectionId]}
+              prev={onPrev}
+              next={onNext}
+              navigate={onNavigate}
+              submitQuiz={submitQuiz}
+              timer={timer}
+              explorerdata={prasnPatra.sections}
+              slide={slide}
+            />
+          )}
+          {started && nav.page === _questionView && (
+            <div>
+              <QtQuestion
+                data={
+                  prasnPatra.sections[nav.sectionId].questions[nav.questionId]
+                }
+                response={ppResponse}
+                saveResponse={saveResponse}
                 prev={onPrev}
                 next={onNext}
                 navigate={onNavigate}
-                submitQuiz={submitQuiz} timer={timer}
-                explorerdata={quizdata.sections}
+                submitQuiz={submitQuiz}
+                timer={timer}
+                explorerdata={prasnPatra.sections}
+                slide={slide}
               />
-            )}
-            {started && nav.page === "question" && (
-              <div>
-                <QtQuestion
-                  data={
-                    quizdata.sections[nav.sectionId].questions[
-                    nav.questionId
-                    ]
-                  }
-                  response={response}
-                  saveResponse={saveResponse}
-                  prev={onPrev}
-                  next={onNext}
-                  navigate={onNavigate}
-                  submitQuiz={submitQuiz} timer={timer}
-                  explorerdata={quizdata.sections}
-                  slide={slide}
-                />
-              </div>
-            )}
-          </div>
-        )}
-      {started && nav.page === "explorer" && (
+            </div>
+          )}
+        </div>
+      )}
+      {started && nav.page === _explorerView && (
         <Explorer
-          data={quizdata.sections}
+          data={prasnPatra.sections}
           nav={nav}
           navigate={onNavigate}
-          response={response}
+          response={ppResponse}
         />
       )}
     </div>

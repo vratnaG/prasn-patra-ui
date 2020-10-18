@@ -451,8 +451,8 @@ Meadia
   .right-content-ques-panel {
     display: block;
     width: 30%;
-    max-height: 650px;
     overflow: auto;
+    height: 600px;
   }
 }
 .App {

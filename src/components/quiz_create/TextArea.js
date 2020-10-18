@@ -38,6 +38,7 @@ const TextArea = ({ style = defaultStyle, ...etc }) => {
         setCurrentValue(e.target.value);
         props.updateText(e.target.value);
       }}
+      disabled={props.disabled}
     />
   );
 };

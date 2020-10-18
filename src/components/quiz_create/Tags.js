@@ -28,8 +28,16 @@ function Tags(props) {
       ))}
       <div className="tag-item-1">
         <div className="nav">
-          <input onChange={(e) => setTag(e.target.value)} value={tag} />
-          <button className="btn-circle-1" onClick={() => addTag(tag)}>
+          <input
+            onChange={(e) => setTag(e.target.value)}
+            value={tag}
+            disabled={props.disabled ? true : false}
+          />
+          <button
+            className="btn-circle-1"
+            onClick={() => addTag(tag)}
+            disabled={props.disabled ? true : false}
+          >
             <i className="fa fa-plus" />
           </button>
         </div>

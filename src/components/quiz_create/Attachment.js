@@ -7,11 +7,13 @@ import Upload from "../Upload";
 function Attachment(props) {
   const {t} = useTranslation();
   const [attachType, setAttachType] = useState("text");
-  const [data, setData] = useState("text");
+  const [data, setData] = useState("");
   const [caption, setCaption] = useState(null);
+  const [err, setErr] = useState(null);
   console.log("sec desc", props.data);
 
   function addAttch() {
+    
     props.data.attachments.push({
       type: attachType,
       data: data,
@@ -33,6 +35,7 @@ function Attachment(props) {
           value="text"
           onChange={(e) => setAttachType(e.target.value)}
           checked={attachType == "text"}
+          disabled={props.disabled?true:false}
         />
         <label for="text">Text</label>
         <input
@@ -42,6 +45,7 @@ function Attachment(props) {
           value="image"
           onChange={(e) => setAttachType(e.target.value)}
           checked={attachType == "image"}
+          disabled={props.disabled?true:false}
         />
         <label for="image">{t("image")}</label>
 
@@ -55,6 +59,7 @@ function Attachment(props) {
         placeholder={attachType == "image" ? "enter URL" : "Attachment text!"}
         updateText={setData}
         maxheight={300}
+        disabled={props.disabled?true:false}
       />
       {attachType === "image" && (
         <div>
@@ -65,6 +70,7 @@ function Attachment(props) {
             placeholder="caption"
             onChange={(e) => setCaption(e.target.value)}
             value={caption}
+            disabled={props.disabled?true:false}
           />
         </div>
       )}

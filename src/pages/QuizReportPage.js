@@ -63,13 +63,13 @@ function QuizReportPage() {
           {prasnPatra && result && (
             <div >
               <div className="flex-space-around">
-                <button className="t4-1" onClick={() => prevReport()}>
+               <button className="t4-1" onClick={() => nextReport()}>
                   <i className="fa fa-caret-left" />
                 </button>
-
                 <div className="btn-circle-1">{reportCursor + 1}</div>
                 {/* {new Date(result[reportCursor].datetime).toString()} */}
-                <button className="t4-1" onClick={() => nextReport()}>
+          
+                <button className="t4-1" onClick={() => prevReport()}>
                   <i className="fa fa-caret-right" />
                 </button>
               </div>

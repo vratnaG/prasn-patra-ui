@@ -44,7 +44,7 @@ function Publish(props) {
           }
           disabled={props.prasnPatra.published}
         >
-          Save <i className="fa fa-save"/>
+          Save <i className="fa fa-save" />
         </button>
       </div>
       <div className="content-container">
@@ -54,11 +54,13 @@ function Publish(props) {
           <Description
             data={props.prasnPatra.instructions}
             onUpdate={(instr) => setPrasnPatra("instructions", instr)}
+            disabled={props.disabled?true:false}
           />
           <Heading>Tags</Heading>
           <Tags
             data={props.prasnPatra.tags}
             onUpdate={(instr) => setPrasnPatra("tags", instr)}
+            disabled={props.disabled?true:false}
           />
           <Heading>Publish</Heading>
           <div className="rainbow-p-horizontal_xx-large ">
@@ -66,6 +68,7 @@ function Publish(props) {
               label="Expire"
               onChange={(val) => setPrasnPatra("expire", val)}
               value={new Date(props.prasnPatra.expire)}
+              disabled={props.disabled?true:false}
             />
           </div>
           <div className="rainbow-p-horizontal_xx-large ">
@@ -73,11 +76,16 @@ function Publish(props) {
               label="Result"
               onChange={(val) => setPrasnPatra("scheduledResult", val)}
               value={new Date(props.prasnPatra.scheduledResult)}
+              disabled={props.disabled ? true : false}
             />
           </div>
-          <div className="vspace-1"/>
-          <button className="btn-round-1" onClick={publishQuiz}>
-            {"Publish"} <i className="fa fa-send"/>
+          <div className="vspace-1" />
+          <button
+            className="btn-round-1"
+            onClick={publishQuiz}
+            disabled={props.disabled ? true : false}
+          >
+            {"Publish"} <i className="fa fa-send" />
           </button>
         </div>
         <div className="right-content"></div>

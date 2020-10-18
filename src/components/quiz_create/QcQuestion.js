@@ -176,6 +176,7 @@ function QcQuestion(props) {
             props.syncQuiz({ type: "upload" }, props.prasnPatra.id);
             back();
           }}
+          disabled={props.disabled?true:false}
         >
           save
         </button>
@@ -192,6 +193,7 @@ function QcQuestion(props) {
                 props.nav.questionId
               ].questionDescription
             }
+            disabled={props.disabled?true:false}
           />
           <div className="vspace-0" />
           <select
@@ -202,6 +204,7 @@ function QcQuestion(props) {
               ].type
             }
             onChange={(e) => updateType(e.target.value)}
+            disabled={props.disabled?true:false}
           >
             <option value="single-select-mcq">single select mcq</option>
             <option value="multi-select-mcq">multi select mcq</option>
@@ -225,6 +228,7 @@ function QcQuestion(props) {
               <button
                 className="btn-round-1 vspace-0"
                 onClick={() => addOption()}
+                disabled={props.disabled?true:false}
               >
                 {t("add")} <i className="fa fa-plus" />
               </button>
@@ -238,12 +242,14 @@ function QcQuestion(props) {
                 props.nav.questionId
               ].answerDescription
             }
+            disabled={props.disabled?true:false}
           />
           <Heading>Evaluation Scheme</Heading>
           <Evaluation
             dispatch={props.dispatch}
             nav={props.nav}
             prasnPatra={props.prasnPatra}
+            disabled={props.disabled?true:false}
           />
           <Heading>More</Heading>
           <button
@@ -251,6 +257,7 @@ function QcQuestion(props) {
             onClick={() =>
               props.onDelete(props.nav.questionId, props.nav.sectionId)
             }
+            disabled={props.disabled?true:false}
           >
             Delete <i className="fa fa-trash" />
           </button>

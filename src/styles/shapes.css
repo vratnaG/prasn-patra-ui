@@ -12,6 +12,9 @@
   background-color: black;
   font-size: large;
 }
+button:disabled{
+  opacity: 0.6;
+}
 
 .square-round-2 {
   display: flex;

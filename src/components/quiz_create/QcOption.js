@@ -63,6 +63,7 @@ export default function QcOption(props) {
             props.syncQuiz({ type: "upload" }, props.prasnPatra.id);
             back();
           }}
+          disabled={props.disabled?true:false}
         >
           save
         </button>
@@ -79,6 +80,7 @@ export default function QcOption(props) {
                 props.nav.questionId
               ].options[props.nav.optionId].optionDescription
             }
+            disabled={props.disabled?true:false}
           />
           <div className="vspace-0" />
           {quesType === "single-select-mcq" && (
@@ -96,6 +98,7 @@ export default function QcOption(props) {
                     : updateCorrectAns("no")
                 }
                 checked={corrtAns == "yes"}
+                disabled={props.disabled?true:false}
               />
             </div>
           )}
@@ -123,6 +126,7 @@ export default function QcOption(props) {
                 type="text"
                 value={corrtAns}
                 onChange={(e) => updateCorrectAns(e.target.value)}
+                disabled={props.disabled?true:false}
               />
             </div>
           )}
@@ -133,6 +137,7 @@ export default function QcOption(props) {
                 type="number"
                 value={corrtAns}
                 onChange={(e) => updateCorrectAns(e.target.value)}
+                disabled={props.disabled?true:false}
               />
             </div>
           )}
@@ -142,6 +147,7 @@ export default function QcOption(props) {
             onClick={() =>
               props.onDelete(props.nav.questionId, props.nav.sectionId)
             }
+            disabled={props.disabled?true:false}
           >
             Delete <i className="fa fa-trash" />
           </button>

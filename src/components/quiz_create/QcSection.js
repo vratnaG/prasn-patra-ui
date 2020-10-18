@@ -96,6 +96,7 @@ function QcSection(props) {
             props.syncQuiz({ type: "upload" }, props.prasnPatra.id);
             back();
           }}
+          disabled={props.disabled?true:false}
         >
           save
         </button>
@@ -108,6 +109,7 @@ function QcSection(props) {
           <Description
             onUpdate={updateSecDesc}
             data={props.prasnPatra.sections[props.nav.sectionId].description}
+            disabled={props.disabled?true:false}
           />
           <Heading>Questions</Heading>
           <div className="vspace-0" />
@@ -121,6 +123,7 @@ function QcSection(props) {
             <button
               className="btn-round-1"
               onClick={() => addQuestion(props.nav.sectionId)}
+              disabled={props.disabled?true:false}
             >
               {t("add")} <i className="fa fa-plus" />
             </button>
@@ -132,6 +135,7 @@ function QcSection(props) {
           <button
             className="btn-round-1 danger"
             onClick={() => props.onDelete(props.nav.sectionId)}
+            disabled={props.disabled?true:false}
           >
             Delete <i className="fa fa-trash" />
           </button>

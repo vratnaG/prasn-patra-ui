@@ -88,6 +88,7 @@ function QuizCreatePage() {
                 value={prasnPatra.title}
                 placeholder="Enter title"
                 onChange={(e) => updateQuiz("title", e.target.value)}
+                required={true}
               />
               <div className="vspace-0" />
               <input
@@ -112,7 +113,7 @@ function QuizCreatePage() {
 
             <div className="vspace-1" />
 
-            <button className="btn-square-1" onClick={() => quiz_init()}>
+            <button className="btn-square-1" onClick={() => quiz_init()} disabled={!prasnPatra.title.trim().length}>
               <div className="t4-3">
                 {t("create")} <i className="fa fa-arrow-right" />
               </div>

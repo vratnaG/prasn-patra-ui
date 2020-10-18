@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Attachment from "./Attachment";
 import TextArea from "./TextArea";
 import Popup from "reactjs-popup";
-import imgUrlResolver from '../../utilities/api';
+import imgUrlResolver from "../../utilities/api";
 function AttachmentList(props) {
   return props.data.map((item, index) => (
     <div>
@@ -16,6 +16,7 @@ function AttachmentList(props) {
             updateText={(value) => {
               console.log("text area", value), props.setAttchText(index, value);
             }}
+            disabled={props.disabled ? true : false}
           />
         </div>
       )}
@@ -33,7 +34,6 @@ function AttachmentList(props) {
 }
 
 function Description(props) {
-
   function deleteAttch(pos) {
     console.log("deleting attch");
     let data = { ...props.data };
@@ -64,6 +64,7 @@ function Description(props) {
         updateText={(value) => {
           console.log("text area", value), setDescText(value);
         }}
+        disabled={props.disabled ? true : false}
       />
       <br />
       <AttachmentList
@@ -71,13 +72,27 @@ function Description(props) {
         onDelete={deleteAttch}
         setAttchText={setAttchText}
       />
-      <Popup
+      {props.disabled? null:<Popup
+        trigger={
+          <div className="send-right">
+            <button
+              className="btn-circle-1"
+            >
+              <i class="fa fa-paperclip" aria-hidden="true" />
+            </button>
+          </div>
+        }
         modal={true}
-        trigger={<div className="send-right"><button className="btn-circle-1"><i class="fa fa-paperclip" aria-hidden="true"/></button></div>}
         closeOnDocumentClick={true}
       >
-        {close => <Attachment data={props.data} onUpdate={props.onUpdate} close={close}/>}
-      </Popup>
+        {(close) => (
+          <Attachment
+            data={props.data}
+            onUpdate={props.onUpdate}
+            close={close}
+          />
+        )}
+      </Popup>}
     </div>
   );
 }

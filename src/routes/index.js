@@ -23,6 +23,7 @@ import ProfileWrap from "../components/ProfileWrap";
 import ProfilePage from "../pages/ProfilePage";
 import QuizKeyPage from "../pages/QuizKeyRequired";
 import { ToastProvider } from "react-toast-notifications";
+import FeedbackPage from "../pages/FeedbackPage";
 
 export const UserContext = React.createContext();
 
@@ -44,7 +45,11 @@ const reducer = (state, action) => {
   return state;
 };
 
-
+const MyCustomToast = ({ appearance, children }) => (
+  <div className="notification" style={{ background: appearance === 'error' ? 'red' : 'green' }}>
+    {children}
+  </div>
+);
 // Initialize a keycloak instance that will be used in every sub-components
 configureKeycloak(
   CONF.KEYCLOAK_URL,
@@ -86,7 +91,7 @@ function AppRouter() {
   
 
   return (
-    <ToastProvider autoDismissTimeout={2000}>
+    <ToastProvider autoDismissTimeout={2000} components={{ Toast: MyCustomToast }}>
       <KeycloakProvider
         loginPath="/login"
         logoutPath="/logout"
@@ -143,13 +148,21 @@ function AppRouter() {
               <Route path="/detail/:quizId">
                 <QuizDetailPage />
               </Route>
-
               <PrivateRoute
                 exact
                 path="/test/:quizId"
                 component={() => (
                   <ProfileWrap>
                     <QuizTestPage />
+                  </ProfileWrap>
+                )}
+              />
+              <PrivateRoute
+                exact
+                path="/feedback/test/:ppId"
+                component={() => (
+                  <ProfileWrap>
+                    <FeedbackPage/>
                   </ProfileWrap>
                 )}
               />

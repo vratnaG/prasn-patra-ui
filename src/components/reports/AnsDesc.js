@@ -15,6 +15,7 @@ function AnsDesc(props) {
           <div className="main-content">
             <Heading>Question Description</Heading>
             <Description data={props.data.questionDescription} />
+            <Heading>Correct Answer</Heading>
             <Heading>Answer Description</Heading>
             <Description data={props.data.answerDescription} />
           </div>
