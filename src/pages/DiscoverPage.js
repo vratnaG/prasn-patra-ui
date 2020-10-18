@@ -22,15 +22,7 @@ function DiscoverPage() {
   const _finished = 3;
   const _limit = 5;
   var _clearResultFirst = false;
-  // useEffect(() => {
-  //   console.debug("updated search bar");
-  //   if (skip) {
-  //     getSearchResult();
-  //   }
-  //   return () => {
-  //     console.debug("cleanup search bar");
-  //   };
-  // }, [skip, searchText]);
+
 
   function getSearchResult() {
     if (searchStatus === _loading ) return;

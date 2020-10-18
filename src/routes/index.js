@@ -10,6 +10,7 @@ import DiscoverPage from "../pages/DiscoverPage";
 import QuizDetailPage from "../components/discover/QuizDetailPage";
 import Language from "../pages/LanguagePage";
 import IntroPage from "../pages/IntroPage";
+import { DefaultToast } from 'react-toast-notifications';
 
 import KeycloakProvider, {
   configureKeycloak,
@@ -45,10 +46,10 @@ const reducer = (state, action) => {
   return state;
 };
 
-const MyCustomToast = ({ appearance, children }) => (
-  <div className="notification" style={{ background: appearance === 'error' ? 'red' : 'green' }}>
-    {children}
-  </div>
+export const MyCustomToast = ({ children, ...props }) => (
+    <div style={{maxWidth: "350px"}}><DefaultToast {...props}>
+      {children}
+    </DefaultToast></div>
 );
 // Initialize a keycloak instance that will be used in every sub-components
 configureKeycloak(

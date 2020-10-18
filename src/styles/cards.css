@@ -74,6 +74,10 @@
 .notification{
   width: 300px;
   min-height: 40px;
+  border-radius: 10px;
+  background-color: honeydew;
+  box-shadow: 8px 8px 4px rgb(220, 220, 220);
+  padding: 10px;
 }
 @media only screen and (min-width: 900px) {
   .summary-card {

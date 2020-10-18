@@ -10,18 +10,20 @@ function SearchDisplayCard(props) {
   var keyvalue = null;
   const { addToast } = useToasts();
 
-  function failedQuizKey() {
+  function tost(appearance, title, message) {
     // setProtected(true);
     addToast(
       <div>
-        <div className="t4-3">Invalid Key</div> Please provide correct key
+        <div className="t4-3">{title}</div>
+        {message}
       </div>,
       {
-        appearance: "error",
+        appearance: appearance,
         autoDismiss: true,
       }
     );
   }
+  
   function addProtectedQuiz(close) {
     console.log('value', keyvalue)
     const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/"
@@ -35,14 +37,13 @@ function SearchDisplayCard(props) {
         headers: headers
       })
       .then((res) => {
-        //console.log(res.status);
-        alert("Added\n" + res.data.title)
+        res.status==200 && tost("success", "Added", props.data.title)
         res.status == 200 ? close() : null
         console.log('res:', res.status);
       })
       .catch((err) => {
         console.log('err:', err);
-        err ? failedQuizKey() : null
+        err ? tost("error", "Invalid Key", "Please input correct key") : null
         //alert(JSON.stringify(err));
       });
   }
@@ -58,7 +59,7 @@ function SearchDisplayCard(props) {
       })
       .then((res) => {
         //console.log(res.status);
-        alert("Added\n" + res.data.title)
+        res.status==200 && tost("success", "Added", props.data.title)
       })
       .catch((err) => {
         //console.log(err);
