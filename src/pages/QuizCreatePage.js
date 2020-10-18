@@ -10,7 +10,7 @@ import EditLogoPopup from "../components/EditLogoPopup";
 const initialState = {
   code: null,
   type: "quiz",
-  language: "English",
+  language: "en",
   logo: "http://picsum.photos/150",
   title: "",
   subTitle: "",

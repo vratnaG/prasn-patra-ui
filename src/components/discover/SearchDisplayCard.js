@@ -23,7 +23,7 @@ function SearchDisplayCard(props) {
       }
     );
   }
-  
+
   function addProtectedQuiz(close) {
     console.log('value', keyvalue)
     const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/"
@@ -43,7 +43,7 @@ function SearchDisplayCard(props) {
       })
       .catch((err) => {
         console.log('err:', err);
-        err ? tost("error", "Invalid Key", "Please input correct key") : null
+        err.response.status == 403 ? tost("error", "Invalid Key", "Please input correct key") : null
         //alert(JSON.stringify(err));
       });
   }
@@ -60,10 +60,13 @@ function SearchDisplayCard(props) {
       .then((res) => {
         //console.log(res.status);
         res.status==200 && tost("success", "Added", props.data.title)
+        res.status==208 && tost("warning", "Already exist", props.data.title)
+
       })
       .catch((err) => {
         //console.log(err);
-        alert(JSON.stringify(err));
+        //alert(JSON.stringify(err));
+        tost("error", err.message, props.data.title)
       });
   }
 

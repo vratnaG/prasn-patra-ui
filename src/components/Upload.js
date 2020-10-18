@@ -21,8 +21,6 @@ function Upload(props) {
 
     }
 
-
-
     return (
         <div>
             {isUploading && <div className="fa-3x spin"><i className="fa fa-spinner" /></div>}
