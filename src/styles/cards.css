@@ -73,7 +73,7 @@
 }
 .notification{
   width: 300px;
-  min-height: 60px;
+  min-height: 40px;
 }
 @media only screen and (min-width: 900px) {
   .summary-card {

@@ -13,7 +13,7 @@ function DiscoverPage() {
   const [searchText, setSearchText] = useState("");
   const [searchResult, setSearchResult] = useState([]);
   const [searchStatus, setSearchStatus] = useState(0);
-  // const [skip, setSkip] = useState(0);
+  const [skip, setSkip] = useState(0);
   const [detail, setDetail] = useState(false);
   const history = useHistory();
   const _inactive = 0;
@@ -21,7 +21,6 @@ function DiscoverPage() {
   const _noResultFound = 2;
   const _finished = 3;
   const _limit = 5;
-  var _skip = 0;
   var _clearResultFirst = false;
   // useEffect(() => {
   //   console.debug("updated search bar");
@@ -34,23 +33,38 @@ function DiscoverPage() {
   // }, [skip, searchText]);
 
   function getSearchResult() {
+    if (searchStatus === _loading ) return;
     setSearchStatus(_loading);
-    console.log(searchText);
-    const discUrl = `${CONF.baseUrl}user/${userProfile.profile.profile.userId}/prasn-patra-search/?search=${searchText}&limit=${_limit}&skip=${_skip}`;
+
+    console.log(skip);
+    
+    let skipping = 0
+    if(!_clearResultFirst){
+      skipping = skip;
+    }else{
+      setSkip(0)
+    }
+
+    const discUrl = `${CONF.baseUrl}user/${userProfile.profile.profile.userId}/prasn-patra-search/?search=${searchText}&limit=${_limit}&skip=${skipping}`;
     axios
       .get(discUrl)
       .then((res) => {
         if (res.status == 204 && searchResult.length == 0) {
           setSearchStatus(_noResultFound);
         } else {
-          _clearResultFirst
-            ? setSearchResult(res.data)
-            : setSearchResult([...searchResult, ...res.data]);
-          _skip = searchResult.length;
-          _clearResultFirst = !_clearResultFirst;
+          if(_clearResultFirst){
+            console.log("result cleard")
+            setSearchResult(res.data)
+            _clearResultFirst = !_clearResultFirst;
+          }else{
+            setSearchResult([...searchResult, ...res.data])
+          }
           res.data.length < _limit
             ? setSearchStatus(_finished)
             : setSearchStatus(_inactive);
+            const _skip = skipping + res.data.length;
+            setSkip(_skip)
+            console.log("skip", skip);
         }
       })
       .catch((err) => {
@@ -60,7 +74,6 @@ function DiscoverPage() {
   const handleKeyPress = (event) => {
     if (event.key === "Enter") {
       _clearResultFirst = true;
-      _skip = 0;
       getSearchResult();
     }
   };
@@ -85,15 +98,12 @@ function DiscoverPage() {
             placeholder="Discover..."
             onKeyPress={handleKeyPress}
             onChange={(e) => {
-              _skip = 0;
-              _clearResultFirst = true;
               setSearchText(e.target.value);
             }}
           />
           <button
             onClick={(e) => {
               _clearResultFirst = true;
-              _skip = 0;
               getSearchResult();
             }}
           >
@@ -107,7 +117,7 @@ function DiscoverPage() {
           {searchResult.length ? (
             <div>
               <SearchResult data={searchResult} showDetails={setDetail} />
-              {(searchStatus != _finished && searchStatus != _loading ) ? (
+              {(searchStatus != _finished && searchStatus != _loading && searchStatus != _noResultFound) ? (
                 <button
                   className="btn-round-1"
                   onClick={(e) => {
