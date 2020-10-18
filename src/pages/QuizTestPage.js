@@ -49,7 +49,7 @@ function QuizTestPage() {
 
   function disableNavDir() {
     let nSection = prasnPatra.sections.length;
-    let nQuestion = 0;
+    let nQuestion = -1;
     nSection
       ? (nQuestion = prasnPatra.sections[nSection - 1].questions.length)
       : 0;
@@ -57,7 +57,7 @@ function QuizTestPage() {
       setSlide("start");
       return;
     }
-    if (nSection == nav.sectionId + 1 && nQuestion == nav.questionId + 1) {
+    if (nav.page == _questionView && nSection == nav.sectionId + 1 && nQuestion == nav.questionId + 1) {
       setSlide("end");
       return;
     }

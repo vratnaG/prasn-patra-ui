@@ -92,7 +92,7 @@ function AppRouter() {
   
 
   return (
-    <ToastProvider autoDismissTimeout={2000} components={{ Toast: MyCustomToast }}>
+    <ToastProvider autoDismissTimeout={1500} components={{ Toast: MyCustomToast }}>
       <KeycloakProvider
         loginPath="/login"
         logoutPath="/logout"
