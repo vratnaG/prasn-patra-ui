@@ -3,6 +3,7 @@ import TextArea from "./TextArea";
 import CONF from '../../config.json';
 import { useTranslation } from "react-i18next";
 import Upload from "../Upload";
+import { useToasts } from "react-toast-notifications";
 
 function Attachment(props) {
   const {t} = useTranslation();
@@ -10,10 +11,27 @@ function Attachment(props) {
   const [data, setData] = useState("");
   const [caption, setCaption] = useState(null);
   const [err, setErr] = useState(null);
-  console.log("sec desc", props.data);
+  const { addToast } = useToasts();
+
+  function tost(appearance, title, message) {
+    // setProtected(true);
+    addToast(
+      <div>
+        <div className="t4-3">{title}</div>
+        {message}
+      </div>,
+      {
+        appearance: appearance,
+        autoDismiss: true,
+      }
+    );
+  }
 
   function addAttch() {
-    
+    if(!data.length){
+      tost("warning", "Can't Empty", "Required field"); 
+      return
+    }
     props.data.attachments.push({
       type: attachType,
       data: data,
