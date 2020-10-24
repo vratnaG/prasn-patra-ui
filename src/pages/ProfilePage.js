@@ -6,7 +6,7 @@ import AddProfile from "../components/AddProfile";
 import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
 import { useToasts } from "react-toast-notifications";
 import imgUrlResolver from "../utilities/api";
-
+import axios from 'axios';
 function Profiles(props) {
   const edit = true;
   const view = false;
@@ -14,18 +14,18 @@ function Profiles(props) {
   return (
     <div>
       <div className="vspace-1" />
-          <div className="display-label">
-            <div className="display-t4-1">Profiles</div>
-            <div className="line"></div>{" "}
-          </div>
-          <div className="vspace-0" />
+      <div className="display-label">
+        <div className="display-t4-1">Profiles</div>
+        <div className="line"></div>{" "}
+      </div>
+      <div className="vspace-0" />
       <div className="flex-raster-1 ">
         {props.data.map((item) => (
           <div>
             {props.mode == edit && (
               <div className="padding-1">
                 <div className="container">
-                <img className="avatar-1" src={imgUrlResolver( item.avatarUrl)} alt="Snow" />
+                  <img className="avatar-1" src={imgUrlResolver(item.avatarUrl)} alt="Snow" />
                   <div className="holder center-h-1">
                     <button
                       className="btn-circle-1 "
@@ -79,16 +79,28 @@ export default function ProfilePage(props) {
   const _addProfile = 2;
   const _editProfile = 3;
 
+  function tost(appearance, title, message) {
+    // setProtected(true);
+    addToast(
+      <div>
+        <div className="t4-3">{title}</div>
+        {message}
+      </div>,
+      {
+        appearance: appearance,
+        autoDismiss: true,
+      }
+    );
+  }
   useEffect(() => {
     console.log("user context", profile);
 
     const url = CONF.baseUrl + "user/" + profile.profile.username + "/profile";
     if (profile.profile.username && profile.profile.username != "unknown")
-      fetch(url)
-        .then((response) => response.json())
+      axios.get(url)
         .then((data) => {
-          console.log("profile: ", data);
-          if (data.length == 0) {
+          console.log("profile: ", data.data);
+          if (data.data.length == 0) {
             setView(2);
             addToast(
               <div>
@@ -102,9 +114,12 @@ export default function ProfilePage(props) {
             );
             return;
           }
-          setProfiles(data);
+          setProfiles(data.data);
           setView(1);
-        });
+        })
+        .catch((err) => {
+          tost('error', 'profile page', err.message)
+        })
     return () => {
       console.log("cleanup");
     };
@@ -112,11 +127,10 @@ export default function ProfilePage(props) {
 
   function loadProfiles() {
     const url = CONF.baseUrl + "user/" + profile.profile.username + "/profile";
-    fetch(url)
-      .then((response) => response.json())
+    axios.get(url)
       .then((data) => {
-        console.log("profile: ", data);
-        if (data.length == 0) {
+        console.log("profile: ", data.data);
+        if (data.data.length == 0) {
           setView(2);
           addToast(
             <div>
@@ -130,22 +144,24 @@ export default function ProfilePage(props) {
           );
           return;
         }
-        setProfiles(data);
+        setProfiles(data.data);
         setView(1);
-      });
+      })
+      .catch((err) => {
+        tost('error', 'profile pagec', err.message)
+      })
   }
 
   function createNewProfile(data) {
     const url = CONF.baseUrl + "user/" + profile.profile.username + "/profile";
-    fetch(url, {
-      method: "POST",
-      body: JSON.stringify(data),
-    })
-      .then((response) => response.json())
+    axios.post(url, data)
       .then((data) => {
-        console.log("Created: ", data);
+        console.log("Created: ", data.data);
         loadProfiles();
-      });
+      })
+      .catch((err) => {
+        tost('error', 'profile create', err.message)
+      })
   }
 
   function setProfile(value) {
@@ -181,28 +197,28 @@ export default function ProfilePage(props) {
   function deleteProfile(id) {
     const confirmed = confirm("are you sure want to delete");
     if (!confirmed) return;
-    console.log("deleting...", id, profile.profile );
+    console.log("deleting...", id, profile.profile);
     const url =
       CONF.baseUrl + "user/" + profile.profile.username + "/profile/" + id;
 
-    fetch(url, {
-      method: "DELETE",
-    })
-      .then((response) => response.json())
+    axios.delete(url)
       .then((data) => {
         if (profile.profile.profile.userId == id) profile.profileDispatch({ type: "profile", data: undefined });
         loadProfiles();
         addToast(
           <div>
             <div className="t4-3">Profile Disabled</div>
-            {data.message}
+            {data.data.message}
           </div>,
           {
             appearance: "success",
             autoDismiss: true,
           }
         );
-      });
+      })
+      .catch((err) => {
+        tost('error', 'profile disable', err.message)
+      })
   }
 
   function updateProfile(data) {
@@ -214,16 +230,17 @@ export default function ProfilePage(props) {
       "/profile/" +
       data.userId;
     const headers = { "access-token": sessionStorage.getItem("token") };
-    fetch(url, {
-      method: "PUT",
+    axios.put(url, {
       headers: headers,
-      body: JSON.stringify(data),
+      data: data,
     })
-      .then((response) => response.json())
       .then((data) => {
-        console.log("Updated: ", data);
+        console.log("Updated: ", data.data);
         loadProfiles();
-      });
+      })
+      .catch((err) => {
+        tost('error', 'profile updated', err.message)
+      })
   }
   function close() {
     if (!profile.profile.profile) {

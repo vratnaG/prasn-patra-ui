@@ -25,6 +25,7 @@ import ProfilePage from "../pages/ProfilePage";
 import QuizKeyPage from "../pages/QuizKeyRequired";
 import { ToastProvider } from "react-toast-notifications";
 import FeedbackPage from "../pages/FeedbackPage";
+import StatsPage from "../pages/StatsPage";
 
 export const UserContext = React.createContext();
 
@@ -47,9 +48,9 @@ const reducer = (state, action) => {
 };
 
 export const MyCustomToast = ({ children, ...props }) => (
-    <div style={{maxWidth: "350px"}}><DefaultToast {...props}>
-      {children}
-    </DefaultToast></div>
+  <div style={{ maxWidth: "350px" }}><DefaultToast {...props}>
+    {children}
+  </DefaultToast></div>
 );
 // Initialize a keycloak instance that will be used in every sub-components
 configureKeycloak(
@@ -69,16 +70,16 @@ function AppRouter() {
     );
   }
 
-   function handleLoginSuccess(token) {
+  function handleLoginSuccess(token) {
     sessionStorage.setItem("token", token)
     const username = JSON.parse(atob(token.split(".")[1])).preferred_username;
     console.log("username: ", username);
     // sessionStorage.setItem("username", "guest")
-    const _profile =  localStorage.getItem(username)
+    const _profile = localStorage.getItem(username)
     console.log("_profile: ", _profile);
-    const profile = _profile ? JSON.parse(_profile): null
+    const profile = _profile ? JSON.parse(_profile) : null
     dispatch({ type: "username", data: username });
-    profile ? dispatch({ type: "profile", data: profile }): null
+    profile ? dispatch({ type: "profile", data: profile }) : null
     console.log("Login Success", token);
 
   }
@@ -89,7 +90,7 @@ function AppRouter() {
     localStorage.removeItem(user.username)
     console.log("Logout Success");
   }
-  
+
 
   return (
     <ToastProvider autoDismissTimeout={2000} components={{ Toast: MyCustomToast }}>
@@ -140,10 +141,10 @@ function AppRouter() {
               </Route>
 
               <PrivateRoute path="/discover"
-              component={() => (
-                <ProfileWrap>
-                  <DiscoverPage />
-                </ProfileWrap>)}
+                component={() => (
+                  <ProfileWrap>
+                    <DiscoverPage />
+                  </ProfileWrap>)}
               />
 
               <Route path="/detail/:quizId">
@@ -163,7 +164,7 @@ function AppRouter() {
                 path="/feedback/test/:ppId"
                 component={() => (
                   <ProfileWrap>
-                    <FeedbackPage/>
+                    <FeedbackPage />
                   </ProfileWrap>
                 )}
               />
@@ -207,6 +208,14 @@ function AppRouter() {
                 component={() => (
                   <ProfileWrap>
                     <TestResult />
+                  </ProfileWrap>
+                )}
+              />
+              <PrivateRoute
+                path="/stats/:ppId"
+                component={() => (
+                  <ProfileWrap>
+                    <StatsPage />
                   </ProfileWrap>
                 )}
               />

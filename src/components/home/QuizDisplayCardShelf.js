@@ -25,20 +25,20 @@ function QuizDisplayCard(props) {
         </div>
       </div>
       <div className="flex-space-around">
-          <button  onClick={delFromQuizshelf}><i className="fa fa-trash" aria-hidden="true"/></button>
-          <button  onClick={() => {const conf = confirm(" Ready to take test!"); if(!conf)return; history.push('/test/' + props.data.ppId)}}><i className="fa fa-play-circle" aria-hidden="true"/></button>
-          <button  onClick={() => {history.push('/result/' + props.data.ppId)}} disabled={!props.data.completed}>  
-            <span className="fa-stack">
-              <i className="fa fa-bar-chart" aria-hidden="true"/>
-              {!props.data.completed && <i className="fa fa-ban fa-stack-2x text-error" aria-hidden="true"/>}
-            </span>
-          </button>
-          <Popup trigger={<button><i className="fa fa-share"/></button>}
-            modal={true}
-            closeOnDocumentClick={true}
-          >
-            <Share message={props.data.title} link={"http://192.168.43.66:8080/test/"+props.data.ppId}/>
-          </Popup>
+        <button onClick={delFromQuizshelf}><i className="fa fa-trash" aria-hidden="true" /></button>
+        <button onClick={() => { const conf = confirm(" Ready to take test!"); if (!conf) return; history.push('/test/' + props.data.ppId) }}><i className="fa fa-play-circle" aria-hidden="true" /></button>
+        <button onClick={() => { history.push('/result/' + props.data.ppId) }} disabled={!props.data.completed}>
+          <span className="fa-stack">
+            <i className="fa fa-bar-chart" aria-hidden="true" />
+            {!props.data.completed && <i className="fa fa-ban fa-stack-2x text-error" aria-hidden="true" />}
+          </span>
+        </button>
+        <Popup trigger={<button><i className="fa fa-share" /></button>}
+          modal={true}
+          closeOnDocumentClick={true}
+        >
+          <Share message={props.data.title} link={"http://192.168.43.66:8080/test/" + props.data.ppId} />
+        </Popup>
       </div>
     </div>
   );
