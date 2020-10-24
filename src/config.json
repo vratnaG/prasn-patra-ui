@@ -1,8 +1,8 @@
 {
-  "baseUrl": "http://192.168.43.66:8001/",
+  "baseUrl": "http://localhost:8001/",
   "defaultLogo": "http://picsum.photos/100",
-  "imgBaseURL": "http://192.168.43.66:8001/imagestore/",
-  "KEYCLOAK_URL": "http://192.168.43.66:8002",
+  "imgBaseURL": "http://localhost:8001/imagestore/",
+  "KEYCLOAK_URL": "http://192.168.43.157:8002",
   "KEYCLOAK_REALM": "Prasn-Patra",
   "KEYCLOAK_CLIENT_ID": "prasn-patra-ui-local"
 }
