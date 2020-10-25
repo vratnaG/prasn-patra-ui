@@ -34,7 +34,7 @@ function StatsPage() {
             </div>
             <Heading>Stats</Heading>
             <CalendarView data={count} />
-            <table>
+            {/* <table>
                 <tr className="summary-card">
                     <td>Date</td>
                     <td>View Count</td>
@@ -45,7 +45,7 @@ function StatsPage() {
                         <td>{data.count}</td>
                     </tr>
                 )}
-            </table>
+            </table> */}
         </div>
     )
 }

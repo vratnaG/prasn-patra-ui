@@ -29,11 +29,17 @@ const Body = styled.div`
 
 const Day = styled.div`
   width: 14.2%;
-  height: 60px;
+  height: 50px;
   display: flex-column;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-end;
+  padding-right:10px:
+  justify-content: flex-end;
   cursor: pointer;
+  background-image: linear-gradient(
+    to right,
+    rgb(248, 249, 250),
+    rgb(255, 255, 255)
+  );
 
   ${props =>
         props.isToday &&
@@ -80,11 +86,19 @@ export default function CalendarView(props) {
     return (
         <Frame>
             <Header>
-                <Button onClick={() => setDate(new Date(year, month - 1, day))}>Prev</Button>
+                <button className="btn-circle-1" onClick={() => setDate(new Date(year, month - 1, day))}><i className="fa fa-chevron-left" /></button>
                 <div>
-                    {MONTHS[month]} {year}
+                    {MONTHS[month]} 
                 </div>
-                <Button onClick={() => setDate(new Date(year, month + 1, day))}>Next</Button>
+                <button className="btn-circle-1" onClick={() => setDate(new Date(year, month + 1, day))}><i className="fa fa-chevron-right" /></button>
+                <select onChange={(e)=> setDate(new Date(e.target.value, month, day))}>
+                    <option value={2020} selected={year==2020}>2020</option>
+                    <option value={2021} selected={year==2021}>2021</option>
+                    <option value={2022} selected={year==2022}>2022</option>
+                    <option value={2023} selected={year==2023}>2023</option>
+                    <option value={2024} selected={year==2024}>2024</option>
+                    <option value={2025} selected={year==2025}>2025</option>
+                </select>
             </Header>
             <Body>
                 {DAYS_OF_THE_WEEK.map(d => (
@@ -103,7 +117,7 @@ export default function CalendarView(props) {
                                 isSelected={d === day}
                                 onClick={() => setDate(new Date(year, month, d))}
                             >   {d > 0 ? <div>{d}</div> : ''}
-                                {props.data.map((value) => value.dateDMY == `${d < 10 ? `0${d}` : d}-${month + 1}-${year}` ? <div><i className="fa fa-file-text" aria-hidden="true" />{value.count}</div> : null)}
+                                {props.data.map((value) => value.dateDMY == `${d < 10 ? `0${d}` : d}-${month + 1}-${year}` ? <div className="cal-stat-count"><i className="fa fa-count" />{value.count}</div> : null)}
                             </Day>
                         );
                     })}
