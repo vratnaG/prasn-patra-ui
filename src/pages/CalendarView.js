@@ -4,7 +4,7 @@ import styled, { css } from 'styled-components';
 
 const Frame = styled.div`
   width: 98%;
-//   border: 1px solid lightgrey;
+  border: 1px solid lightgrey;
 //   box-shadow: 2px 2px 2px #eee;
 `;
 
@@ -69,6 +69,7 @@ export default function CalendarView(props) {
     const [startDay, setStartDay] = useState(getStartDayOfMonth(date));
 
     useEffect(() => {
+        console.log(props)
         setDay(date.getDate());
         setMonth(date.getMonth());
         setYear(date.getFullYear());
@@ -76,11 +77,11 @@ export default function CalendarView(props) {
     }, [date]);
 
 
-    function getStartDayOfMonth(date: Date) {
+    function getStartDayOfMonth(date) {
         return new Date(date.getFullYear(), date.getMonth(), 1).getDay();
     }
 
-    function isLeapYear(year: number) {
+    function isLeapYear(year) {
         return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
     }
 
@@ -93,13 +94,13 @@ export default function CalendarView(props) {
                     {MONTHS[month]}
                 </div>
                 <button className="btn-circle-1" onClick={() => setDate(new Date(year, month + 1, day))}><i className="fa fa-chevron-right" /></button>
-                <select onChange={(e) => setDate(new Date(e.target.value, month, day))}>
-                    <option value={2020} selected={year == 2020}>2020</option>
-                    <option value={2021} selected={year == 2021}>2021</option>
-                    <option value={2022} selected={year == 2022}>2022</option>
-                    <option value={2023} selected={year == 2023}>2023</option>
-                    <option value={2024} selected={year == 2024}>2024</option>
-                    <option value={2025} selected={year == 2025}>2025</option>
+                <select onChange={(e) => setDate(new Date(e.target.value, month, day))} defaultValue={2020}>
+                    <option value={2020}>2020</option>
+                    <option value={2021}>2021</option>
+                    <option value={2022} >2022</option>
+                    <option value={2023} >2023</option>
+                    <option value={2024} >2024</option>
+                    <option value={2025} >2025</option>
                 </select>
             </Header>
             <Body>
@@ -119,7 +120,7 @@ export default function CalendarView(props) {
                                 isSelected={d === day}
                                 onClick={() => setDate(new Date(year, month, d))}
                             >   {d > 0 ? <div>{d}</div> : ''}
-                                {props.data.map((value) => value.dateDMY == `${d < 10 ? `0${d}` : d} -${month + 1} -${year} ` ? <div className="cal-stat-count"><i className="fa fa-count" />{value.count}</div> : null)}
+                                {props.data.map((value) => value.dateDMY == `${d < 10 ? `0${d}` : d}-${month + 1}-${year}` ? <div className="cal-stat-count" onClick={()=>props.onSelectDate(date)}>{value.count}</div> : null)}
                             </Day>
                         );
                     })}

@@ -29,16 +29,17 @@ function CandidateList(props) {
                 console.log(res.data)
             })
             .catch((err) => {
-                alert(JSON.stringify(err))
+                props.error(err.message)
             })
     }, [])
 
     return (
         <div>
-            {detail ? detail.map((detailinfo) => <div className="summary-card">
+            <button className="btn-circle-1" onClick={props.close}>X</button>
+            {detail ? detail.map((detailinfo) => <div className="summary-card" onClick={()=>props.report(detailinfo)}>
                 <Card>
                     <div>User:{detailinfo.userName}</div>
-                    <div><img className="logo" src={imgUrlResolver(detailinfo.userAvatarUrl)} /></div></Card>
+                    <div><img className="square-round-1" src={imgUrlResolver(detailinfo.userAvatarUrl)} /></div></Card>
                 <div>Date:{new Date(detailinfo.initiatedAt).toLocaleDateString()}</div>
                 <div>TIme:{new Date(detailinfo.initiatedAt).toLocaleTimeString()}</div>
             </div>) : null}
