@@ -89,12 +89,12 @@ export default function CalendarView(props) {
     return (
         <Frame>
             <Header>
-                <button className="btn-circle-1" onClick={() => setDate(new Date(year, month - 1, day))}><i className="fa fa-chevron-left" /></button>
+                <button className="btn-circle-1" onClick={() => { props.Datevalue(year, month - 1), setDate(new Date(year, month - 1, day)) }}><i className="fa fa-chevron-left" /></button>
                 <div>
                     {MONTHS[month]}
                 </div>
-                <button className="btn-circle-1" onClick={() => setDate(new Date(year, month + 1, day))}><i className="fa fa-chevron-right" /></button>
-                <select onChange={(e) => setDate(new Date(e.target.value, month, day))} defaultValue={2020}>
+                <button className="btn-circle-1" onClick={() => { props.Datevalue(year, month + 1), setDate(new Date(year, month + 1, day)) }}><i className="fa fa-chevron-right" /></button>
+                <select onChange={(e) => { props.Datevalue(e.target.value, month), setDate(new Date(e.target.value, month, day)) }} defaultValue={2020}>
                     <option value={2020}>2020</option>
                     <option value={2021}>2021</option>
                     <option value={2022} >2022</option>
@@ -120,7 +120,7 @@ export default function CalendarView(props) {
                                 isSelected={d === day}
                                 onClick={() => setDate(new Date(year, month, d))}
                             >   {d > 0 ? <div>{d}</div> : ''}
-                                {props.data.map((value) => value.dateDMY == `${d < 10 ? `0${d}` : d}-${month + 1}-${year}` ? <div className="cal-stat-count" onClick={()=>props.onSelectDate(date)}>{value.count}</div> : null)}
+                                {props.data.map((value) => value.dateDMY == `${d < 10 ? `0${d}` : d}-${month + 1}-${year}` ? <div className="cal-stat-count" onClick={() => props.onSelectDate(date, d < 10 ? `0${d}` : d)}>{value.count}</div> : null)}
                             </Day>
                         );
                     })}

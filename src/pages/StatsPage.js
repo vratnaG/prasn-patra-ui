@@ -6,9 +6,10 @@ import CONF from "../config.json";
 import axios from 'axios'
 import CalendarView from './CalendarView';
 import CandidateList from './CandidateList';
-import Loading from '../components/Loading';
 import { useToasts } from 'react-toast-notifications';
 import CandidateReport from './CandidateReport';
+import imgUrlResolver from '../utilities/api';
+
 const _calenderView = 0
 const _candidateView = 1
 const _reportView = 2
@@ -23,38 +24,66 @@ function StatsPage() {
     const history = useHistory();
     const [view, setView] = useState(_loadingView)
     const [date, setDate] = useState(new Date().toISOString())
+    const [day, setDay] = useState(null)
     const [candidate, setCandidate] = useState(null)
-
+    const curr_date = new Date()
+    const curr_month = curr_date.getMonth()
+    const curr_year = curr_date.getFullYear()
+    const [startdate, setstartDate] = useState(new Date(curr_year, curr_month, '01').toISOString())
+    const [enddate, setendDate] = useState(new Date(curr_year, curr_month + 1, '01').toISOString())
     const { addToast } = useToasts();
+    const [quizdetail, setQuizDetail] = useState(null)
 
     function tost(appearance, title, message) {
-      // setProtected(true);
-      addToast(
-        <div>
-          <div className="t4-3">{title}</div>
-          {message}
-        </div>,
-        {
-          appearance: appearance,
-          autoDismiss: true,
-        }
-      );
+        // setProtected(true);
+        addToast(
+            <div>
+                <div className="t4-3">{title}</div>
+                {message}
+            </div>,
+            {
+                appearance: appearance,
+                autoDismiss: true,
+            }
+        );
+    }
+
+
+
+    function Datevalue(year, month) {
+        setstartDate(new Date(year, month, '01').toISOString());
+        setendDate(new Date(year, month + 1, '01').toISOString());
     }
 
     useEffect(() => {
-        const url = `${CONF.baseUrl}user/${userProfile.profile.profile.userId}/prasn-patra/${ppId}/stats-quiz-count/?start_time=2020-06-10%2000%3A15%3A27.243860&end_time=2020-12-21%2008%3A10%3A27.243860`
+        const url = `${CONF.baseUrl}user/${userProfile.profile.profile.userId}/prasn-patra/${ppId}/`
         axios.get(url)
             .then((res) => {
-                setCount(res.data)
-                console.log(res.data)
-                setView(_calenderView)
+                setQuizDetail(res.data)
+                console.log('quiz-detail', quizdetail)
             })
             .catch((err) => {
                 alert(JSON.stringify(err))
             })
     }, [])
 
-    function selectedDate(date){
+    useEffect(() => {
+        console.log('stas:', startdate)
+        console.log('stas:', enddate)
+        const url = `${CONF.baseUrl}user/${userProfile.profile.profile.userId}/prasn-patra/${ppId}/stats-quiz-count/?start_time=${startdate}&end_time=${enddate}`
+        axios.get(url)
+            .then((res) => {
+                setCount(res.data)
+                console.log('count-list:', res.data)
+                setView(_calenderView)
+            })
+            .catch((err) => {
+                alert(JSON.stringify(err))
+            })
+    }, [enddate])
+
+    function selectedDate(date, curr_day) {
+        setDay(curr_day);
         setDate(date);
         setView(_candidateView)
     }
@@ -66,20 +95,27 @@ function StatsPage() {
                     <i className="fa fa-chevron-left" />
                 </button>
             </div>
+            {quizdetail && <div>
+                <Heading>Quiz</Heading>
+                <div>Title:{quizdetail.title}</div>
+                <div>Subtitle:{quizdetail.subTitle}</div>
+                <div>Language:{quizdetail.language}</div>
+                <div ><img className="square-round-1" src={imgUrlResolver(quizdetail.logo)} /></div>
+            </div>}
             <Heading>Stats</Heading>
             {/* {view==_loadingView && <Loading/>} */}
-            {view==_calenderView && <CalendarView data={count} ppId={ppId} onSelectDate={selectedDate}/> }
-            {view == _candidateView && 
-            <CandidateList userId={userProfile.profile.profile.userId} 
-            ppId={ppId} date={date} close={()=>setView(_calenderView) }
-            error={(msg)=>{setView(_calenderView), tost("error", "Not Available", msg)}}
-            report={(candidateProfile)=>{setCandidate(candidateProfile); setView(_reportView)}}
-            />}
-            {view==_reportView && candidate && 
-            <CandidateReport candidateId={candidate.userId}
-            close={()=>setView(_candidateView)}
-            />}
-            
+            {view == _calenderView && <CalendarView data={count} ppId={ppId} onSelectDate={selectedDate} Datevalue={Datevalue} />}
+            {view == _candidateView &&
+                <CandidateList userId={userProfile.profile.profile.userId}
+                    ppId={ppId} date={date} day={day} close={() => setView(_calenderView)}
+                    error={(msg) => { setView(_calenderView), tost("error", "Not Available", msg) }}
+                    report={(candidateProfile) => { setCandidate(candidateProfile); setView(_reportView) }}
+                />}
+            {view == _reportView && candidate &&
+                <CandidateReport candidateId={candidate.userId}
+                    close={() => setView(_candidateView)}
+                />}
+
         </div>
     )
 }
