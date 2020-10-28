@@ -50,7 +50,7 @@ function QuizBank() {
   const history = useHistory();
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(reducer, initialState);
-  //const [reload, setReload] = useState(true);
+  const [showmore, setShowMore] = useState(true);
   const [skip, setSkip] = useState(0);
 
   function setLimit() {
@@ -81,6 +81,7 @@ function QuizBank() {
       .get(bankUrl)
       .then((response) => {
         dispatch({ type: "FETCH_SUCCESS", payload: [...state.data, ...response.data] });
+        response.data.length ? null : setShowMore(false);
       })
       .catch((error) => {
         dispatch({ type: "FETCH_ERROR" });
@@ -119,7 +120,7 @@ function QuizBank() {
           addButtonStatus(), history.push("/create");
         }}
       >
-        {t("create_quiz")} <i className="fa fa-pencil"/>
+        {t("create_quiz")} <i className="fa fa-pencil" />
       </button>
       {state.loading ? (
         <div className="quiz-item-loading-container">
@@ -129,7 +130,7 @@ function QuizBank() {
         <div className="flex-raster-1">
           <QuizListContainer data={state.data} delFromQuizshelf={delFromQuizshelf} cloneCreate={cloneCreate} />
         </div>
-        <div className="center-h-1"><button onClick={() => setLimit()}>Show more</button></div>
+        {showmore && <div className="center-h-1"><button onClick={() => setLimit()}>Show more</button></div>}
       </div>
         )}
       {state.error ? state.error : null}

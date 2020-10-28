@@ -43,7 +43,7 @@ function QuizShelf() {
   const history = useHistory();
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(reducer, initialState);
-  //const [reload, setReload] = useState(true);
+  const [showmore, setShowMore] = useState(true);
   const [skip, setSkip] = useState(0);
 
   function setLimit() {
@@ -60,6 +60,7 @@ function QuizShelf() {
       .get(shelfUrl)
       .then((response) => {
         dispatch({ type: "FETCH_SUCCESS", payload: [...state.data, ...response.data] });
+        response.data.length ? null : setShowMore(false);
       })
       .catch((error) => {
         dispatch({ type: "FETCH_ERROR" });
@@ -70,7 +71,7 @@ function QuizShelf() {
 
     if (!confirm("Are you sure you want to delete \n" + quesId)) return;
 
-    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/" + quesId +"/"
+    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/" + quesId + "/"
     axios
       .delete(shelfUrl)
       .then((res) => {
@@ -89,7 +90,7 @@ function QuizShelf() {
     <div className="center-v-1">
       <div className="vspace-0" />
       <button className="btn-round-1" onClick={() => history.push("/discover")}>
-        {t("discover")} <i className="fa fa-search"/>
+        {t("discover")} <i className="fa fa-search" />
       </button>
       {state.loading ? (
         <div className="quiz-item-loading-container">
@@ -99,7 +100,7 @@ function QuizShelf() {
         <div className="flex-raster-1">
           <QuizListContainer data={state.data} delQuiz={delFromQuizshelf} />
         </div>
-        <div className="center-h-1"><button onClick={() => setLimit()}>Show more</button></div>
+        {showmore && <div className="center-h-1"><button onClick={() => setLimit()}>Show more</button></div>}
       </div>
 
         )}
