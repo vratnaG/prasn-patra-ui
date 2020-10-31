@@ -26,7 +26,7 @@ function AttachmentList(props) {
             <i className="fa fa-trash" />
           </button>
           <img className="attach-img-1" src={imgUrlResolver(item.data)} />
-          <span className="caption">{item.caption}</span>
+          <div className="caption"><input className="caption" onChange={(e)=>props.setAttchCaption(index, e.target.value)} value={item.caption}/></div>
         </div>
       )}
     </div>
@@ -44,9 +44,15 @@ function Description(props) {
     props.onUpdate(data);
   }
   function setAttchText(pos, val) {
-    console.log("deleting attch");
+    console.log("upadating attch");
     let data = { ...props.data };
     data.attachments[pos].data = val;
+    props.onUpdate(data);
+  }
+  function setAttchCaption(pos, val) {
+    console.log("updating attch", props.data);
+    let data = { ...props.data };
+    data.attachments[pos].caption = val;
     props.onUpdate(data);
   }
   function setDescText(value) {
@@ -71,16 +77,17 @@ function Description(props) {
         data={props.data.attachments}
         onDelete={deleteAttch}
         setAttchText={setAttchText}
+        setAttchCaption={setAttchCaption}
       />
+      <div className="send-right">
       {props.disabled? null:<Popup
         trigger={
-          <div className="send-right">
+          
             <button
               className="btn-circle-1"
             >
               <i class="fa fa-paperclip" aria-hidden="true" />
             </button>
-          </div>
         }
         modal={true}
         closeOnDocumentClick={true}
@@ -93,6 +100,7 @@ function Description(props) {
           />
         )}
       </Popup>}
+      </div>
     </div>
   );
 }

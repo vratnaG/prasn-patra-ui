@@ -14,9 +14,9 @@ function Description(props) {
           )}
           {item.type == "image" && (
             <div>
-              <img src={imgUrlResolver(item.data)} width="300" />
+              <img className="attach-img-1" src={imgUrlResolver(item.data)}  />
               <br />
-              <span>{item.caption}</span>
+              <span className="caption">{item.caption}</span>
             </div>
           )}
         </div>

@@ -119,7 +119,8 @@ function ExamRunner(props) {
   function submitQuiz() {
     const body =  {...ppResponse}
     console.log("submitting...", body)
-    props.submit? props.submit(body):alert("submitted")
+    props.submit? props.submit(body):
+    alert("submitted")
   }
   function saveResponse(qid, res) {
     let _ppResponse = { ...ppResponse };

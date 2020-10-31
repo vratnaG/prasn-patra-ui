@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { qcAddSection } from "../../utilities/QuizCreateUtils";
+import { qcAddSection, refactorIds } from "../../utilities/QuizCreateUtils";
 import CONF from "../../config.json";
 import Loading from "../Loading";
 import { useHistory } from "react-router-dom";
@@ -270,11 +270,12 @@ function QcStart(props) {
       </div></div>}
       {view==_demoView && <div><div className="nav header-1">
         <button
-          id="back_button"
           onClick={() => setView(_editView)}
         >
           <i className="fa fa-close" />
-        </button></div><ExamRunner prasnPatra={props.prasnPatra}/></div>}
+        </button>
+        </div>
+        <ExamRunner prasnPatra={refactorIds(props.prasnPatra)}/></div>}
     </div>
   );
 }

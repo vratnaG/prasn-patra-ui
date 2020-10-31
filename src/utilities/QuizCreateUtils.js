@@ -1,5 +1,18 @@
 import qcQuizData from "../mocs/quizsample.json";
-import { Switch } from "react-router";
+
+
+export function refactorIds(prasnPatra){
+  var pp = {...prasnPatra}
+  var quesCount = 0
+  for(let i=0; i < pp.sections.length; i++){
+    pp.sections[i].id = i+1;
+    for(let j=0; j < pp.sections[i].questions.length; j++){
+      quesCount = quesCount +1;
+      pp.sections[i].questions[j].id = quesCount;
+    }
+  }
+  return pp
+}
 
 export function qcDeleteQuestion(questionId, sectionId, prasnPatra) {
   let sections = prasnPatra.sections;

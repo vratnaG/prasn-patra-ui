@@ -37,6 +37,7 @@ function Options(props) {
             type="text"
             placeholder="Enter Answer Here"
             onChange={(e) => onselect(e.target.value)}
+            value={props.response[props.questionId]}
           />
         </div>
       )}
@@ -47,6 +48,7 @@ function Options(props) {
             type="number"
             placeholder="Enter Answer Here"
             onChange={(e) => onselect(e.target.value)}
+            value={props.response[props.questionId]}
           />
         </div>
       )}
