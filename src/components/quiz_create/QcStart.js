@@ -11,6 +11,7 @@ import Upload from "../Upload";
 import EditLogoPopup from "../EditLogoPopup";
 import Heading from "../Heading";
 import ProtectedKey from "./ProtectedKey";
+import ExamRunner from "../ExamRunner";
 
 const titleStyle = {
   display: "block",
@@ -33,6 +34,8 @@ const subtitleStyle = {
   color: "mediumSpringGreen",
   // backgroundColor: "mediumSpringGreen"
 };
+const _editView = 0;
+const _demoView = 1;
 
 function SectionList(props) {
   return (
@@ -70,7 +73,7 @@ function SectionList(props) {
 function QcStart(props) {
   const { t } = useTranslation();
   console.log("start", props.prasnPatra);
-  const [logo, setLogo] = useState(false);
+  const [view, setView] = useState(false);
   const [loading, setLoading] = useState(false);
   const history = useHistory();
 
@@ -125,7 +128,7 @@ function QcStart(props) {
   return (
     <div>
       {loading && <Loading />}
-      <div className="nav header-1">
+      {view==_editView &&<div> <div className="nav header-1">
         <button
           id="back_button"
           onClick={() => history.push("/?view=quiz_bank")}
@@ -253,6 +256,10 @@ function QcStart(props) {
           <button className="btn-round-1" onClick={() => publish_init()}>
             {t("publish")}
           </button>
+          <div className="vspace-0"/>
+          <button className="btn-round-1" onClick={() => setView(_demoView)}>
+            {t("Demo")}
+          </button>
         </div>
         <div className="right-content"></div>
       </div>
@@ -260,7 +267,14 @@ function QcStart(props) {
         <div class="breadcrumb flat">
           <div className="active">Start</div>
         </div>
-      </div>
+      </div></div>}
+      {view==_demoView && <div><div className="nav header-1">
+        <button
+          id="back_button"
+          onClick={() => setView(_editView)}
+        >
+          <i className="fa fa-close" />
+        </button></div><ExamRunner prasnPatra={props.prasnPatra}/></div>}
     </div>
   );
 }

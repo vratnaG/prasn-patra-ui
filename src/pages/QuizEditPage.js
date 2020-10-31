@@ -184,6 +184,7 @@ function QuizEditPage() {
           disabled={state.prasnPatra.published}
         />
       )}
+
       {/* <div className="vspace-1" />
       <button className="btn-round-1" onClick={() => syncQuiz({type: "upload"}, state.prasnPatra.id)}>
         {state.prasnPatra.published ? "Publish" : "Save as draft"}
