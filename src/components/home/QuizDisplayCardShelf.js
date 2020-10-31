@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import imgUrlResolver from "../../utilities/api";
 import Popup from "reactjs-popup";
 import Share from "../Share";
+import FaconButton from "../FaconButton";
 
 function QuizDisplayCard(props) {
   const { t } = useTranslation();
@@ -25,15 +26,26 @@ function QuizDisplayCard(props) {
         </div>
       </div>
       <div className="flex-space-around">
-        <button onClick={delFromQuizshelf}><i className="fa fa-trash" aria-hidden="true" /></button>
-        <button onClick={() => { const conf = confirm(" Ready to take test!"); if (!conf) return; history.push('/test/' + props.data.ppId) }}><i className="fa fa-play-circle" aria-hidden="true" /></button>
-        <button onClick={() => { history.push('/result/' + props.data.ppId) }} disabled={!props.data.completed}>
-          <span className="fa-stack">
-            <i className="fa fa-bar-chart" aria-hidden="true" />
-            {!props.data.completed && <i className="fa fa-ban fa-stack-2x text-error" aria-hidden="true" />}
-          </span>
-        </button>
-        <Popup trigger={<button><i className="fa fa-share" /></button>}
+        <FaconButton
+          title={t("delete")}
+          onClick={delFromQuizshelf}
+          facon={"fa fa-trash"}
+        />
+        <FaconButton
+          title={t("take_test")}
+          onClick={() => { const conf = confirm(" Ready to take test!"); if (!conf) return; history.push('/test/' + props.data.ppId) }}          
+          facon={"fa fa-bullseye"}
+        />
+        <FaconButton
+          title={t("report")}
+          onClick={() => {props.data.completed? history.push('/result/' + props.data.ppId):null}}
+          facon={props.data.completed? "fa fa-bar-chart": "fa fa-ban"}
+        />
+        <Popup trigger={
+        <FaconButton
+          title={t("share")}
+          facon={"fa fa-share"}
+        />}
           modal={true}
           closeOnDocumentClick={true}
         >
