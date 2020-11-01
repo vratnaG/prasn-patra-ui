@@ -5,6 +5,7 @@ import Report from "../components/reports/Report";
 import Loading from "../components/Loading";
 import { UserContext } from "../routes";
 import { Language } from "./LanguagePage";
+import axios from "axios";
 
 function QuizReportPage() {
   const userProfile = useContext(UserContext)
@@ -16,18 +17,22 @@ function QuizReportPage() {
   const history = useHistory();
   useEffect(() => {
     const evalUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizbank/" + quizId + "/evaluate"
-    const quizUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/" + quizId +"/answers/"
-    fetch(evalUrl)
-      .then((response) => response.json())
+    const quizUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/" + quizId + "/answers/"
+    axios.get(evalUrl)
       .then((data) => {
-        setResult(data);
-        setReportCursor(Math.max(data.length - 1, 0));
+        setResult(data.data);
+        setReportCursor(Math.max(data.data.length - 1, 0));
+      })
+      .catch((err) => {
+        alert(JSON.stringify(err))
       });
 
-    fetch(quizUrl)
-      .then((response) => response.json())
+    axios.get(quizUrl)
       .then((data) => {
-        setPrasnPatra(data);
+        setPrasnPatra(data.data);
+      })
+      .catch((err) => {
+        alert(JSON.stringify(err))
       });
 
     return () => {
@@ -63,12 +68,12 @@ function QuizReportPage() {
           {prasnPatra && result && (
             <div >
               <div className="flex-space-around">
-               <button className="t4-1" onClick={() => nextReport()}>
+                <button className="t4-1" onClick={() => nextReport()}>
                   <i className="fa fa-caret-left" />
                 </button>
                 <div className="btn-circle-1">{reportCursor + 1}</div>
                 {/* {new Date(result[reportCursor].datetime).toString()} */}
-          
+
                 <button className="t4-1" onClick={() => prevReport()}>
                   <i className="fa fa-caret-right" />
                 </button>

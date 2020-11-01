@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom/cjs/react-router-dom.min';
 import { UserContext } from '../routes';
 import CONF from "../config.json";
 import { useToasts } from "react-toast-notifications";
+import axios from 'axios';
 
 function QuizKeyPage(props) {
   const userProfile = useContext(UserContext);
@@ -21,14 +22,14 @@ function QuizKeyPage(props) {
       "quiz-key": key,
     };
 
-    fetch(quizUrl, { headers: headers }).then((response) => {
-      if (!response.ok) throw new Error(response.status);
-      else return response.json();
-    })
+    axios.get(quizUrl, { headers: headers })
       .then((data) => {
-        props.success(data)
+        data.status == 200 ? props.success(data.data) : null
+        data.status == 403 ? failedQuizKey() : null
       })
-      .catch((error) => failedQuizKey());
+      .catch((error) => {
+        alert(JSON.stringify(error))
+      });
 
   }
 

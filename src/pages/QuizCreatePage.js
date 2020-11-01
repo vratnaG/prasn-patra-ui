@@ -6,6 +6,7 @@ import imgUrlResolver from '../utilities/api';
 import { useTranslation } from "react-i18next";
 import { UserContext } from "../routes";
 import EditLogoPopup from "../components/EditLogoPopup";
+import axios from "axios";
 
 const initialState = {
   code: null,
@@ -38,16 +39,17 @@ function QuizCreatePage() {
 
   function quiz_init() {
     const bankUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra/"
-    fetch(bankUrl, {
-      method: "POST",
-      body: JSON.stringify(prasnPatra),
-    })
-      .then((response) => response.json())
+    axios.post(bankUrl, prasnPatra)
       .then((data) => {
-        console.log("quiz created: ", data);
+        console.log("quiz created: ", data).data;
         //init_instr(data.id);
-        history.push("/edit/" + data.id);
-      });
+        history.push("/edit/" + data.data.id);
+      }).catch(
+        (err) => {
+          alert(JSON.stringify(err))
+        }
+      )
+      ;
   }
 
   return (
@@ -61,7 +63,7 @@ function QuizCreatePage() {
         <div className="left-content"></div>
         <div className='main-content'>
           <div className="center-v-1">
-            <div className="logo-container"> 
+            <div className="logo-container">
               <img
                 className="logo-wh100"
                 src={imgUrlResolver(prasnPatra.logo)}
@@ -76,7 +78,7 @@ function QuizCreatePage() {
                 }
                 closeOnDocumentClick={true}
               >
-                {(close) => <EditLogoPopup onUpdate={(val)=>updateQuiz("logo", val)} close={close} />}
+                {(close) => <EditLogoPopup onUpdate={(val) => updateQuiz("logo", val)} close={close} />}
               </Popup>
             </div>
             <div className="vspace-1" />

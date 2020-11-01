@@ -5,6 +5,7 @@ import CONF from "../config.json";
 import { UserContext } from "../routes";
 import QuizKeyPage from "./QuizKeyRequired";
 import ExamRunner from "../components/ExamRunner";
+import axios from "axios";
 
 function QuizTestPage() {
   const userProfile = useContext(UserContext);
@@ -31,15 +32,12 @@ function QuizTestPage() {
       quizId +
       "/";
 
-    fetch(quizUrl)
-      .then((response) => {
-        if (!response.ok) throw new Error(response.status);
-        else return response.json();
-      })
+    axios.get(quizUrl)
       .then((data) => {
-        setPrasnPatra(data), setLoading(false);
+        if (data.status == 200) { setPrasnPatra(data.data), setLoading(false) };
+        if (data.status == 403) { setProtected(true) };
       })
-      .catch((error) => setProtected(true));
+      .catch((error) => alert(JSON.stringify(error)));
   }, []);
 
   useEffect(() => {
@@ -84,14 +82,13 @@ function QuizTestPage() {
       prasnPatra.id +
       "/evaluate";
 
-    fetch(evalUrl, {
-      method: "POST",
-      body: JSON.stringify(body),
-    })
-      .then((r) => r.json())
+    axios.post(evalUrlbody)
       .then((data) => {
-        console.log(data)
+        console.log(data.data)
         history.push("/result/" + prasnPatra.id);
+      })
+      .catch((err) => {
+        alert(JSON.stringify(err))
       });
   }
 
@@ -103,12 +100,12 @@ function QuizTestPage() {
         isProtected ? (
           <QuizKeyPage success={setQuizData} quizId={quizId} />
         ) : (
-          <Loading />
-        )
+            <Loading />
+          )
       ) : (
-        <ExamRunner prasnPatra={prasnPatra} submit={submitQuiz}/>
-      )}
-      
+          <ExamRunner prasnPatra={prasnPatra} submit={submitQuiz} />
+        )}
+
     </div>
   );
 }

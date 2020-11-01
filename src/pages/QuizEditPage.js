@@ -9,6 +9,7 @@ import CONF from "../config.json";
 import { useParams } from "react-router-dom";
 import { UserContext } from "../routes";
 import { useToasts } from 'react-toast-notifications'
+import axios from "axios";
 
 const initialState = {
   nav: {
@@ -65,35 +66,30 @@ function QuizEditPage() {
     const tagUrl = baseUrl + "/quizbank/" + id + "/tags"
 
     if (action.type == "upload") {
-      fetch(quizUrl, {
-        method: "PUT",
-        body: JSON.stringify(state.prasnPatra),
-      })
-        .then((response) => response.json())
+      Axios.put(quizUrl, state.prasnPatra)
         .then((data) => addToast("synced", {
           appearance: 'success',
           autoDismiss: true,
-        }));
+        }))
+        .catch((err) => { alert(JSON.stringify(err)) });
     }
     if (action.type == "publish") {
-      fetch(publishUrl, {
-        method: "POST",
-        body: JSON.stringify(state.prasnPatra),
-      })
-        .then((response) => response.json())
+      axios.post(publishUrl, state.prasnPatra)
         .then((data) => {
           addToast("publish", {
             appearance: 'success',
             autoDismiss: true,
-          }); 
-          prasnPatra.published=true; 
-          dispatch({ nav: nav, prasnPatra: prasnPatra })}
-        );
+          });
+          prasnPatra.published = true;
+          dispatch({ nav: nav, prasnPatra: prasnPatra })
+        }
+        )
+        .catch((err) => { alert(JSON.stringify(err)) });;
     }
     if (action.type === "download") {
-      fetch(quizUrl)
-        .then((response) => response.json())
-        .then((data) => dispatch({ nav: nav, prasnPatra: data }));
+      axios.get(quizUrl)
+        .then((data) => dispatch({ nav: nav, prasnPatra: data.data }))
+        .catch((err) => { alert(JSON.stringify(err)) });
     }
   }
 
