@@ -230,13 +230,11 @@ export default function ProfilePage(props) {
       "/profile/" +
       data.userId;
     const headers = { "access-token": sessionStorage.getItem("token") };
-    axios.put(url, {
-      headers: headers,
-      data: data,
-    })
+    axios.put(url, data, headers)
       .then((data) => {
         console.log("Updated: ", data.data);
         loadProfiles();
+        tost('success', 'profile updated', "Success")
       })
       .catch((err) => {
         tost('error', 'profile updated', err.message)

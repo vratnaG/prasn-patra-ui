@@ -6,6 +6,7 @@ import imgUrlResolver from "../../utilities/api";
 import Popup from "reactjs-popup";
 import Share from "../Share";
 import FaconButton from "../FaconButton";
+import CONF from "../../config.json";
 
 function QuizDisplayCard(props) {
   const { t } = useTranslation();
@@ -49,7 +50,7 @@ function QuizDisplayCard(props) {
           modal={true}
           closeOnDocumentClick={true}
         >
-          <Share message={props.data.title} link={"http://192.168.43.66:8080/test/" + props.data.ppId} />
+          <Share message={props.data.title} link={ CONF.uiBaseUrl + "test/" + props.data.ppId} />
         </Popup>
       </div>
     </div>

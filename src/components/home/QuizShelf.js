@@ -60,7 +60,7 @@ function QuizShelf() {
       .get(shelfUrl)
       .then((response) => {
         dispatch({ type: "FETCH_SUCCESS", payload: [...state.data, ...response.data] });
-        response.data.length ? null : setShowMore(false);
+        response.data.length == 10 ? null : setShowMore(false);
       })
       .catch((error) => {
         dispatch({ type: "FETCH_ERROR" });

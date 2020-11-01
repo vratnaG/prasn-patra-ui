@@ -4,5 +4,6 @@
   "imgBaseURL": "http://192.168.43.157:8001/imagestore/",
   "KEYCLOAK_URL": "http://192.168.43.157:8002",
   "KEYCLOAK_REALM": "Prasn-Patra",
-  "KEYCLOAK_CLIENT_ID": "prasn-patra-ui-local"
+  "KEYCLOAK_CLIENT_ID": "prasn-patra-ui-local",
+  "uiBaseUrl": "http://192.168.43.157:8080/"
 }

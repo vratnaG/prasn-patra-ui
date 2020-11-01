@@ -12,7 +12,8 @@ function Share(props) {
             {props.message}
             <br/>
             <a href={link}>{link}</a>
-            <button><i className="fa fa-copy"/></button>
+            <CopyToClipboard text={link}><button ><i className="fa fa-copy"/></button></CopyToClipboard>
+            
         </div>
     )
 }
