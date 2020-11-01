@@ -65,6 +65,7 @@ function Publish(props) {
           <Heading>Publish</Heading>
           <div className="rainbow-p-horizontal_xx-large ">
             <DateTimePicker
+              minDate={new Date()}
               label="Expire"
               onChange={(val) => setPrasnPatra("expire", val)}
               value={new Date(props.prasnPatra.expire)}
@@ -73,6 +74,7 @@ function Publish(props) {
           </div>
           <div className="rainbow-p-horizontal_xx-large ">
             <DateTimePicker
+            minDate={new Date()}
               label="Result"
               onChange={(val) => setPrasnPatra("scheduledResult", val)}
               value={new Date(props.prasnPatra.scheduledResult)}

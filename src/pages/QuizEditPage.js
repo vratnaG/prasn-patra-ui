@@ -81,10 +81,14 @@ function QuizEditPage() {
         body: JSON.stringify(state.prasnPatra),
       })
         .then((response) => response.json())
-        .then((data) => addToast("publish", {
-          appearance: 'success',
-          autoDismiss: true,
-        }));
+        .then((data) => {
+          addToast("publish", {
+            appearance: 'success',
+            autoDismiss: true,
+          }); 
+          prasnPatra.published=true; 
+          dispatch({ nav: nav, prasnPatra: prasnPatra })}
+        );
     }
     if (action.type === "download") {
       fetch(quizUrl)
@@ -94,7 +98,7 @@ function QuizEditPage() {
   }
 
   function deleteSection(sectionId) {
-    var del = confirm("Are you sure want to delete section " + sectionId)
+    var del = confirm("Are you sure want to delete section " + (sectionId + 1))
     if (!del) return;
     dispatch({
       nav: { page: "quiz", sectionId: "NA", questionId: "NA" },
@@ -103,7 +107,7 @@ function QuizEditPage() {
   }
 
   function deleteQuestion(index) {
-    var del = confirm("Are you sure want to delete question " + index)
+    var del = confirm("Are you sure want to delete question " + (index + 1))
     if (!del) return;
 
     const prasnPatra = qcDeleteQuestion(
@@ -184,11 +188,6 @@ function QuizEditPage() {
           disabled={state.prasnPatra.published}
         />
       )}
-
-      {/* <div className="vspace-1" />
-      <button className="btn-round-1" onClick={() => syncQuiz({type: "upload"}, state.prasnPatra.id)}>
-        {state.prasnPatra.published ? "Publish" : "Save as draft"}
-      </button> */}
     </div>
   );
 }

@@ -49,7 +49,12 @@ function QuizDetailPage(props) {
           <img className="logo-wh100" src={imgUrlResolver(state.data.logo)}/>
           <div>{state.data.title}</div>
           <div>{state.data.subTitle}</div> 
-          <div>{state.data.expire}</div>      
+          <div>{state.data.expire}</div> 
+          <div className="vspace-1 nav">
+          <button className="btn-round-1">Add for Later</button>    
+
+          <button className="btn-round-1">Take Test Now</button>  
+          </div>  
         </div>
       }
     </div>

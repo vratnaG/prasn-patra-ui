@@ -26,6 +26,7 @@ import QuizKeyPage from "../pages/QuizKeyRequired";
 import { ToastProvider } from "react-toast-notifications";
 import FeedbackPage from "../pages/FeedbackPage";
 import StatsPage from "../pages/StatsPage";
+import PrasnPatraOverView from "../pages/PrasnPatraOverView";
 
 export const UserContext = React.createContext();
 
@@ -177,7 +178,15 @@ function AppRouter() {
                   </ProfileWrap>
                 )}
               />
-
+              <PrivateRoute
+                exact
+                path="/overview/:ppId"
+                component={() => (
+                  <ProfileWrap>
+                    <PrasnPatraOverView/>
+                  </ProfileWrap>
+                )}
+              />
               <PrivateRoute
                 exact
                 path="/key/:quizId"

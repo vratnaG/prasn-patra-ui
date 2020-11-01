@@ -130,6 +130,10 @@ function ExamRunner(props) {
   }
   function onNext() {
     if (nav.page == _sectionView) {
+      if(prasnPatra.sections[nav.sectionId].questions.length == 0 ){
+        alert("No Question In this section")
+        return
+      }
       setNav({ page: _questionView, sectionId: nav.sectionId, questionId: 0 });
       return;
     }
@@ -159,6 +163,10 @@ function ExamRunner(props) {
 
   function onPrev() {
     if (nav.page == _sectionView && nav.sectionId - 1 >= 0) {
+      if(prasnPatra.sections[nav.sectionId-1].questions.length == 0 ){
+        alert("No Question In this section")
+        return
+      }
       let sectionId = nav.sectionId - 1;
       let questionId =
         prasnPatra.sections[nav.sectionId - 1].questions.length - 1;
@@ -197,9 +205,9 @@ function ExamRunner(props) {
   return (
         <div>
           {started == false && (
-            <QtInstruction data={prasnPatra.instructions} start={setStarted} />
+            <QtInstruction data={prasnPatra.instructions} start={()=>{prasnPatra.sections.length? setStarted(true) : alert("No data available")}} />
           )}
-          {started && nav.page === _sectionView && (
+          {started && nav.page === _sectionView && prasnPatra.sections.length && (
             <QtSection
               id={nav.sectionId}
               data={prasnPatra.sections[nav.sectionId]}

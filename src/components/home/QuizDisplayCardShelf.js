@@ -50,7 +50,7 @@ function QuizDisplayCard(props) {
           modal={true}
           closeOnDocumentClick={true}
         >
-          <Share message={props.data.title} link={ CONF.uiBaseUrl + "test/" + props.data.ppId} />
+          <Share message={props.data.title} link={ CONF.uiBaseUrl + "overview/" + props.data.ppId} />
         </Popup>
       </div>
     </div>
