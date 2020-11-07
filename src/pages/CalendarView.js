@@ -62,6 +62,7 @@ export default function CalendarView(props) {
 
 
     const today = new Date();
+    const [yearList, setYearList] = useState([]);
     const [date, setDate] = useState(today);
     const [day, setDay] = useState(date.getDate());
     const [month, setMonth] = useState(date.getMonth());
@@ -69,6 +70,9 @@ export default function CalendarView(props) {
     const [startDay, setStartDay] = useState(getStartDayOfMonth(date));
 
     useEffect(() => {
+        var _yearList = [];
+        for(let y = 2020; y <= date.getFullYear(); y++) _yearList.push(y)
+        setYearList(_yearList)
         console.log(props)
         setDay(date.getDate());
         setMonth(date.getMonth());
@@ -85,22 +89,30 @@ export default function CalendarView(props) {
         return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
     }
 
+    function nextMonth(){
+        props.Datevalue(year, month + 1)
+        setDate(new Date(year, month + 1, day))
+    }
+    function prevMonth(){
+        props.Datevalue(year, month - 1)
+        setDate(new Date(year, month - 1, day))
+    }
+
     const days = isLeapYear(date.getFullYear()) ? DAYS_LEAP : DAYS;
     return (
         <Frame>
             <Header>
-                <button className="btn-circle-1" onClick={() => { props.Datevalue(year, month - 1), setDate(new Date(year, month - 1, day)) }}><i className="fa fa-chevron-left" /></button>
+                <button className="btn-circle-1" onClick={()=>prevMonth()}
+                    disabled={year == 2020 && month==7}
+                ><i className="fa fa-chevron-left" /></button>
                 <div>
                     {MONTHS[month]}
                 </div>
-                <button className="btn-circle-1" onClick={() => { props.Datevalue(year, month + 1), setDate(new Date(year, month + 1, day)) }}><i className="fa fa-chevron-right" /></button>
-                <select onChange={(e) => { props.Datevalue(e.target.value, month), setDate(new Date(e.target.value, month, day)) }} defaultValue={2020}>
-                    <option value={2020}>2020</option>
-                    <option value={2021}>2021</option>
-                    <option value={2022} >2022</option>
-                    <option value={2023} >2023</option>
-                    <option value={2024} >2024</option>
-                    <option value={2025} >2025</option>
+                <button className="btn-circle-1" onClick={() =>nextMonth()}
+                    disabled={year == today.getFullYear() && month==today.getMonth()}
+                ><i className="fa fa-chevron-right" /></button>
+                <select onChange={(e) => { props.Datevalue(e.target.value, month), setDate(new Date(e.target.value, month, day)) }} defaultValue={year}>
+                    {yearList.map((y)=> <option value={y}>{y}</option>) }
                 </select>
             </Header>
             <Body>

@@ -41,7 +41,7 @@ function QuizCreatePage() {
     const bankUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra/"
     axios.post(bankUrl, prasnPatra)
       .then((data) => {
-        console.log("quiz created: ", data).data;
+        console.log("quiz created: ", data);
         //init_instr(data.id);
         history.push("/edit/" + data.data.id);
       }).catch(

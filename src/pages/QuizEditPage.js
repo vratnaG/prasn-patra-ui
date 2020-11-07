@@ -66,7 +66,7 @@ function QuizEditPage() {
     const tagUrl = baseUrl + "/quizbank/" + id + "/tags"
 
     if (action.type == "upload") {
-      Axios.put(quizUrl, state.prasnPatra)
+      axios.put(quizUrl, state.prasnPatra)
         .then((data) => addToast("synced", {
           appearance: 'success',
           autoDismiss: true,

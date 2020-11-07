@@ -19,6 +19,7 @@ function QtSection(props) {
             next={props.next}
             navigate={props.navigate}
             slide={props.slide}
+            setExplorerView={props.setExplorerView}
           />
         </div>
         <div className="right-content-ques-panel">

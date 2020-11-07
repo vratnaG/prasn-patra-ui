@@ -1,5 +1,6 @@
 import React from 'react'
 import {CopyToClipboard} from 'react-copy-to-clipboard';
+import FaconButton from './FaconButton';
 
 const style = {
     height: "200px",

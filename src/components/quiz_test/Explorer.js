@@ -43,15 +43,13 @@ function Explorer(props) {
         Explorer{" "}
         <button
           className="btn-circle-1 float-right"
-          onClick={() =>
-            props.navigate(
-              _questionView,
-              props.nav.sectionId,
-              props.nav.questionId
-            )
+          onClick={() =>{
+            console.log("closeing explorer")
+            props.setExplorerView(false)
+          }
           }
         >
-          X
+          <i className="fa fa-chevron-down" />
         </button>
       </div>
       <ExploreView data={props.data} navigate={props.navigate} response={props.response}/>

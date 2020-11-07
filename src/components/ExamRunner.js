@@ -31,6 +31,7 @@ function ExamRunner(props) {
   const [slide, setSlide] = useState("start");
   const [nav, setNav] = useState(initNav);
   const [timeOut, setTimeOut] = useState(false)
+  const [explorerView, setExplorerView] = useState(false);
   // var countDownTime = 0;
   var _intervalId;
 
@@ -207,7 +208,7 @@ function ExamRunner(props) {
           {started == false && (
             <QtInstruction data={prasnPatra.instructions} start={()=>{prasnPatra.sections.length? setStarted(true) : alert("No data available")}} />
           )}
-          {started && nav.page === _sectionView && prasnPatra.sections.length && (
+          {started && !explorerView && nav.page === _sectionView && prasnPatra.sections.length && (
             <QtSection
               id={nav.sectionId}
               data={prasnPatra.sections[nav.sectionId]}
@@ -217,10 +218,11 @@ function ExamRunner(props) {
               submitQuiz={submitQuiz}
               timer={timer}
               explorerdata={prasnPatra.sections}
+              setExplorerView={setExplorerView}
               slide={slide}
             />
           )}
-          {started && nav.page === _questionView && (
+          {started && !explorerView && nav.page === _questionView && (
             <div>
               <QtQuestion
                 data={
@@ -234,17 +236,19 @@ function ExamRunner(props) {
                 submitQuiz={submitQuiz}
                 timer={timer}
                 explorerdata={prasnPatra.sections}
+                setExplorerView={setExplorerView}
                 slide={slide}
               />
             </div>
           )}
       
-      {started && nav.page === _explorerView && (
+      {started && explorerView && (
         <Explorer
           data={prasnPatra.sections}
           nav={nav}
           navigate={onNavigate}
           response={ppResponse}
+          setExplorerView={setExplorerView}
         />
       )}
     </div>

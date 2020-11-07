@@ -41,6 +41,7 @@ function QtQuestion(props) {
         next={props.next}
         navigate={props.navigate}
         slide={props.slide}
+        setExplorerView={props.setExplorerView}
       />
     </div>
   );

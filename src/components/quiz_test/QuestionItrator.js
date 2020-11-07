@@ -14,7 +14,7 @@ function QuestionItrator(props) {
         </button>
         <button
           className="btn-circle-1"
-          onClick={() => props.navigate(_explorerView, 0, 0)}
+          onClick={() => props.setExplorerView(true)}
         >
           <i className="fa fa-chevron-up" />
         </button>
