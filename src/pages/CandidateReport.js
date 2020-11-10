@@ -5,6 +5,7 @@ import Report from "../components/reports/Report";
 import Loading from "../components/Loading";
 import { UserContext } from "../routes";
 import { Language } from "./LanguagePage";
+import imgUrlResolver from "../utilities/api";
 
 function CandidateReport(props) {
   const userProfile = useContext(UserContext)
@@ -16,7 +17,7 @@ function CandidateReport(props) {
   const history = useHistory();
   useEffect(() => {
     const evalUrl = CONF.baseUrl + "user/" + props.candidateId + "/quizbank/" + ppId + "/evaluate"
-    const quizUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra/" + ppId +"/"
+    const quizUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra/" + ppId + "/"
     fetch(evalUrl)
       .then((response) => response.json())
       .then((data) => {
@@ -43,6 +44,7 @@ function CandidateReport(props) {
   function nextReport() {
     const cursor = reportCursor - 1;
     if (cursor >= 0) setReportCursor(cursor);
+    
   }
 
   return (
@@ -51,11 +53,24 @@ function CandidateReport(props) {
         <button
           onClick={() => props.close()}
         >
-          <i className="fa fa-close" />
+          <i className="fa fa-arrow-left" />
         </button>
+        <label>Report Card</label>
       </div>
-      <h3>Report Card</h3>
-
+      <div className="flex-row-1">
+        <div className="logo-container">
+          <img
+            className="logo-wh100"
+            src={imgUrlResolver(props.candidateInfo.userAvatarUrl)} />
+        </div>
+        <div className="li-content-1">
+          <div className="title">
+            {props.candidateInfo.userName}
+          </div>
+          <div className="subtitle">
+            {props.candidateInfo.id}
+          </div>
+        </div></div>
       <div className="content-container">
         <div className="left-content"></div>
         <div className="main-content">
@@ -63,12 +78,12 @@ function CandidateReport(props) {
           {prasnPatra && result && (
             <div >
               <div className="flex-space-around">
-               <button className="t4-1" onClick={() => nextReport()}>
+                <button className="t4-1" onClick={() => nextReport()}>
                   <i className="fa fa-caret-left" />
                 </button>
                 <div className="btn-circle-1">{reportCursor + 1}</div>
                 {/* {new Date(result[reportCursor].datetime).toString()} */}
-          
+
                 <button className="t4-1" onClick={() => prevReport()}>
                   <i className="fa fa-caret-right" />
                 </button>

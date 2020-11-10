@@ -49,16 +49,7 @@ function QuizDisplayCardBank(props) {
           onClick={() => history.push("/edit/" + props.data.id)}
           facon={props.data.published? "fa fa-eye": "fa fa-pencil"}
         />
-        {/* <button onClick={delFromQuizBank}><i className="fa fa-trash" aria-hidden="true" /></button>
-        <button onClick={cloneQuiz}><i className="fa fa-clone" aria-hidden="true" /></button>
-        <button onClick={() => { history.push('/stats/' + props.data.id) }} disabled={!props.data.published}>
-          <span className="fa-stack">
-            <i className="fa fa-line-chart" aria-hidden="true" />
-            {!props.data.published && <i className="fa fa-ban fa-stack-2x text-error" aria-hidden="true" />}
-          </span>
-        </button>
-        <button onClick={() => history.push("/edit/" + props.data.id)}>{props.data.published ? <i className="fa fa-eye" aria-hidden="true" /> : <i className="fa fa-pencil" aria-hidden="true" />}</button> */}
-      </div>
+        </div>
     </div>
   );
 }

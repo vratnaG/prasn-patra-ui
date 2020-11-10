@@ -82,7 +82,7 @@ function QuizTestPage() {
       prasnPatra.id +
       "/evaluate";
 
-    axios.post(evalUrlbody)
+    axios.post(evalUrl, body)
       .then((data) => {
         console.log(data.data)
         history.push("/result/" + prasnPatra.id);

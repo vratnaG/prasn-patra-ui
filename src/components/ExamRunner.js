@@ -201,6 +201,7 @@ function ExamRunner(props) {
       sectionId: sectionId,
       questionId: questionId,
     });
+    setExplorerView(false);
   }
 
   return (

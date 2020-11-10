@@ -5,10 +5,12 @@ import { useHistory } from "react-router";
 import { UserContext } from '../../routes';
 import Popup from "reactjs-popup";
 import { useToasts } from "react-toast-notifications";
+import { useTranslation } from "react-i18next";
 function SearchDisplayCard(props) {
   const userProfile = useContext(UserContext)
   var keyvalue = null;
   const { addToast } = useToasts();
+  const {t} = useTranslation();
 
   function tost(appearance, title, message) {
     // setProtected(true);
@@ -81,9 +83,9 @@ function SearchDisplayCard(props) {
           <div className="t4-3">{props.data.subTitle}</div>
           <div className="quiz-lang">{props.data.language}</div>
           <div className="flex-space-around">
-              {!props.data.protected ? <button className="btn-round-1" onClick={addToQuizshelf}>Add</button> : <Popup
+              {!props.data.protected ? <button className="btn-round-1" onClick={addToQuizshelf}>{t("add")} </button> : <Popup
                 modal={true}
-                trigger={<button className="btn-round-1" >Add <i className="fa fa-lock" /></button>}
+                trigger={<button className="btn-round-1" >{t("add")} <i className="fa fa-lock" /></button>}
                 closeOnDocumentClick={true}
               >
                 {close => <div className="flex-col-1">

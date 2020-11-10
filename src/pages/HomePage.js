@@ -10,6 +10,8 @@ import { useContext } from "react";
 import SummaryCard from "../components/home/SummaryCard";
 import { Language } from "./LanguagePage";
 import { setQueryStringValue } from "../utilities/queryString";
+import { Modal } from "bootstrap";
+import Heading from "../components/Heading";
 // import { Tabs, Tab } from "react-bootstrap";
 
 
@@ -73,7 +75,7 @@ export default () => {
         </div>
         <div className="right-content"></div>
       </div>
-      <div className="footer-1 center-v-1">
+      <div className=" center-v-1">
         <Language />
       </div>
     </div>

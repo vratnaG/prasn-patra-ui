@@ -4,12 +4,13 @@ import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
 import { useTranslation } from "react-i18next";
 import Heading from "../components/Heading";
 import imgUrlResolver from "../utilities/api";
+import PopupModal from "../components/PopupModal";
 
 function IntroPage() {
   const history = useHistory();
   const { t } = useTranslation();
   return (
-    <div>
+    <div>      
       <div className="nav">
         <button>
           <img width="30px" height="30px" src="/favicon.svg" />

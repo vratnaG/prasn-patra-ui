@@ -32,7 +32,9 @@ function StatsPage() {
     const [startdate, setstartDate] = useState(new Date(curr_year, curr_month, '01').toISOString())
     const [enddate, setendDate] = useState(new Date(curr_year, curr_month + 1, '01').toISOString())
     const { addToast } = useToasts();
-    const [quizdetail, setQuizDetail] = useState(null)
+    const [prasnPatra, setQuizDetail] = useState(null)
+    const _startYear = 2020
+    const _startMonth = 11
 
     function tost(appearance, title, message) {
         // setProtected(true);
@@ -60,7 +62,7 @@ function StatsPage() {
         axios.get(url)
             .then((res) => {
                 setQuizDetail(res.data)
-                console.log('quiz-detail', quizdetail)
+                console.log('quiz-detail', prasnPatra)
             })
             .catch((err) => {
                 alert(JSON.stringify(err))
@@ -95,13 +97,27 @@ function StatsPage() {
                     <i className="fa fa-chevron-left" />
                 </button>
             </div>
-            {quizdetail && <div>
-                <Heading>Quiz</Heading>
-                <div>Title:{quizdetail.title}</div>
-                <div>Subtitle:{quizdetail.subTitle}</div>
-                <div>Language:{quizdetail.language}</div>
-                <div ><img className="square-round-1" src={imgUrlResolver(quizdetail.logo)} /></div>
+            {prasnPatra && <div className="vspace-0">
+
+                <div className="flex-row-1">
+                    <div className="logo-container">
+                        <img
+                            className="logo-wh100"
+                            src={imgUrlResolver(prasnPatra.logo)}
+                        />
+                    </div>
+                    <div className="li-content-1">
+                        <div className="title">
+                            {prasnPatra.title}
+                        </div>
+                        <div className="subtitle">
+                            {prasnPatra.subTitle}
+                        </div>
+                        <div>{prasnPatra.language}</div>
+                    </div>
+                </div>
             </div>}
+
             <Heading>Stats</Heading>
             {/* {view==_loadingView && <Loading/>} */}
             {view == _calenderView && <CalendarView data={count} ppId={ppId} onSelectDate={selectedDate} Datevalue={Datevalue} />}
@@ -113,6 +129,7 @@ function StatsPage() {
                 />}
             {view == _reportView && candidate &&
                 <CandidateReport candidateId={candidate.userId}
+                    candidateInfo={candidate}
                     close={() => setView(_candidateView)}
                 />}
 

@@ -29,7 +29,6 @@ function Publish(props) {
 
     props.syncQuiz({ type: "upload" }, props.prasnPatra.id);
     props.syncQuiz({ type: "publish" }, props.prasnPatra.id);
-    setPrasnPatra("published", !props.prasnPatra.published);
   }
   return (
     <div>
@@ -74,7 +73,7 @@ function Publish(props) {
           </div>
           <div className="rainbow-p-horizontal_xx-large ">
             <DateTimePicker
-            minDate={new Date()}
+              minDate={new Date()}
               label="Result"
               onChange={(val) => setPrasnPatra("scheduledResult", val)}
               value={new Date(props.prasnPatra.scheduledResult)}
