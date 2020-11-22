@@ -1,4 +1,7 @@
 import CONF from '../config.json'
+export function DateUTC(date){
+  return new Date(date+"Z")
+}
 export const apiReducer = (state, action) => {
     switch (action.type) {
       case "FETCH_SUCCESS":

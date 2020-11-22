@@ -26,19 +26,20 @@ function Profiles(props) {
               <div className="padding-1">
                 <div className="container">
                   <img className="avatar-1" src={imgUrlResolver(item.avatarUrl)} alt="Snow" />
-                  <div className="holder center-h-1">
+                  <div className="holder nav">
+                  <button
+                      className="btn-circle-1 "
+                      onClick={() => props.deleteProfile(item.userId)}
+                    >
+                      <i className="fa fa-trash" />
+                    </button>
                     <button
                       className="btn-circle-1 "
                       onClick={() => props.editProfile(item)}
                     >
                       <i className="fa fa-pencil" />
                     </button>
-                    <button
-                      className="btn-circle-1 "
-                      onClick={() => props.deleteProfile(item.userId)}
-                    >
-                      <i className="fa fa-trash" />
-                    </button>
+                    
                   </div>
                 </div>
                 <div className="center-h-1">{item.name}</div>

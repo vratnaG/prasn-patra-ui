@@ -7,9 +7,16 @@ import "../styles/quizlist.css";
 
 function CandidateList(props) {
     const [detail, setDetail] = useState(null)
-    console.log(CONF)
+    
     useEffect(() => {
-        const url = `${CONF.baseUrl}user/${props.userId}/prasn-patra/${props.ppId}/candidate-list/?`
+        const start_date = props.date
+        const end_date = new Date(start_date)
+        end_date.setDate(end_date.getDate() + 1)
+            console.log(CONF)
+    console.log('can-list:', start_date)
+    console.log('can-list:',  end_date)
+        const url = `${CONF.baseUrl}user/${props.userId}/prasn-patra/${props.ppId}/candidate-list/?limit=20&start_time=${start_date.toISOString()}&end_time=${end_date.toISOString()}`        
+        console.log(url);
         axios.get(url)
             .then((res) => {
                 setDetail(res.data)

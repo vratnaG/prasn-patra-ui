@@ -74,6 +74,12 @@ function QuizTestPage() {
 
   function submitQuiz(body) {
     console.log("submitting...", body)
+    const payload = {
+      startedAt: new Date().toISOString(),
+      response: body,
+      sessionId: prasnPatra.sessionId
+    }
+
     const evalUrl =
       CONF.baseUrl +
       "user/" +
@@ -82,7 +88,7 @@ function QuizTestPage() {
       prasnPatra.id +
       "/evaluate";
 
-    axios.post(evalUrl, body)
+    axios.post(evalUrl, payload)
       .then((data) => {
         console.log(data.data)
         history.push("/result/" + prasnPatra.id);

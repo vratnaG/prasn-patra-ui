@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
+import { DateUTC } from "../../utilities/api";
 import Heading from "../Heading";
 import AnsDesc from "./AnsDesc";
 
@@ -62,7 +63,7 @@ function ScoreCard(props) {
               </div>
               <div className="nav t4-2">
                 <label>Time </label>
-                <label>{(new Date(props.report.finishedAt)).toLocaleDateString()}{" "}{(new Date(props.report.finishedAt)).toLocaleTimeString()}</label>
+                <label>{DateUTC(props.report.finishedAt).toLocaleDateString()}{" "}{DateUTC(props.report.finishedAt).toLocaleTimeString()}</label>
               </div>
             </div>
           </div>

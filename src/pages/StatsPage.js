@@ -24,7 +24,6 @@ function StatsPage() {
     const history = useHistory();
     const [view, setView] = useState(_loadingView)
     const [date, setDate] = useState(new Date().toISOString())
-    const [day, setDay] = useState(null)
     const [candidate, setCandidate] = useState(null)
     const curr_date = new Date()
     const curr_month = curr_date.getMonth()
@@ -84,8 +83,7 @@ function StatsPage() {
             })
     }, [enddate])
 
-    function selectedDate(date, curr_day) {
-        setDay(curr_day);
+    function selectedDate(date) {
         setDate(date);
         setView(_candidateView)
     }
@@ -120,10 +118,14 @@ function StatsPage() {
 
             <Heading>Stats</Heading>
             {/* {view==_loadingView && <Loading/>} */}
-            {view == _calenderView && <CalendarView data={count} ppId={ppId} onSelectDate={selectedDate} Datevalue={Datevalue} />}
+            {view == _calenderView && 
+            <CalendarView data={count}
+                ppId={ppId}
+                protected={prasnPatra.protected?true:false }
+                onSelectDate={selectedDate} Datevalue={Datevalue} />}
             {view == _candidateView &&
                 <CandidateList userId={userProfile.profile.profile.userId}
-                    ppId={ppId} date={date} day={day} close={() => setView(_calenderView)}
+                    ppId={ppId} date={date} close={() => setView(_calenderView)}
                     error={(msg) => { setView(_calenderView), tost("error", "Not Available", msg) }}
                     report={(candidateProfile) => { setCandidate(candidateProfile); setView(_reportView) }}
                 />}

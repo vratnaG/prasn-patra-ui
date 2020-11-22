@@ -71,7 +71,7 @@ export default function CalendarView(props) {
 
     useEffect(() => {
         var _yearList = [];
-        for(let y = 2020; y <= date.getFullYear(); y++) _yearList.push(y)
+        for (let y = 2020; y <= date.getFullYear(); y++) _yearList.push(y)
         setYearList(_yearList)
         console.log(props)
         setDay(date.getDate());
@@ -89,11 +89,11 @@ export default function CalendarView(props) {
         return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
     }
 
-    function nextMonth(){
+    function nextMonth() {
         props.Datevalue(year, month + 1)
         setDate(new Date(year, month + 1, day))
     }
-    function prevMonth(){
+    function prevMonth() {
         props.Datevalue(year, month - 1)
         setDate(new Date(year, month - 1, day))
     }
@@ -102,17 +102,17 @@ export default function CalendarView(props) {
     return (
         <Frame>
             <Header>
-                <button className="btn-circle-1" onClick={()=>prevMonth()}
-                    disabled={year == 2020 && month==7}
+                <button className="btn-circle-1" onClick={() => prevMonth()}
+                    disabled={year == 2020 && month == 7}
                 ><i className="fa fa-chevron-left" /></button>
                 <div>
                     {MONTHS[month]}
                 </div>
-                <button className="btn-circle-1" onClick={() =>nextMonth()}
-                    disabled={year == today.getFullYear() && month==today.getMonth()}
+                <button className="btn-circle-1" onClick={() => nextMonth()}
+                    disabled={year == today.getFullYear() && month == today.getMonth()}
                 ><i className="fa fa-chevron-right" /></button>
                 <select onChange={(e) => { props.Datevalue(e.target.value, month), setDate(new Date(e.target.value, month, day)) }} defaultValue={year}>
-                    {yearList.map((y)=> <option value={y}>{y}</option>) }
+                    {yearList.map((y) => <option value={y}>{y}</option>)}
                 </select>
             </Header>
             <Body>
@@ -132,7 +132,7 @@ export default function CalendarView(props) {
                                 isSelected={d === day}
                                 onClick={() => setDate(new Date(year, month, d))}
                             >   {d > 0 ? <div>{d}</div> : ''}
-                                {props.data.map((value) => value.dateDMY == `${d < 10 ? `0${d}` : d}-${month + 1}-${year}` ? <div className="cal-stat-count" onClick={() => props.onSelectDate(date, d < 10 ? `0${d}` : d)}>{value.count}</div> : null)}
+                                {props.data.map((value) => value.dateDMY == `${d < 10 ? `0${d}` : d}-${month + 1}-${year}` ? <div className="cal-stat-count" onClick={() => { props.onSelectDate(new Date(year, month, d)) }}><div className="h-center-1">{props.protected? <i className="fa fa-eye" />: null}<label>{value.count}</label></div></div> : null)}
                             </Day>
                         );
                     })}

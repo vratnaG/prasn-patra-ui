@@ -4,7 +4,11 @@ import Tags from "./Tags";
 // import DateTimePicker from "react-datetime-picker";
 import DateTimePicker from "@bit/nexxtway.react-rainbow.date-time-picker";
 import Heading from "../Heading";
+import { DateUTC } from "../../utilities/api";
 function Publish(props) {
+  console.log("Result", props.prasnPatra.scheduledResult)
+  console.log("Result", new Date(props.prasnPatra.scheduledResult))
+
   function setPrasnPatra(attr, value) {
     let prasnPatra = { ...props.prasnPatra };
     prasnPatra[attr] = value;
@@ -67,7 +71,7 @@ function Publish(props) {
               minDate={new Date()}
               label="Expire"
               onChange={(val) => setPrasnPatra("expire", val)}
-              value={new Date(props.prasnPatra.expire)}
+              value={DateUTC(props.prasnPatra.expire)}
               disabled={props.disabled?true:false}
             />
           </div>
@@ -76,7 +80,7 @@ function Publish(props) {
               minDate={new Date()}
               label="Result"
               onChange={(val) => setPrasnPatra("scheduledResult", val)}
-              value={new Date(props.prasnPatra.scheduledResult)}
+              value={DateUTC(props.prasnPatra.scheduledResult)}
               disabled={props.disabled ? true : false}
             />
           </div>

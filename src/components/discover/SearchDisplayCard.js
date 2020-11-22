@@ -6,6 +6,7 @@ import { UserContext } from '../../routes';
 import Popup from "reactjs-popup";
 import { useToasts } from "react-toast-notifications";
 import { useTranslation } from "react-i18next";
+import imgUrlResolver from "../../utilities/api";
 function SearchDisplayCard(props) {
   const userProfile = useContext(UserContext)
   var keyvalue = null;
@@ -76,7 +77,7 @@ function SearchDisplayCard(props) {
     <div>
       <div className="li-body-1 quiz-display-card" id={props.data.id}>
         <div className="center-v-1">
-          <img className="square-round-1" src={props.data.logo} alt="" />
+          <img className="square-round-1" src={imgUrlResolver(props.data.logo)} alt="" />
         </div>
         <div className="li-content-1">
           <div className="t4-2">{props.data.title}</div>
