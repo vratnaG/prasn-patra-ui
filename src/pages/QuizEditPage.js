@@ -23,7 +23,7 @@ const initialState = {
     language: "English",
     logo: "http://picsum.photos/150",
     title: "",
-    subTitle: "",
+    category: "",
     sections: [],
     published: false,
     expire: new Date().toISOString(),
@@ -43,7 +43,13 @@ const reducer = (state, action) => {
 };
 
 function QuizEditPage() {
-  const userProfile = useContext(UserContext);
+  // const userProfile = useContext(UserContext);
+  const userProfile = {
+    userId: "5f4f81e2f7bb967caa4c6a46",
+    sourceUserId: "guest",
+    name: "Anand",
+    avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  };
   const [state, dispatch] = useReducer(reducer, initialState);
   let { quizId } = useParams();
   const { addToast } = useToasts();
@@ -60,7 +66,7 @@ function QuizEditPage() {
 
   function syncQuiz(action, id, nav = state.nav) {
     console.log("syncing.....");
-    const baseUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId
+    const baseUrl = CONF.baseUrl + "user/" + userProfile.userId
     const quizUrl = baseUrl + "/prasn-patra/" + id
     const publishUrl = baseUrl + "/prasn-patra/" + id + "/publish/"
     const tagUrl = baseUrl + "/quizbank/" + id + "/tags"

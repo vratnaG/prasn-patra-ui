@@ -8,7 +8,14 @@ import { Language } from "./LanguagePage";
 import axios from "axios";
 
 function QuizReportPage() {
-  const userProfile = useContext(UserContext)
+  // const userProfile = useContext(UserContext)
+  const userProfile = {
+    userId: "5f4f81e2f7bb967caa4c6a46",
+    sourceUserId: "guest",
+    name: "Anand",
+    avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  };
+
   const [result, setResult] = useState(null);
   const [prasnPatra, setPrasnPatra] = useState(null);
   const [reportCursor, setReportCursor] = useState(0);
@@ -16,8 +23,9 @@ function QuizReportPage() {
   let { quizId } = useParams();
   const history = useHistory();
   useEffect(() => {
-    const evalUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/quizbank/" + quizId + "/evaluate"
-    const quizUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/" + quizId + "/answers/"
+    const evalUrl = CONF.baseUrl + "user/" + userProfile.userId + "/quizbank/" + quizId + "/evaluate"
+    const quizUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra-shelf/" + quizId +"/answers/"
+
     axios.get(evalUrl)
       .then((data) => {
         setResult(data.data);
@@ -26,7 +34,6 @@ function QuizReportPage() {
       .catch((err) => {
         alert(JSON.stringify(err))
       });
-
     axios.get(quizUrl)
       .then((data) => {
         setPrasnPatra(data.data);
@@ -51,7 +58,7 @@ function QuizReportPage() {
   }
 
   return (
-    <div className="page-container">
+    <div id="view">
       <div className="header-1 nav">
         <button
           onClick={() => history.push("/")}

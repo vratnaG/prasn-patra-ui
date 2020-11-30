@@ -24,7 +24,7 @@ function QuizDisplayCardBank(props) {
         </div>
         <div className="li-content-1">
           <div className="title">{props.data.title}</div>
-          <div className="subtitle">{props.data.subTitle}</div>
+          <div className="category">{props.data.category}</div>
           <div className="space-btw"><div className="quiz-lang">{props.data.language}</div> <i className={props.data.published ? "fa fa-check-circle" : "fa fa-braille"} aria-hidden="true" /> </div>
         </div>
       </div>
@@ -38,11 +38,13 @@ function QuizDisplayCardBank(props) {
           title={t("clone")}
           onClick={cloneQuiz}
           facon={"fa fa-clone"}
+          
         />
         <FaconButton
           title={t("stats")}
           onClick={() => {props.data.published? history.push('/stats/' + props.data.id): null}}
-          facon={props.data.published? "fa fa-line-chart" : "fa fa-ban"}
+          facon={"fa fa-line-chart"}
+          primary={props.data.published}
         />
         <FaconButton
           title={props.data.published? t("view") : t("edit")}

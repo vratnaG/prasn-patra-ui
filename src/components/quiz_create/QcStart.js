@@ -24,7 +24,7 @@ const titleStyle = {
   // backgroundColor: "mediumSpringGreen"
 };
 
-const subtitleStyle = {
+const categoryStyle = {
   display: "block",
   overflow: "hidden",
   resize: "none",
@@ -185,13 +185,13 @@ function QcStart(props) {
                   disabled={props.disabled?true:false}
                 />
               </div>
-              <div className="subtitle">
+              <div className="category">
                 <TextArea
-                  // style={subtitleStyle}
+                  // style={categoryStyle}
                   type="text"
-                  value={props.prasnPatra.subTitle}
-                  placeholder="Enter subtitle"
-                  updateText={(value) => updateQuiz("subTitle", value)}
+                  value={props.prasnPatra.category}
+                  placeholder="Enter category"
+                  updateText={(value) => updateQuiz("category", value)}
                   disabled={props.disabled?true:false}
                 />
               </div>

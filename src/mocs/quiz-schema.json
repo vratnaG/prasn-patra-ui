@@ -31,8 +31,8 @@
             "default": "",
             "pattern": "^.*$"
           },
-          "subtitle": {
-            "$id": "#root/quiz/subtitle",
+          "category": {
+            "$id": "#root/quiz/category",
             "title": "Subtitle",
             "type": "string",
             "default": "",

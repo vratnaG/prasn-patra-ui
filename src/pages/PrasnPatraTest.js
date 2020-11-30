@@ -8,7 +8,14 @@ import ExamRunner from "../components/ExamRunner";
 import axios from "axios";
 
 function QuizTestPage() {
-  const userProfile = useContext(UserContext);
+  // const userProfile = useContext(UserContext);
+  const userProfile = {
+    userId: "5f4f81e2f7bb967caa4c6a46",
+    sourceUserId: "guest",
+    name: "Anand",
+    avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  };
+
   const history = useHistory();
   const [isBackButtonClicked, setBackButtonPress] = useState(false);
   const [prasnPatra, setPrasnPatra] = useState({ sections: [] });
@@ -27,7 +34,7 @@ function QuizTestPage() {
     const quizUrl =
       CONF.baseUrl +
       "user/" +
-      userProfile.profile.profile.userId +
+      userProfile.userId +
       "/prasn-patra-shelf/" +
       quizId +
       "/";
@@ -72,18 +79,18 @@ function QuizTestPage() {
   };
 
 
-  function submitQuiz(body) {
-    console.log("submitting...", body)
+  function submitQuiz(resp, startTime) {
+    console.log("submitting...", startTime,  resp )
     const payload = {
-      startedAt: new Date().toISOString(),
-      response: body,
+      startedAt: startTime.toISOString(),
+      response: resp,
       sessionId: prasnPatra.sessionId
     }
 
     const evalUrl =
       CONF.baseUrl +
       "user/" +
-      userProfile.profile.profile.userId +
+      userProfile.userId +
       "/quizbank/" +
       prasnPatra.id +
       "/evaluate";

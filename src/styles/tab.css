@@ -21,7 +21,6 @@
   outline: none;
   padding: 5px 20px;
   cursor: pointer;
-  color: rgba(0, 0, 0, 0.4);
   transition: all ease-in-out 0.2s;
   border-bottom: 2px solid transparent;
 }
@@ -32,6 +31,6 @@
 }
 
 .active {
-  border-bottom: 2px solid black;
-  color: black;
+  font-weight: bold;
+  border-bottom: 3px solid var(--main-text-color);
 }

@@ -4,7 +4,7 @@ import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
 import QcNavigator from "../pages/QuizEditPage";
 import QuizCreatePage from "../pages/QuizCreatePage";
 import TabsView from "../pages/HomePage";
-import QuizTestPage from "../pages/QuizTestPage";
+import QuizTestPage from "../pages/PrasnPatraTest";
 import TestResult from "../pages/QuizReportPage";
 import DiscoverPage from "../pages/DiscoverPage";
 import QuizDetailPage from "../components/discover/QuizDetailPage";

@@ -24,6 +24,8 @@ const initNav = {
   questionId: 0,
 }
 function ExamRunner(props) {
+  console.log("exam runner", props.prasnPatra)
+
   const [timer, setTimer] = useState(initTimer);
   const [prasnPatra, setPrasnPatra] = useState(props.prasnPatra);
   const [started, setStarted] = useState(false);
@@ -34,7 +36,7 @@ function ExamRunner(props) {
   const [explorerView, setExplorerView] = useState(false);
   // var countDownTime = 0;
   var _intervalId;
-
+  let _startedAt = new Date();
 
   function disableNavDir() {
     let nSection = prasnPatra.sections.length;
@@ -63,7 +65,7 @@ function ExamRunner(props) {
  
   useEffect(() => {
     if (!started || !prasnPatra.maxTimeSec) return;
-
+    _startedAt = new Date();
     const countDownTime = new Date().getTime() + prasnPatra.maxTimeSec * 1000;
     const intervalId = setInterval(() => startTimer(countDownTime), 1000);
     _intervalId = intervalId;
@@ -120,7 +122,7 @@ function ExamRunner(props) {
   function submitQuiz() {
     const body =  {...ppResponse}
     console.log("submitting...", body)
-    props.submit? props.submit(body):
+    props.submit? props.submit(body, _startedAt):
     alert("submitted")
   }
   function saveResponse(qid, res) {
@@ -203,11 +205,10 @@ function ExamRunner(props) {
     });
     setExplorerView(false);
   }
-
   return (
         <div>
           {started == false && (
-            <QtInstruction data={prasnPatra.instructions} start={()=>{prasnPatra.sections.length? setStarted(true) : alert("No data available")}} />
+            <QtInstruction data={prasnPatra.instructions} logo={prasnPatra.logo} start={()=>{prasnPatra.sections.length? setStarted(true) : alert("No data available")}} />
           )}
           {started && !explorerView && nav.page === _sectionView && prasnPatra.sections.length && (
             <QtSection
@@ -224,7 +225,7 @@ function ExamRunner(props) {
             />
           )}
           {started && !explorerView && nav.page === _questionView && (
-            <div>
+            <div >
               <QtQuestion
                 data={
                   prasnPatra.sections[nav.sectionId].questions[nav.questionId]

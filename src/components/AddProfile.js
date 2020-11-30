@@ -38,32 +38,46 @@ export default function AddProfile(props) {
     props.onCreate(profDetail);
   }
   return (
-    <div>
-      <div className="nav">
-        <button onClick={props.close}>
-          <i className="fa fa-chevron-left" />
-        </button>
-      </div>
-      <Heading>{props.data ? "Update Profile" : "Create Profile"}</Heading>
+    <div id="view">
+      <div id="home_header">
+          <div id="header_tabs">
+          <div className="header_tab">{props.data ? "Update Profile" : "Create Profile"}</div>
+          </div>
+          <div id="header_profile" >
+          <div id="pp-btn-test" onClick={props.close}>
+              Exit
+            </div>
+          </div>
+        </div>
+    <div id="home_tab_panel" className="center-v-1"> 
       <div className="logo-container">
         <img
           className="avatar-1"
           src={imgUrlResolver(profDetail.avatarUrl)}
           alt="Snow"
         />
-        <div className="top-right" onClick={() => setView(_avatarSelect)}>
+        {/* <div className="top-right" onClick={() => setView(_avatarSelect)}>
           {view == _basic && <i className="btn-circle-1 fa fa-pencil" />}
-        </div>
+        </div> */}
       </div>
-      {view == _avatarSelect && (
+      <div className="vspace-0" />
+      <div className="t4-2">
+        <input
+          style={{"text-align": "center"}}
+          placeholder="Enter Name"
+          value={profDetail.name}
+          onChange={(e) => setProfileAttr("name", e.target.value)}
+        />
+      </div>
         <div>
           <div className="vspace-1" />
-          <div className="nav">
-            <div className="subtitle">Choose Profile image</div>
+          {/* <div className="nav">
+            <div className="category">Choose Profile image</div>
             <button className="btn-circle-1" onClick={() => setView(_basic)}>
               X
             </button>
-          </div>
+          </div> */}
+          <div className="category">Choose Your Avatar</div>
           <div className="flex-raster-1">
             {profileSampleImages.map((item) => (
               <div className="padding-1">
@@ -75,14 +89,14 @@ export default function AddProfile(props) {
                     })
                   }
                 >
-                  <img className="avatar-1" src={item} alt="Snow" />
+                  <img className="pp-profile-avatar" src={item} alt="Snow" />
                 </div>
               </div>
             ))}
           </div>
-          <div className="center-v-1 ">
+          {/* <div className="center-v-1 ">
             <div className="vspace-0" />
-            <div className="subtitle">Or</div>
+            <div className="category">Or</div>
             <div className="vspace-0" />
             <Upload
               onSuccess={(data) =>
@@ -91,19 +105,10 @@ export default function AddProfile(props) {
                 })
               }
             />
-          </div>
+          </div> */}
         </div>
-      )}
       <div className="vspace-0" />
-      <div>
-        <input
-          placeholder="Name"
-          value={profDetail.name}
-          onChange={(e) => setProfileAttr("name", e.target.value)}
-        />
-      </div>
-      <div className="vspace-0" />
-      <div>
+      {/* <div>
         <select
           value={profDetail.relation}
           onChange={(e) => setProfileAttr("relation", e.target.value)}
@@ -112,13 +117,12 @@ export default function AddProfile(props) {
           <option value="son">Son</option>
           <option value="daughter">Daughter</option>
         </select>
-      </div>
+      </div> */}
       <div className="vspace-1" />
 
-      <div className="center-h-1">
-        <button className="btn-round-1" onClick={onCreate}>
+        <div id="pp-btn-primary" onClick={onCreate}>
           {props.data ? "Update" : "Create"}
-        </button>
+        </div>
       </div>
     </div>
   );

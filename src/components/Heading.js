@@ -4,7 +4,7 @@ function Heading({ children }) {
   return (
     <div>
       <div className="vspace-1" />
-      <div className="display-label">
+      <div>
         <div className="t4-2">{children}</div>
         {/* <div className="line"></div>{" "} */}
       </div>

@@ -67,7 +67,7 @@ function CandidateReport(props) {
           <div className="title">
             {props.candidateInfo.userName}
           </div>
-          <div className="subtitle">
+          <div className="category">
             {props.candidateInfo.id}
           </div>
         </div></div>

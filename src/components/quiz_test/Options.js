@@ -1,5 +1,6 @@
 import React from "react";
 import Description from "./Description";
+import '../../styles/prasnpatratest.css'
 
 function Options(props) {
 
@@ -29,7 +30,7 @@ function Options(props) {
     }
   }
   return (
-    <div>
+    <div id="pp-options-list">
       {props.questionType == "input-text" && (
         <div>
           <div className="t4-3">Option</div>
@@ -65,7 +66,7 @@ function Options(props) {
               }}
             />
            
-            <div className={"li-content-1 test-option-content "+activeClass(item)}>
+            <div className={"pp-test-option "+activeClass(item)}>
               <Description data={item.optionDescription} />
             </div>
           </div>
@@ -81,7 +82,7 @@ function Options(props) {
               }}
             />
            
-            <div className={"li-content-1 test-option-content "+activeClass(item)}>
+            <div className={"pp-test-option "+activeClass(item)}>
               <Description data={item.optionDescription} />
             </div>
           </div>

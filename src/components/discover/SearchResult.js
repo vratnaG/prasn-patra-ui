@@ -3,14 +3,9 @@ import SearchDisplayCard from "./SearchDisplayCard";
 import "../../styles/quizlist.css";
 
 function SearchResult(props) {
-  return props.data.length ? (
-    <div className="flex-raster-1">
-      {props.data.map((quizCard) => (
-        <div className="quiz-item-len">
+  return props.data.length ? props.data.map((quizCard) => (
           <SearchDisplayCard data={quizCard} showDetails={props.showDetails}/>
-       </div>
-      ))}
-    </div>
+      )
   ) : null;
 }
 

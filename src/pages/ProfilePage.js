@@ -6,18 +6,18 @@ import AddProfile from "../components/AddProfile";
 import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
 import { useToasts } from "react-toast-notifications";
 import imgUrlResolver from "../utilities/api";
-import axios from 'axios';
+import axios from "axios";
 function Profiles(props) {
   const edit = true;
   const view = false;
-
+  const userProfile = {
+    userId: "5f4f81e2f7bb967caa4c6a46",
+    sourceUserId: "guest",
+    name: "Anand",
+    avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  };
   return (
     <div>
-      <div className="vspace-1" />
-      <div className="display-label">
-        <div className="display-t4-1">Profiles</div>
-        <div className="line"></div>{" "}
-      </div>
       <div className="vspace-0" />
       <div className="flex-raster-1 ">
         {props.data.map((item) => (
@@ -25,24 +25,27 @@ function Profiles(props) {
             {props.mode == edit && (
               <div className="padding-1">
                 <div className="container">
-                  <img className="avatar-1" src={imgUrlResolver(item.avatarUrl)} alt="Snow" />
-                  <div className="holder nav">
-                  <button
-                      className="btn-circle-1 "
+                  <img
+                    className="avatar-1"
+                    src={imgUrlResolver(item.avatarUrl)}
+                    alt="Snow"
+                  />
+                  <div id="profile-edit-panel" className="holder">
+                    <div
+                      id="pp-btn-icon-secondary"
                       onClick={() => props.deleteProfile(item.userId)}
                     >
                       <i className="fa fa-trash" />
-                    </button>
-                    <button
-                      className="btn-circle-1 "
+                    </div>
+                    <div
+                      id="pp-btn-icon-secondary"
                       onClick={() => props.editProfile(item)}
                     >
                       <i className="fa fa-pencil" />
-                    </button>
-                    
+                    </div>
                   </div>
+                  <div id="pp-profile-name" className="center-h-1">{item.name}</div>
                 </div>
-                <div className="center-h-1">{item.name}</div>
               </div>
             )}
             {props.mode == view && (
@@ -51,7 +54,7 @@ function Profiles(props) {
                   className="avatar-1"
                   src={imgUrlResolver(item.avatarUrl)}
                 />
-                <div className="center-h-1">{item.name}</div>
+                <div id="pp-profile-name" className="center-h-1">{item.name}</div>
               </div>
             )}
           </div>
@@ -60,7 +63,7 @@ function Profiles(props) {
           <div className="avatar-1 center-v-1 fa-5x">
             <i className="fa fa-plus" />
           </div>
-          <div className="center-h-1">{"Add New"}</div>
+          <div id="pp-profile-name" className="center-h-1">{"Add New"}</div>
         </div>
       </div>
     </div>
@@ -68,7 +71,13 @@ function Profiles(props) {
 }
 
 export default function ProfilePage(props) {
-  const profile = useContext(UserContext);
+  // const profile = useContext(UserContext);
+  const userProfile = {
+    userId: "5f4f81e2f7bb967caa4c6a46",
+    sourceUserId: "guest",
+    name: "Anand",
+    avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  };
   const history = useHistory();
   const [view, setView] = useState(0);
   const [manageProfile, setManageProfile] = useState(false);
@@ -94,11 +103,12 @@ export default function ProfilePage(props) {
     );
   }
   useEffect(() => {
-    console.log("user context", profile);
+    console.log("user context", userProfile);
 
-    const url = CONF.baseUrl + "user/" + profile.profile.username + "/profile";
-    if (profile.profile.username && profile.profile.username != "unknown")
-      axios.get(url)
+    const url = CONF.baseUrl + "user/" + userProfile.sourceUserId + "/profile";
+    if (userProfile.sourceUserId && userProfile.sourceUserId != "unknown")
+      axios
+        .get(url)
         .then((data) => {
           console.log("profile: ", data.data);
           if (data.data.length == 0) {
@@ -119,16 +129,17 @@ export default function ProfilePage(props) {
           setView(1);
         })
         .catch((err) => {
-          tost('error', 'profile page', err.message)
-        })
+          tost("error", "profile page", err.message);
+        });
     return () => {
       console.log("cleanup");
     };
   }, []);
 
   function loadProfiles() {
-    const url = CONF.baseUrl + "user/" + profile.profile.username + "/profile";
-    axios.get(url)
+    const url = CONF.baseUrl + "user/" + userProfile.sourceUserId + "/profile";
+    axios
+      .get(url)
       .then((data) => {
         console.log("profile: ", data.data);
         if (data.data.length == 0) {
@@ -149,28 +160,29 @@ export default function ProfilePage(props) {
         setView(1);
       })
       .catch((err) => {
-        tost('error', 'profile pagec', err.message)
-      })
+        tost("error", "profile pagec", err.message);
+      });
   }
 
   function createNewProfile(data) {
-    const url = CONF.baseUrl + "user/" + profile.profile.username + "/profile";
-    axios.post(url, data)
+    const url = CONF.baseUrl + "user/" + userProfile.sourceUserId + "/profile";
+    axios
+      .post(url, data)
       .then((data) => {
         console.log("Created: ", data.data);
         loadProfiles();
       })
       .catch((err) => {
-        tost('error', 'profile create', err.message)
-      })
+        tost("error", "profile create", err.message);
+      });
   }
 
   function setProfile(value) {
     console.log("setting session storage ");
-    console.log(profile.profile.username, JSON.stringify(value));
-    const username = profile.profile.username;
+    console.log(userProfile.sourceUserId, JSON.stringify(value));
+    const username = userProfile.sourceUserId;
     localStorage.setItem(username, JSON.stringify(value));
-    profile.profileDispatch({ type: "profile", data: value });
+    // profile.profileDispatch({ type: "profile", data: value });
     addToast(
       <div>
         <div className="t4-3">{value.name}</div> profile is set
@@ -184,7 +196,7 @@ export default function ProfilePage(props) {
   }
 
   function logOut() {
-    const username = profile.profile.username;
+    const username = userProfile.sourceUserId;
     console.log("clearing local storage", username);
     localStorage.removeItem(username);
     history.push("/log-out");
@@ -198,13 +210,14 @@ export default function ProfilePage(props) {
   function deleteProfile(id) {
     const confirmed = confirm("are you sure want to delete");
     if (!confirmed) return;
-    console.log("deleting...", id, profile.profile);
+    console.log("deleting...", id, userProfile);
     const url =
-      CONF.baseUrl + "user/" + profile.profile.username + "/profile/" + id;
+      CONF.baseUrl + "user/" + userProfile.sourceUserId + "/profile/" + id;
 
-    axios.delete(url)
+    axios
+      .delete(url)
       .then((data) => {
-        if (profile.profile.profile.userId == id) profile.profileDispatch({ type: "profile", data: undefined });
+        // if (userProfile.userId == id) profile.profileDispatch({ type: "profile", data: undefined });
         loadProfiles();
         addToast(
           <div>
@@ -218,8 +231,8 @@ export default function ProfilePage(props) {
         );
       })
       .catch((err) => {
-        tost('error', 'profile disable', err.message)
-      })
+        tost("error", "profile disable", err.message);
+      });
   }
 
   function updateProfile(data) {
@@ -227,22 +240,23 @@ export default function ProfilePage(props) {
     const url =
       CONF.baseUrl +
       "user/" +
-      profile.profile.username +
+      userProfile.sourceUserId +
       "/profile/" +
       data.userId;
     const headers = { "access-token": sessionStorage.getItem("token") };
-    axios.put(url, data, headers)
+    axios
+      .put(url, data, headers)
       .then((data) => {
         console.log("Updated: ", data.data);
         loadProfiles();
-        tost('success', 'profile updated', "Success")
+        tost("success", "profile updated", "Success");
       })
       .catch((err) => {
-        tost('error', 'profile updated', err.message)
-      })
+        tost("error", "profile updated", err.message);
+      });
   }
   function close() {
-    if (!profile.profile.profile) {
+    if (!userProfile.userId) {
       addToast(
         <div>
           <div className="t4-3">Profile Not Selected</div> please select a
@@ -260,38 +274,52 @@ export default function ProfilePage(props) {
   }
 
   return (
-    <div>
+    <div id="view">
       {view == _loader && <Loading />}
       {view == _chooseProfile && (
         <div>
-          <div className="nav">
-            <button className="btn-round-1" onClick={logOut}>
-              Logout
-            </button>
-            <button className="btn-circle-1" onClick={close}>
-              X
-            </button>
+          <div id="home_header">
+          
+            <div id="header_tabs">
+            <div className="header_tab" onClick={close}>
+                <i className="fa fa-home"/> PrasnPatra
           </div>
-          <Profiles
-            data={profiles}
-            onClick={setProfile}
-            onCreate={() => setView(2)}
-            mode={manageProfile}
-            deleteProfile={deleteProfile}
-            editProfile={editProfile}
-          />
-          <div className="vspace-1" />
-          <div className="vspace-1" />
-          <div className="center-h-w100">
-            <button
-              className="btn-square-1"
-              onClick={() => setManageProfile(!manageProfile)}
-            >
-              {manageProfile ? "Exit" : "Manage Profile"}
-            </button>
+              <div
+                className={manageProfile ? "header_tab" : "header_tab active"}
+              >
+                <label onClick={() => setManageProfile(false)}>
+                  <i className="fa fa-user"/> Profile</label>
+              </div>
+              <div>
+                <label
+                  className={manageProfile ? "header_tab active" : "header_tab"}
+                  onClick={() => setManageProfile(true)}
+                >
+                 <i className="fa fa-pencil-square"/> ManageProfile
+                </label>
+              </div>
+              
+            </div>
+            <div id="header_profile">
+              
+              <div id="pp-btn-test" onClick={logOut}>
+                Logout
+              </div>
+            </div>
+          </div>
+          <div id="home_tab_panel" className="center-v-1">
+            <Profiles
+              data={profiles}
+              onClick={setProfile}
+              onCreate={() => setView(2)}
+              mode={manageProfile}
+              deleteProfile={deleteProfile}
+              editProfile={editProfile}
+            />
           </div>
         </div>
       )}
+
       {view == _addProfile && (
         <AddProfile
           onCreate={createNewProfile}

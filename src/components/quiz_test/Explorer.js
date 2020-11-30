@@ -23,7 +23,7 @@ export function ExploreView(props) {
           {item.questions.map((ques, j) => (
             <div className="padding-1">
               <div
-                className={"square-round-1 "+activeClass(ques.id)}
+                className={"pp-square-round "+activeClass(ques.id)}
                 onClick={() => props.navigate(_questionView, i, j)}
               >
                 Q {ques.id}
@@ -39,10 +39,9 @@ function Explorer(props) {
   console.log("explorer", props.data);
   return (
     <div className="slide-up">
-      <div className="display-t4-1">
-        Explorer{" "}
-        <button
-          className="btn-circle-1 float-right"
+      <div
+          id="pp-btn-icon-primary"
+          className="float-right"
           onClick={() =>{
             console.log("closeing explorer")
             props.setExplorerView(false)
@@ -50,8 +49,11 @@ function Explorer(props) {
           }
         >
           <i className="fa fa-chevron-down" />
-        </button>
+        </div>
+      <div className="display-t4-1">
+        Explorer{" "}
       </div>
+      
       <ExploreView data={props.data} navigate={props.navigate} response={props.response}/>
     </div>
   );

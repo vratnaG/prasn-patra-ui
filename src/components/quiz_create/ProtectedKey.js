@@ -18,7 +18,13 @@ const reducer = (state, action) => {
 };
 const initialState = { loading: true, data: null, error: null };
 function ProtectedKey(props) {
-  const userProfile = useContext(UserContext);
+  // const userProfile = useContext(UserContext);
+  const userProfile = {
+    userId: "5f4f81e2f7bb967caa4c6a46",
+    sourceUserId: "guest",
+    name: "Anand",
+    avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  };
   const history = useHistory();
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(reducer, initialState);
@@ -27,7 +33,7 @@ function ProtectedKey(props) {
     const keyUrl =
       CONF.baseUrl +
       "user/" +
-      userProfile.profile.profile.userId +
+      userProfile.userId +
       "/prasn-patra/" +
       props.ppId +
       "/key/";

@@ -45,7 +45,13 @@ const reducer = (state, action) => {
 
 
 function QuizBank() {
-  const userProfile = useContext(UserContext)
+  // const userProfile = useContext(UserContext)
+  const userProfile = {
+    userId: "5f4f81e2f7bb967caa4c6a46",
+    sourceUserId: "guest",
+    name: "Anand",
+    avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  };
   const [addquizbutton, setAddQuizButton] = useState(false);
   const history = useHistory();
   const { t } = useTranslation();
@@ -63,7 +69,7 @@ function QuizBank() {
 
   function cloneCreate(quiz_id) {
     axios
-      .post(`${CONF.baseUrl}user/${userProfile.profile.profile.userId}/prasn-patra/${quiz_id}/clone/`)
+      .post(`${CONF.baseUrl}user/${userProfile.userId}/prasn-patra/${quiz_id}/clone/`)
       .then((data) => {
         history.push("edit/" + data.data.id)
         console.log(data)
@@ -76,7 +82,7 @@ function QuizBank() {
 
   useEffect(() => {
     console.log("quiz_bank:", state);
-    const bankUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra/?skip=" + skip + "&limit=10"
+    const bankUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra/?skip=" + skip + "&limit=10"
     axios
       .get(bankUrl)
       .then((response) => {
@@ -92,7 +98,7 @@ function QuizBank() {
 
     if (!confirm("Are you sure you want to delete \n" + quesId)) return;
 
-    const bankUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra/" + quesId
+    const bankUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra/" + quesId
     axios
       .delete(bankUrl)
       .then((res) => {
@@ -114,14 +120,14 @@ function QuizBank() {
   return (
     <div className="center-v-1">
       <div className="vspace-0" />
-      <button
-        className="btn-round-1"
+      <div
+        id="pp-btn-secondary"
         onClick={() => {
           addButtonStatus(), history.push("/create");
         }}
       >
         {t("create_quiz")} <i className="fa fa-pencil" />
-      </button>
+      </div>
       {state.loading ? (
         <div className="quiz-item-loading-container">
           <Loading />

@@ -7,6 +7,7 @@ import Popup from "reactjs-popup";
 import Share from "../Share";
 import FaconButton from "../FaconButton";
 import CONF from "../../config.json";
+import { intersection } from "lodash";
 
 function QuizDisplayCard(props) {
   const { t } = useTranslation();
@@ -14,44 +15,85 @@ function QuizDisplayCard(props) {
   function delFromQuizshelf() {
     props.delQuiz(props.data.id);
   }
+  function truncate(str, n) {
+    return str.length > n ? str.substr(0, n - 1) + "&hellip;" : str;
+  }
   return (
-    <div className="flex-col-1 basic-card" id={props.data.id}>
-      <div className="flex-row-1">
-        <div className="center-v-1">
-          <img className="square-round-1" src={imgUrlResolver(props.data.logo)} alt="" />
+    <div id="pp-display-card">
+      <div id="pp-overall">
+        <div id="pp-title-logo">
+          <img className="pp-card-logo" src={imgUrlResolver(props.data.logo)} />
+          <div id="pp-title-category">
+            <div id="pp-title">
+              <label>{truncate(props.data.title, 60)}</label>
+            </div>
+            <div id="pp-category-rating">
+              <div>
+                <i className="fa fa-lock" style={{ paddingRight: "15px" }} />
+                <label>{props.data.category}</label>
+              </div>
+              <div>
+                <i className="fa fa-star" style={{ color: "#F9C40A" }} />
+                <label>{props.data.rating}</label>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="li-content-1">
-          <div className="title">{props.data.title}</div>
-          <div className="subtitle">{props.data.subTitle}</div>
-          <div className="quiz-lang">{props.data.language}</div>
+        <div id="pp-info">
+          <div id="pp-info-label">
+            <i className="fa fa-clock-o" /> Time {props.data.maxTimeSec / 60}{" "}
+            min
+          </div>
+          <div id="pp-info-label">
+            <i className="fa fa-file-text" />{" "}
+            <label>Questions {props.data.quesCount}</label>
+          </div>
+          <div id="pp-info-label">
+            <i className="fa fa-file" />{" "}
+            <label>Marks {props.data.maxScore}</label>
+          </div>
+        </div>
+        <div id="pp-tag-n-action">
+          <div className="flex-raster-1">
+            <label id="pp-tag-2">{props.data.language}</label>
+            {props.data.tags.map((item, i) => (
+              <label id={"pp-tag-"+(i%3)}>{item}</label>
+            ))}
+          </div >
+          <div id="pp-del-share">
+            <i
+              id="pp-delete"
+              onClick={delFromQuizshelf}
+              className="fa fa-trash"
+              style={{ paddingLeft: "15px", cursor: "pointer" }}
+            />
+            <i
+              id="share"
+              className="fa fa-share"
+              style={{ paddingLeft: "15px", cursor: "pointer" }}
+            />
+          </div>
         </div>
       </div>
-      <div className="flex-space-around">
-        <FaconButton
-          title={t("delete")}
-          onClick={delFromQuizshelf}
-          facon={"fa fa-trash"}
-        />
-        <FaconButton
-          title={t("take_test")}
-          onClick={() => { const conf = confirm(" Ready to take test!"); if (!conf) return; history.push('/test/' + props.data.ppId) }}          
-          facon={"fa fa-bullseye"}
-        />
-        <FaconButton
-          title={t("report")}
-          onClick={() => {props.data.completed? history.push('/result/' + props.data.ppId):null}}
-          facon={props.data.completed? "fa fa-bar-chart": "fa fa-ban"}
-        />
-        <Popup trigger={
-        <FaconButton
-          title={t("share")}
-          facon={"fa fa-share"}
-        />}
-          modal={true}
-          closeOnDocumentClick={true}
+      <div id="pp-action">
+        <div
+          id="pp-btn-primary"
+          onClick={() => {
+            const conf = confirm(" Ready to take test!");
+            if (!conf) return;
+            history.push("/test/" + props.data.ppId);
+          }}
         >
-          <Share message={props.data.title} link={ CONF.uiBaseUrl + "overview/" + props.data.ppId} />
-        </Popup>
+          START
+        </div>
+        <div
+          id="pp-btn-secondary"
+          onClick={() => {
+            history.push("/result/" + props.data.ppId);
+          }}
+        >
+          Report
+        </div>
       </div>
     </div>
   );

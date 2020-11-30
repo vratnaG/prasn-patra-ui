@@ -1,9 +1,8 @@
 {
-  "baseUrl": "http://8d631bfd6aca.ngrok.io/pp/",
+  "baseUrl": "http://192.168.43.66:8001/",
   "defaultLogo": "http://picsum.photos/100",
-  "imgBaseURL": "http://8d631bfd6aca.ngrok.io/pp/imagestore/",
-  "KEYCLOAK_URL": "http://8d631bfd6aca.ngrok.io",
+  "imgBaseURL": "http://192.168.43.66:8001/imagestore/",
+  "KEYCLOAK_URL": "http://192.168.43.66:8002",
   "KEYCLOAK_REALM": "Prasn-Patra",
-  "KEYCLOAK_CLIENT_ID": "prasn-patra-ui-local",
-  "uiBaseUrl": "http://8d631bfd6aca.ngrok.io/pp/"
+  "KEYCLOAK_CLIENT_ID": "prasn-patra-ui-local"
 }

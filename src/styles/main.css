@@ -44,7 +44,10 @@ body {
 input {
   border: 0;
   outline: 0;
-  border-bottom: 1px solid #ccc;
+  background-color: transparent;
+  color: inherit;
+  width: inherit;
+  /* border-bottom: 1px solid #ccc; */
   /* font-size: 1.4rem; */
   /* color: #ccc; */
   /* width: 100%; */
@@ -170,8 +173,8 @@ button {
 }
 .caption {
   display: flex;
+  margin-top: 5px;
   justify-content: center;
-  color: gray;
   font-size: x-small;
 }
 
@@ -368,6 +371,7 @@ Tags
 .primary,
 .un-attempted {
   background-color: darkcyan !important;
+  opacity: 0.8;
 }
 
 .secondary,
@@ -378,19 +382,27 @@ Tags
 .success,
 .correct {
   background-color: green !important;
+  opacity: 0.8;
+
 }
 
 .danger,
 .incorrect {
   background-color: red !important;
+  opacity: 0.8;
+
 }
 
 .warning {
   background-color: yellow !important;
+  opacity: 0.8;
+
 }
 
 .info {
   background-color: darkgreen !important;
+  opacity: 0.8;
+
 }
 
 .light {

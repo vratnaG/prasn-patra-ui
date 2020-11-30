@@ -6,19 +6,19 @@ import { useHistory } from "react-router";
 import Loading from "../Loading";
 import { useTranslation } from "react-i18next";
 import axios from "axios";
-import { UserContext } from '../../routes';
+import { UserContext } from "../../routes";
 
 function QuizListContainer(props) {
   //console.log("del", props.data);
   return props.data.length ? (
     props.data.map((quizCard) => (
-      <div className="quiz-item-len">
-        <QuizDisplayCardShelf data={quizCard} delQuiz={props.delQuiz} />
-      </div>
+      <QuizDisplayCardShelf data={quizCard} delQuiz={props.delQuiz} />
     ))
   ) : (
-      <div className="center-v-w100"><div>{"Click on discover to explore and add question paper"}</div></div>
-    );
+    <div className="center-v-w100">
+      <div>{"Click on discover to explore and add question paper"}</div>
+    </div>
+  );
 }
 
 const initialState = {
@@ -39,28 +39,38 @@ const reducer = (state, action) => {
 };
 
 function QuizShelf() {
-  const userProfile = useContext(UserContext)
+  // const userProfile = useContext(UserContext)
+  const userProfile = {
+    userId: "5f4f81e2f7bb967caa4c6a46",
+    sourceUserId: "guest",
+    name: "Anand",
+    avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  };
   const history = useHistory();
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(reducer, initialState);
   const [showmore, setShowMore] = useState(true);
   const [skip, setSkip] = useState(0);
+  const _limit = 5;
 
   function setLimit() {
-    setSkip(skip + 10);
+    setSkip(skip + _limit);
   }
   function removeItem(Id) {
-    const data = state.data.filter(data => Id != data.id)
+    const data = state.data.filter((data) => Id != data.id);
     dispatch({ type: "FETCH_SUCCESS", payload: data });
   }
   useEffect(() => {
     console.log("quiz_shelf:", state);
-    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/?skip=" + skip + "&limit=10";
+    const shelfUrl = `${CONF.baseUrl}user/${userProfile.userId}/prasn-patra-shelf/?skip=${skip}&limit=${_limit}`;
     axios
       .get(shelfUrl)
       .then((response) => {
-        dispatch({ type: "FETCH_SUCCESS", payload: [...state.data, ...response.data] });
-        response.data.length == 10 ? null : setShowMore(false);
+        response.data.length < _limit ? setShowMore(false) : null;
+        dispatch({
+          type: "FETCH_SUCCESS",
+          payload: [...state.data, ...response.data],
+        });
       })
       .catch((error) => {
         dispatch({ type: "FETCH_ERROR" });
@@ -68,10 +78,15 @@ function QuizShelf() {
   }, [skip]);
 
   function delFromQuizshelf(quesId) {
-
     if (!confirm("Are you sure you want to delete \n" + quesId)) return;
 
-    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/" + quesId + "/"
+    const shelfUrl =
+      CONF.baseUrl +
+      "user/" +
+      userProfile.userId +
+      "/prasn-patra-shelf/" +
+      quesId +
+      "/";
     axios
       .delete(shelfUrl)
       .then((res) => {
@@ -86,25 +101,17 @@ function QuizShelf() {
       });
   }
 
-  return (
-    <div className="center-v-1">
-      <div className="vspace-0" />
-      <button className="btn-round-1" onClick={() => history.push("/discover")}>
-        {t("discover")} <i className="fa fa-search" />
-      </button>
-      {state.loading ? (
-        <div className="quiz-item-loading-container">
-          <Loading />
-        </div>
-      ) : (<div>
-        <div className="flex-raster-1">
-          <QuizListContainer data={state.data} delQuiz={delFromQuizshelf} />
-        </div>
-        {showmore && <div className="center-h-1"><button onClick={() => setLimit()}>Show more</button></div>}
+  return state.loading ? (
+    <div className="quiz-item-loading-container">
+      <Loading />
+    </div>
+  ) : (
+    <div className="home_tab_panel">
+        <QuizListContainer data={state.data} delQuiz={delFromQuizshelf} />
+      <div className="vspace-1"></div>
+      <div className="center-h-1">
+        {showmore && <button onClick={() => setLimit()}>Show more</button>}
       </div>
-
-        )}
-      {state.error ? state.error : null}
     </div>
   );
 }

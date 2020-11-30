@@ -14,7 +14,7 @@ const initialState = {
   language: "en",
   logo: "http://picsum.photos/150",
   title: "",
-  subTitle: "",
+  category: "",
   tags: [],
   instructions: { text: "", attachments: [] },
   sections: [],
@@ -24,7 +24,13 @@ const initialState = {
 };
 
 function QuizCreatePage() {
-  const userProfile = useContext(UserContext)
+  // const userProfile = useContext(UserContext)
+  const userProfile = {
+    userId: "5f4f81e2f7bb967caa4c6a46",
+    sourceUserId: "guest",
+    name: "Anand",
+    avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  };
   const { t } = useTranslation();
   const history = useHistory();
 
@@ -38,8 +44,12 @@ function QuizCreatePage() {
   }
 
   function quiz_init() {
-    const bankUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra/"
-    axios.post(bankUrl, prasnPatra)
+    const bankUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra/"
+    fetch(bankUrl, {
+      method: "POST",
+      body: JSON.stringify(prasnPatra),
+    })
+      .then((response) => response.json())
       .then((data) => {
         console.log("quiz created: ", data);
         //init_instr(data.id);
@@ -95,11 +105,11 @@ function QuizCreatePage() {
               <div className="vspace-0" />
               <input
                 type="text"
-                id="quiz_subtitle"
+                id="quiz_category"
                 className="t4-3"
-                value={prasnPatra.subTitle}
-                placeholder="Enter subtitle"
-                onChange={(e) => updateQuiz("subTitle", e.target.value)}
+                value={prasnPatra.category}
+                placeholder="Enter category"
+                onChange={(e) => updateQuiz("category", e.target.value)}
               />
               <div className="vspace-0" />
               <select

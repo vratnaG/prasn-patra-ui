@@ -18,7 +18,13 @@ const _loadingView = 2
 
 function StatsPage() {
 
-    const userProfile = useContext(UserContext)
+    // const userProfile = useContext(UserContext)
+    const userProfile = {
+        userId: "5f4f81e2f7bb967caa4c6a46",
+        sourceUserId: "guest",
+        name: "Anand",
+        avatarUrl: "5f831e91ffdbacb6d859cd6c",
+      };
     let { ppId } = useParams();
     const [count, setCount] = useState([])
     const history = useHistory();
@@ -57,7 +63,7 @@ function StatsPage() {
     }
 
     useEffect(() => {
-        const url = `${CONF.baseUrl}user/${userProfile.profile.profile.userId}/prasn-patra/${ppId}/`
+        const url = `${CONF.baseUrl}user/${userProfile.userId}/prasn-patra/${ppId}/`
         axios.get(url)
             .then((res) => {
                 setQuizDetail(res.data)
@@ -71,7 +77,7 @@ function StatsPage() {
     useEffect(() => {
         console.log('stas:', startdate)
         console.log('stas:', enddate)
-        const url = `${CONF.baseUrl}user/${userProfile.profile.profile.userId}/prasn-patra/${ppId}/stats-quiz-count/?start_time=${startdate}&end_time=${enddate}`
+        const url = `${CONF.baseUrl}user/${userProfile.userId}/prasn-patra/${ppId}/stats-quiz-count/?start_time=${startdate}&end_time=${enddate}`
         axios.get(url)
             .then((res) => {
                 setCount(res.data)
@@ -91,7 +97,7 @@ function StatsPage() {
     return (
         <div className="page-container">
             <div className="nav header-1">
-                <button onClick={() => history.push("/?view=quiz_bank")}>
+                <button onClick={() => history.push("/?view=2")}>
                     <i className="fa fa-chevron-left" />
                 </button>
             </div>
@@ -108,8 +114,8 @@ function StatsPage() {
                         <div className="title">
                             {prasnPatra.title}
                         </div>
-                        <div className="subtitle">
-                            {prasnPatra.subTitle}
+                        <div className="category">
+                            {prasnPatra.category}
                         </div>
                         <div>{prasnPatra.language}</div>
                     </div>
@@ -124,7 +130,7 @@ function StatsPage() {
                 protected={prasnPatra.protected?true:false }
                 onSelectDate={selectedDate} Datevalue={Datevalue} />}
             {view == _candidateView &&
-                <CandidateList userId={userProfile.profile.profile.userId}
+                <CandidateList userId={userProfile.userId}
                     ppId={ppId} date={date} close={() => setView(_calenderView)}
                     error={(msg) => { setView(_calenderView), tost("error", "Not Available", msg) }}
                     report={(candidateProfile) => { setCandidate(candidateProfile); setView(_reportView) }}

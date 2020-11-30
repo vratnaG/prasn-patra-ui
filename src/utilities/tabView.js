@@ -14,7 +14,7 @@ const TabsState = createContext();
 const Elements = createContext();
 
 export const Tabs = ({ state: outerState, children }) => {
-  const activePannel = getQueryStringValue('view') && getQueryStringValue('view') === 'quiz_bank' ? 1 : 0;
+  const activePannel = getQueryStringValue('view')? parseInt(getQueryStringValue('view')) : 0;
   const innerState = useState(activePannel);
   const elements = useConstant(() => ({ tabs: 0, panels: 0 }));
   const state = outerState || innerState;
@@ -28,7 +28,7 @@ export const Tabs = ({ state: outerState, children }) => {
 
 export const useTabState = () => {
   const [activeIndex, setActive] = useContext(TabsState);
-  activeIndex === 1 ? setQueryStringValue("view", "quiz_bank") : setQueryStringValue("view", "quiz_shelf");
+  setQueryStringValue("view", activeIndex);
   const elements = useContext(Elements);
 
   const tabIndex = useConstant(() => {

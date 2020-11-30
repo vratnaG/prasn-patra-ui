@@ -2,15 +2,15 @@ import React from 'react'
 
 function QuizTestTop(props) {
     return (
-        <div>
+        <div id="home_header">
 
             <div className="nav">
-                <button className="btn-round-1" onClick={()=>{confirm("Are You sure want to submit!")? props.submitQuiz(): null}}>
+                <div id="pp-btn-primary" onClick={()=>{confirm("Are You sure want to submit!")? props.submitQuiz(): null}}>
                     Finish
-                </button>
-                <button className={"btn-round-1 " + props.timer.flag}>
+                </div>
+                <div id="pp-btn-secondary" className={props.timer.flag}>
                     <i className="fa fa-lg fa-clock-o"/>{"  "+ props.timer.h + ":" + props.timer.m + ":" + props.timer.s}
-                </button>
+                </div>
             </div>
 
         </div>

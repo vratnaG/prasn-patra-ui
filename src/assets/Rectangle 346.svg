@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="150" height="39" viewBox="0 0 150 39">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #707070;
+        fill: url(#linear-gradient);
+      }
+
+      .cls-2 {
+        stroke: none;
+      }
+
+      .cls-3 {
+        fill: none;
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#1098f7"/>
+      <stop offset="1" stop-color="#084c7c" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+  <g id="Rectangle_346" data-name="Rectangle 346" class="cls-1">
+    <rect class="cls-2" width="150" height="39" rx="19.5"/>
+    <rect class="cls-3" x="0.5" y="0.5" width="149" height="38" rx="19"/>
+  </g>
+</svg>

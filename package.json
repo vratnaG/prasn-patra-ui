@@ -32,6 +32,7 @@
     "bootstrap": "^4.5.2",
     "chart.js": "^2.9.4",
     "fetch-api": "0.0.2",
+    "file-loader": "^6.2.0",
     "i18next": "^19.6.3",
     "i18next-browser-languagedetector": "^6.0.0",
     "jsonforms": "^1.4.4",

@@ -42,7 +42,7 @@ function CandidateList(props) {
                         <div className="title">
                             {detailinfo.userName}
                         </div>
-                        <div className="subtitle">
+                        <div className="category">
                             {detailinfo.id}
                         </div>
                         <div>Date:{new Date(detailinfo.initiatedAt).toLocaleDateString()}</div>

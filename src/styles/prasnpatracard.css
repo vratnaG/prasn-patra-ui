@@ -1,0 +1,225 @@
+#pp-display-card{
+    display: flex;
+    /* flex: 1 1 10vw; */
+    flex-direction: column; /* mobile view */
+    width: 98%;
+    margin-bottom: 10px;
+    border-radius: 20px;
+    padding: 5px;
+    background-color: var(--main-comp-color);
+    /* border: 1px solid var(--main-text-color); */
+}
+
+#pp-overall{
+    display: flex;
+    flex: 1 1 10vw;
+    flex-direction: column;
+    /* flex-wrap: wrap; */
+    padding: 3px;
+    /* background-color: beige; */
+}
+#pp-title-logo{
+    display: flex;
+    justify-content: left;
+    flex-direction: row;
+}
+#pp-title-category{
+    display: flex;
+    flex-direction: column;
+    /* background-color: chartreuse; */
+    padding: 5px;
+    width: 100%;
+}
+.pp-card-logo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    /* height: 50px; */
+    border-radius: 15px;
+    /* padding-top: 15px;
+        padding-bottom: 15px; */
+    border: none;
+    border: 1px solid var(--main-text-color);
+}
+#pp-title{
+
+    font-size: var(--font-category-size);
+    font-weight: bold;
+    /* height: 40px; */
+    max-height: 60px;
+}
+#pp-action{
+    display: flex;
+    justify-content: space-evenly;
+    flex-direction: row;
+    /* background-color: aquamarine; */
+    padding: 2px;
+    
+}
+#pp-info{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 10px;
+    /* height: 25px; */
+}
+div.i {
+    font-size: 15px;
+  }
+
+#pp-info-label{
+    margin-left: 5px;
+    margin-right: 5px;
+    /* background-color: aqua; */
+    font-size: var(--font-text-size);
+    /* font-weight: lighter; */
+}
+#pp-category-rating{
+    display: flex;
+    justify-content: space-between;
+    padding: 2px;
+}
+#pp-tag-n-action{
+    display: flex;
+    justify-content: space-between;
+    padding: 5px;
+    width: 100%;
+}
+#pp-btn-primary{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* border: 1px solid var(--main-text-color); */
+    height: 30px;
+    width: 100px;
+    border-radius: 30px;
+    cursor: pointer;
+    background-image: linear-gradient(#1098f7, #084c7c);
+    border: 1px solid #707070;
+    color: white;
+}
+#pp-btn-secondary{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #1098F7;
+    height: 30px;
+    width: 100px;
+    border-radius: 30px;
+    cursor: pointer;
+    fill: url(#pp-btn-test);
+    stroke-width: 1px;
+    stroke-linejoin: miter;
+    stroke-linecap: butt;
+    stroke-miterlimit: 4;
+    shape-rendering: auto;
+
+    /* background-image: url("/src/assets/Button.svg"); */
+
+}
+
+#pp-tags{
+    overflow: hidden;
+}
+#pp-tag-0{
+    border-radius: 10px;
+    margin-right: 2px;
+    padding-left: 4px;
+    padding-right: 4px;
+    margin-bottom: 2px;
+    background-color: coral;
+}
+#pp-tag-1{
+    border-radius: 10px;
+    margin-right: 2px;
+    padding-left: 4px;
+    padding-right: 4px;
+    margin-bottom: 2px;
+    background-color: #00CC80;
+}
+#pp-tag-2{
+    border-radius: 10px;
+    margin-right: 2px;
+    padding-left: 4px;
+    padding-right: 4px;
+    margin-bottom: 2px;
+    background-color: #00C2FF;
+}
+#pp-discover{
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    width: 100%;
+}
+#pp-discover-bar{
+    display: flex;
+    justify-content: space-between;
+    height: 30px;
+    border-radius: 15px;
+    border: 1px solid var(--main-text-color);
+    max-width: 250px;
+    padding-left: 15px;
+    padding-right: 15px;
+    background-color: var(--main-comp-color);
+}
+#pp-discover-tiles-container{
+    display: flex;
+    flex-direction: row;
+    overflow: auto;
+    white-space: nowrap;
+    margin-bottom: 10px;
+}
+.pp-discover-tile{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    height: 80px;
+    /* height: 50px; */
+    border-radius: 15px;
+    /* padding-top: 15px;
+        padding-bottom: 15px; */
+    border: none;
+    border: 1px solid var(--main-text-color);
+    background-image: linear-gradient(#1098f7, #084c7c);
+    font-size: var(--font-title-size);
+    margin-left: 10px;
+    color: white;
+
+}
+#pp-del-share{
+    display: flex;
+    flex-direction: row;
+    white-space: nowrap;
+    /* overflow: auto; */
+}
+
+@media(max-width: 500){
+    #pp-display-card{
+        flex-direction: column;
+        width: 98%;
+    }
+}
+
+@media(min-width: 700px) {
+    #pp-display-card{
+        flex-direction: row;
+        width: 48%;
+    }
+    #pp-action{
+        flex-direction: column;
+    }
+    .pp-card-logo{
+        width: 65px;
+        height: 65px;
+    }
+    #pp-discover-bar{
+        width: 450px;
+    }
+    .pp-discover-tile{
+        width: 150px;
+        height: 120px;
+    }
+  }

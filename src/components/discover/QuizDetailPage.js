@@ -15,7 +15,13 @@ const initialState = {
 };
 
 function QuizDetailPage(props) {
-  const userProfile = useContext(UserContext)
+  // const userProfile = useContext(UserContext)
+  const userProfile = {
+    userId: "5f4f81e2f7bb967caa4c6a46",
+    sourceUserId: "guest",
+    name: "Anand",
+    avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  };
   const history = useHistory();
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(apiReducer, initialState);
@@ -84,7 +90,7 @@ function QuizDetailPage(props) {
   }
   useEffect(() => {
     console.log("quiz_shelf:", state);
-    const detailUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/overview/" + props.quizId
+    const detailUrl = CONF.baseUrl + "user/" + userProfile.userId + "/overview/" + props.quizId
     axios
       .get(detailUrl)
       .then((response) => {
@@ -98,14 +104,15 @@ function QuizDetailPage(props) {
   return (
     <div className="slide-up">
       <div className="display-t4-1">Quiz Details
-        <button
-          className="btn-circle-1 float-right"
+        <div
+          id="pp-btn-icon-secondary"
+          className="float-right"
           onClick={() =>
             props.close? props.close() : history.push("/")
           }
         >
           X
-        </button>
+        </div>
       </div>
       {state.loading && <Loading/>}
       <div className="center-v-w100">{state.error}</div>
@@ -113,12 +120,12 @@ function QuizDetailPage(props) {
         <div>
           <img className="logo-wh100" src={imgUrlResolver(state.data.logo)}/>
           <div>{state.data.title}</div>
-          <div>{state.data.subTitle}</div> 
+          <div>{state.data.category}</div> 
           <div>{state.data.expire}</div> 
           <div className="vspace-1 nav">
-          {!state.data.protected ? <button className="btn-round-1" onClick={addToQuizshelf}>Add</button> : <Popup
+          {!state.data.protected ? <div id="pp-btn-secondary" onClick={addToQuizshelf}> Add</div> : <Popup
                 modal={true}
-                trigger={<button className="btn-round-1" >Add <i className="fa fa-lock" /></button>}
+                trigger={<div id="pp-btn-secondary" >Add <i className="fa fa-lock" /></div>}
                 closeOnDocumentClick={true}
               >
                 {close => <div className="flex-col-1">
@@ -127,10 +134,10 @@ function QuizDetailPage(props) {
                   <input type="text" maxLength='6' placeholder="input quiz key"
                   onChange={(e) => keyvalue = e.target.value} /> 
                   <div className="vspace-1"/>
-                  <button className="btn-round-1" onClick={() => addProtectedQuiz(close)}>Add</button></div>
+                  <div id="pp-btn-secondary" onClick={() => addProtectedQuiz(close)}>Add</div></div>
                 }
               </Popup>}   
-          <button className="btn-round-1" onClick={() => { const conf = confirm(" Ready to take test!"); if (!conf) return; history.push('/test/' + props.quizId) }} >Take Test Now</button>  
+          <div  id="pp-btn-primary" onClick={() => { const conf = confirm(" Ready to take test!"); if (!conf) return; history.push('/test/' + props.quizId) }} >START</div>  
           </div>  
         </div>
       }
