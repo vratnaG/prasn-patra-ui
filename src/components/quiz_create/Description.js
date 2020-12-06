@@ -8,9 +8,9 @@ function AttachmentList(props) {
     <div>
       {item.type == "text" && (
         <div className="txt-wrap">
-          <button className="close" onClick={() => props.onDelete(index)}>
+          <div id="pp-btn-icon-secondary"  className="close" onClick={() => props.onDelete(index)}>
             <i className="fa fa-trash" />
-          </button>
+          </div>
           <TextArea
             value={item.data}
             updateText={(value) => {
@@ -22,9 +22,9 @@ function AttachmentList(props) {
       )}
       {item.type == "image" && (
         <div className="img-wrap">
-          <button className="close" onClick={() => props.onDelete(index)}>
+          <div id="pp-btn-icon-secondary" className="close" onClick={() => props.onDelete(index)}>
             <i className="fa fa-trash" />
-          </button>
+          </div>
           <img className="attach-img-1" src={imgUrlResolver(item.data)} />
           <div className="caption"><input className="caption" onChange={(e)=>props.setAttchCaption(index, e.target.value)} value={item.caption}/></div>
         </div>
@@ -83,11 +83,11 @@ function Description(props) {
       {props.disabled? null:<Popup
         trigger={
           
-            <button
-              className="btn-circle-1"
+            <div
+            id="pp-btn-icon-secondary"
             >
               <i class="fa fa-paperclip" aria-hidden="true" />
-            </button>
+            </div>
         }
         modal={true}
         closeOnDocumentClick={true}

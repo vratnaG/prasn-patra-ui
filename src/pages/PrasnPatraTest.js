@@ -42,9 +42,9 @@ function QuizTestPage() {
     axios.get(quizUrl)
       .then((data) => {
         if (data.status == 200) { setPrasnPatra(data.data), setLoading(false) };
-        if (data.status == 403) { setProtected(true) };
+        
       })
-      .catch((error) => alert(JSON.stringify(error)));
+      .catch((error) => {if (error.message == 'Request failed with status code 403') { setProtected(true) };});
   }, []);
 
   useEffect(() => {
@@ -108,7 +108,7 @@ function QuizTestPage() {
 
 
   return (
-    <div className="page-container">
+    <div >
       {loading ? (
         isProtected ? (
           <QuizKeyPage success={setQuizData} quizId={quizId} />

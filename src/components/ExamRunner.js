@@ -64,8 +64,9 @@ function ExamRunner(props) {
 
  
   useEffect(() => {
-    if (!started || !prasnPatra.maxTimeSec) return;
-    _startedAt = new Date();
+    if (!started) return;
+    _startedAt=new Date() 
+    if (!prasnPatra.maxTimeSec) return;
     const countDownTime = new Date().getTime() + prasnPatra.maxTimeSec * 1000;
     const intervalId = setInterval(() => startTimer(countDownTime), 1000);
     _intervalId = intervalId;
@@ -132,6 +133,7 @@ function ExamRunner(props) {
     console.log("res", _ppResponse);
   }
   function onNext() {
+    window.scroll(0,0);
     if (nav.page == _sectionView) {
       if(prasnPatra.sections[nav.sectionId].questions.length == 0 ){
         alert("No Question In this section")
@@ -165,6 +167,7 @@ function ExamRunner(props) {
   }
 
   function onPrev() {
+    window.scroll(0,0);
     if (nav.page == _sectionView && nav.sectionId - 1 >= 0) {
       if(prasnPatra.sections[nav.sectionId-1].questions.length == 0 ){
         alert("No Question In this section")
@@ -198,6 +201,7 @@ function ExamRunner(props) {
   }
 
   function onNavigate(page, sectionId, questionId) {
+    window.scroll(0,0);
     setNav({
       page: page,
       sectionId: sectionId,
@@ -208,7 +212,7 @@ function ExamRunner(props) {
   return (
         <div>
           {started == false && (
-            <QtInstruction data={prasnPatra.instructions} logo={prasnPatra.logo} start={()=>{prasnPatra.sections.length? setStarted(true) : alert("No data available")}} />
+            <QtInstruction data={prasnPatra.instructions} logo={prasnPatra.logo} start={()=>{prasnPatra.sections.length? setStarted(true): alert("No data available")}} />
           )}
           {started && !explorerView && nav.page === _sectionView && prasnPatra.sections.length && (
             <QtSection
@@ -218,6 +222,7 @@ function ExamRunner(props) {
               next={onNext}
               navigate={onNavigate}
               submitQuiz={submitQuiz}
+              startedAt={_startedAt}
               timer={timer}
               explorerdata={prasnPatra.sections}
               setExplorerView={setExplorerView}
@@ -236,6 +241,7 @@ function ExamRunner(props) {
                 next={onNext}
                 navigate={onNavigate}
                 submitQuiz={submitQuiz}
+                startedAt={_startedAt}
                 timer={timer}
                 explorerdata={prasnPatra.sections}
                 setExplorerView={setExplorerView}

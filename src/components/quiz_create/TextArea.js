@@ -6,6 +6,7 @@ const defaultStyle = {
   resize: "none",
   fontFamily: "inherit",
   fontSize: "inherit",
+  color: "inherit",
   width: "100%"
   // color: "mediumSpringGreen",
   // backgroundColor: "mediumSpringGreen"

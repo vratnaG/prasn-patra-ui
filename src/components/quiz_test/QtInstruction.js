@@ -23,7 +23,7 @@ function QtInstruction(props) {
           <div className="vspace-1" />
         </div>
       </div>
-        <div id="test-question-iterator" className="center-v-1">
+        <div id="test-start-footer" className="center-v-1">
           <div id="pp-btn-primary" onClick={() => props.start(true)}>
             Start
           </div>

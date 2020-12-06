@@ -23,8 +23,8 @@ function QuizDisplayCardBank(props) {
           <img className="square-round-1" src={imgUrlResolver(props.data.logo)} alt="" />
         </div>
         <div className="li-content-1">
-          <div className="title">{props.data.title}</div>
-          <div className="category">{props.data.category}</div>
+          <div id="pp-title">{props.data.title}</div>
+          <div>{props.data.category}</div>
           <div className="space-btw"><div className="quiz-lang">{props.data.language}</div> <i className={props.data.published ? "fa fa-check-circle" : "fa fa-braille"} aria-hidden="true" /> </div>
         </div>
       </div>

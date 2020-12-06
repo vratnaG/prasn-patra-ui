@@ -368,26 +368,23 @@ Tags
 ===============================================================================================
 */
 
-.primary,
-.un-attempted {
-  background-color: darkcyan !important;
+.primary{
+  background-color: #F0F0F0 !important;
   opacity: 0.8;
+  color: white;
 }
 
-.secondary,
-.p-correct {
+.secondary {
   background-color: slategray !important;
 }
 
-.success,
-.correct {
-  background-color: green !important;
+.success{
+  background-color: #57B368 !important;
   opacity: 0.8;
 
 }
 
-.danger,
-.incorrect {
+.danger {
   background-color: red !important;
   opacity: 0.8;
 

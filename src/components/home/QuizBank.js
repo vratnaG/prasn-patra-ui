@@ -68,6 +68,7 @@ function QuizBank() {
   }
 
   function cloneCreate(quiz_id) {
+
     axios
       .post(`${CONF.baseUrl}user/${userProfile.userId}/prasn-patra/${quiz_id}/clone/`)
       .then((data) => {

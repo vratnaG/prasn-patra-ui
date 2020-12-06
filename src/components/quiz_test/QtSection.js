@@ -7,36 +7,37 @@ import { ExploreView } from "./Explorer";
 function QtSection(props) {
   return (
     <div>
-      <QuizTestTop submitQuiz={props.submitQuiz} timer={props.timer} />
+      <QuizTestTop submitQuiz={props.submitQuiz} timer={props.timer} startedAt={props.startedAt}/>
       <div id="test-container">
-          {/* <div className="left-content"></div> */}
-          <div id="test-section-tab" >
-
-            <div id="test-section-header">
-            <div className="t4-2">Section {props.data.id}</div>
+        {/* <div className="left-content"></div> */}
+        <div id="test-section-tab">
+          <div id="test-section-header">
+            <div className="t4-2">
+              Section {props.data.id}: {props.data.description.text}
             </div>
-            <div id="test-section-question">
+          </div>
+          <div id="test-section-question">
             <Description data={props.data.description} />
-            </div>
+          </div>
 
-            <div id="test-question-iterator">
-              <QuestionItrator
+          <div id="test-question-iterator">
+            <QuestionItrator
               prev={props.prev}
               next={props.next}
               navigate={props.navigate}
               slide={props.slide}
               setExplorerView={props.setExplorerView}
             />
-            </div>
           </div>
-          <div id="test-ques-explorer">
-            <ExploreView
-              data={props.explorerdata}
-              navigate={props.navigate}
-              response={props.response}
-            />
-          </div>
-    </div>
+        </div>
+        <div id="test-ques-explorer">
+          <ExploreView
+            data={props.explorerdata}
+            navigate={props.navigate}
+            response={props.response}
+          />
+        </div>
+      </div>
     </div>
   );
 }

@@ -65,12 +65,12 @@ function QuizDisplayCard(props) {
               id="pp-delete"
               onClick={delFromQuizshelf}
               className="fa fa-trash"
-              style={{ paddingLeft: "15px", cursor: "pointer" }}
+              style={{ paddingLeft: "15px", cursor: "pointer" , color: "#1098F7"}}
             />
             <i
               id="share"
               className="fa fa-share"
-              style={{ paddingLeft: "15px", cursor: "pointer" }}
+              style={{ paddingLeft: "15px", cursor: "pointer", color: "#1098F7" }}
             />
           </div>
         </div>

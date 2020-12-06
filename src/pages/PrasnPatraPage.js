@@ -8,6 +8,7 @@ import setTheme from "../utilities/theme";
 import imgUrlResolver from "../utilities/api";
 import DiscoverPage from "./DiscoverPage";
 import QuizBank from "../components/home/QuizBank";
+import PpLogo from "../assets/PpLogo";
 const Tab = ({ children }) => {
   const { isActive, onClick } = useTabState();
   // const isActive = usePanelState();
@@ -41,9 +42,9 @@ export default function PrasnPatraPage() {
       <Tabs>
         <div id="home_header">
           <div id="header_tabs">
-            <Tab><div><i className="fa fa-book"/> {t("PrasnPatra")}</div></Tab>
-            <Tab><div><i className="fa fa-globe"/> {t("Discover")}</div></Tab>
-            <Tab><div><i className="fa fa-wrench"/> {t("CreateYours")}</div></Tab>
+            <Tab><div ><i style={{color:"#00CC80"}} className="fa fa-book"/> {t("PrasnPatra")}</div></Tab>
+            <Tab><div ><i style={{color:"#00C2FF"}} className="fa fa-globe"/> {t("Discover")}</div></Tab>
+            <Tab><div ><i style={{color:"#00FF00"}} className="fa fa-wrench"/> {t("CreateYours")}</div></Tab>
           </div>
           <div id="header_profile" onClick={()=> history.push("/profile")}>
             <div>

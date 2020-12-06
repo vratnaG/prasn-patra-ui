@@ -9,24 +9,25 @@ export function ExploreView(props) {
     // console.log("active response", props.response)
     return props.response && props.response[questionId] && 
                 props.response[questionId].length
-                  ? "primary"
-                  : ""
+                  ? "correct"
+                  : "un-attempted"
   }
   return (<div>
     {props.data.map((item, i) => (
       <div>
-        <div className="nav" onClick={() => props.navigate(_sectionView, i, 0)}>
-          <span className="t4-2">Section {item.id}</span>
+        <div className="test-exp-section" onClick={() => props.navigate(_sectionView, i, 0)}>
+          <span className="">Section {item.id}: {item.description.text}</span>
         </div>
 
         <div className="flex-raster-1">
           {item.questions.map((ques, j) => (
             <div className="padding-1">
               <div
-                className={"pp-square-round "+activeClass(ques.id)}
+                id="btn-round"
+                className={activeClass(ques.id)}
                 onClick={() => props.navigate(_questionView, i, j)}
               >
-                Q {ques.id}
+                {ques.id}
               </div>
             </div>
           ))}
@@ -39,6 +40,7 @@ function Explorer(props) {
   console.log("explorer", props.data);
   return (
     <div className="slide-up">
+      <div id="home_tab_panel">
       <div
           id="pp-btn-icon-primary"
           className="float-right"
@@ -55,6 +57,7 @@ function Explorer(props) {
       </div>
       
       <ExploreView data={props.data} navigate={props.navigate} response={props.response}/>
+    </div>
     </div>
   );
 }

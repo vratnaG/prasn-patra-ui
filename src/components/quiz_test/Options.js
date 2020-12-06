@@ -6,9 +6,7 @@ function Options(props) {
 
   function activeClass(item){
     return props.response[props.questionId] &&
-                props.response[props.questionId].includes(item.id)
-                  ? "selected"
-                  : ""
+                props.response[props.questionId].includes(item.id)? "selected" :""
   }
   function onselect(id) {
     
@@ -26,15 +24,17 @@ function Options(props) {
       props.saveResponse(props.questionId, []);
     }
     else{
-      props.saveResponse(props.questionId, [id]);
+      if(id) props.saveResponse(props.questionId, [id]);
+      else props.saveResponse(props.questionId, []);
     }
   }
   return (
     <div id="pp-options-list">
       {props.questionType == "input-text" && (
         <div>
-          <div className="t4-3">Option</div>
+          <div>Option</div>
           <input
+            className={"pp-test-option selected"} 
             type="text"
             placeholder="Enter Answer Here"
             onChange={(e) => onselect(e.target.value)}
@@ -44,8 +44,9 @@ function Options(props) {
       )}
       {props.questionType == "input-number" && (
         <div>
-          <div className="t4-3">Option</div>
+          <div>Option</div>
           <input
+            className={"pp-test-option selected"}
             type="number"
             placeholder="Enter Answer Here"
             onChange={(e) => onselect(e.target.value)}
@@ -55,36 +56,17 @@ function Options(props) {
       )}
       {props.questionType == "single-select-mcq" &&
         props.data.map((item, index) => (
-          <div className={"li-body-1 "+activeClass(item)} onClick={() => {onselect(item.id);}}>
-             {/* <div className="t4-3">Option {item.id}</div> */}
-            <div
-              className={"card-bar-w10px "+activeClass(item)}
-              onClick={() => {
-                console.log("selected", item.id);
-                console.log("res", props.response);
-                onselect(item.id);
-              }}
-            />
-           
-            <div className={"pp-test-option "+activeClass(item)}>
-              <Description data={item.optionDescription} />
-            </div>
+          <div className={"pp-test-option "+ activeClass(item)} onClick={() => {onselect(item.id);}}>
+            <div className={"pp-btn-chosen "+activeClass(item)}>{activeClass(item)? <i className="fa fa-check"/>:null}</div>           
+            <Description data={item.optionDescription} />
           </div>
         ))}
       {props.questionType == "multi-select-mcq" &&
         props.data.map((item, index) => (
-          <div className={"li-body-1"} onClick={() => {onselect(item.id);}}>
+          <div className={"pp-test-option "+ activeClass(item)} onClick={() => {onselect(item.id);}}>
              {/* <div className="t4-3">Option {item.id}</div> */}
-            <div
-              className={"card-bar-w10px "+activeClass(item)}
-              onClick={() => {
-                onselect(item.id);
-              }}
-            />
-           
-            <div className={"pp-test-option "+activeClass(item)}>
+             <div className={"pp-btn-chosen "+activeClass(item)}>{activeClass(item)? <i className="fa fa-check"/>:null}</div> 
               <Description data={item.optionDescription} />
-            </div>
           </div>
         ))}
     </div>

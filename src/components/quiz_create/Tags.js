@@ -10,6 +10,7 @@ function Tags(props) {
 
   function addTag(data) {
     console.log("add tag");
+    if (!data) return
     let tags = [...props.data];
     tags.push(data);
     props.onUpdate(tags);
@@ -20,7 +21,7 @@ function Tags(props) {
     <div className="flex-raster-1">
       {props.data.map((item, index) => (
         <div className="tag-item-1">
-          <label className="tag-text">{item}</label>
+          <label id={"pp-tag-"+(index%3)}>{item}</label>
           <button onClick={() => deleteTag(index)}>
             <i className="fa fa-close" />
           </button>
@@ -33,13 +34,13 @@ function Tags(props) {
             value={tag}
             disabled={props.disabled ? true : false}
           />
-          <button
-            className="btn-circle-1"
+          <div
+            id="pp-btn-icon-secondary"
             onClick={() => addTag(tag)}
             disabled={props.disabled ? true : false}
           >
             <i className="fa fa-plus" />
-          </button>
+          </div>
         </div>
       </div>
     </div>

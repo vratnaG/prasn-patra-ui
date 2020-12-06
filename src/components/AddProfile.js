@@ -40,12 +40,12 @@ export default function AddProfile(props) {
   return (
     <div id="view">
       <div id="home_header">
-          <div id="header_tabs">
-          <div className="header_tab">{props.data ? "Update Profile" : "Create Profile"}</div>
+          <div id="h-center-1" style={{width: "90%", alignItems: "center"}}>
+          <div className="header_tab"> <div className="display-t4-1">{props.data ? "Update Profile" : "Create Profile"}</div></div>
           </div>
           <div id="header_profile" >
-          <div id="pp-btn-test" onClick={props.close}>
-              Exit
+          <div id="pp-btn-icon-secondary" onClick={props.close}>
+              X
             </div>
           </div>
         </div>
@@ -60,10 +60,10 @@ export default function AddProfile(props) {
           {view == _basic && <i className="btn-circle-1 fa fa-pencil" />}
         </div> */}
       </div>
-      <div className="vspace-0" />
+      <div className="vspace-1" />
       <div className="t4-2">
         <input
-          style={{"text-align": "center"}}
+          style={{"text-align": "center", border: "1px solid #1098F7", height: "30px", fontSize:"20px", borderRadius: "5px"}}
           placeholder="Enter Name"
           value={profDetail.name}
           onChange={(e) => setProfileAttr("name", e.target.value)}

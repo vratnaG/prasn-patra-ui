@@ -34,7 +34,6 @@ function DiscoverPage() {
   // const [searchText, setSearchText] = useState("");
   const [searchResult, setSearchResult] = useState([]);
   const [searchStatus, setSearchStatus] = useState(0);
-  const [skip, setSkip] = useState(0);
   const [detail, setDetail] = useState(false);
   const history = useHistory();
   const _inactive = 0;
@@ -42,22 +41,25 @@ function DiscoverPage() {
   const _noResultFound = 2;
   const _finished = 3;
   const _limit = 5;
+  let _skip = 0;
   var _clearResultFirst = true;
 
   function getSearchResult(searchText) {
     if (searchStatus === _loading) return;
     setSearchStatus(_loading);
 
-    console.log(skip);
+    console.log(_skip);
 
-    let skipping = 0;
-    if (!_clearResultFirst) {
-      skipping = skip;
+    if (_clearResultFirst) {
+      console.log("result cleard");
+      _skip = 0
     } else {
-      setSkip(0);
+      _skip += searchResult.length
+      console.log("skipping", _skip);
+
     }
 
-    const discUrl = `${CONF.baseUrl}user/${userProfile.userId}/prasn-patra-search/?search=${searchText}&limit=${_limit}&skip=${skipping}`;
+    const discUrl = `${CONF.baseUrl}user/${userProfile.userId}/prasn-patra-search/?search=${searchText}&limit=${_limit}&skip=${_skip}`;
     axios
       .get(discUrl)
       .then((res) => {
@@ -66,17 +68,14 @@ function DiscoverPage() {
         } else {
           if (_clearResultFirst) {
             console.log("result cleard");
-            setSearchResult(res.data);
             _clearResultFirst = !_clearResultFirst;
+            setSearchResult(res.data);
           } else {
             setSearchResult([...searchResult, ...res.data]);
           }
           res.data.length < _limit
             ? setSearchStatus(_finished)
             : setSearchStatus(_inactive);
-          const _skip = skipping + res.data.length;
-          setSkip(_skip);
-          console.log("skip", skip);
         }
       })
       .catch((err) => {
@@ -84,10 +83,8 @@ function DiscoverPage() {
       });
   }
   const handleKeyPress = (event) => {
-    if (event.key === "Enter") {
       _clearResultFirst = true;
-      getSearchResult();
-    }
+      getSearchResult(_searchText);
   };
 
   function closeDetail() {
@@ -102,9 +99,11 @@ function DiscoverPage() {
           style={{width: "strech"}}
           className="search-input-box"
           placeholder="Discover..."
-          onKeyPress={handleKeyPress}
+          // onKeyPress={handleKeyPress}
           onChange={(e) => {
-            _searchText = e.target.valu
+            _searchText = e.target.value;
+            _clearResultFirst = true;
+            getSearchResult(_searchText);
             // setSearchText(e.target.value);
           }}
         />
@@ -129,13 +128,12 @@ function DiscoverPage() {
         <SearchResult data={searchResult} showDetails={setDetail} />
       ) : null}
       {searchResult.length &&
-      searchStatus != _finished &&
-      searchStatus != _loading &&
-      searchStatus != _noResultFound ? (
+      searchStatus == _inactive ? (
         <div id="pp-discover">
           <div className="vspace-1"/>
           <button
             onClick={(e) => {
+              _clearResultFirst = false;
               getSearchResult(_searchText);
             }}
           >

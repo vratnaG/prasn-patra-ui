@@ -45,7 +45,7 @@ function Attachment(props) {
     <div className="center-v-1">
       
       <div>
-      <button className="btn-circle-1 float-right" onClick={props.close}>X</button>
+      <div id="pp-btn-icon-secondary" className="float-right" onClick={props.close}>X</div>
         <input
           type="radio"
           id="text"

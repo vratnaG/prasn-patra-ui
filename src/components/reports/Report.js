@@ -9,7 +9,7 @@ function ScoreCard(props) {
   console.log("explorer", props.report);
   const [detail, setdetail] = useState(false);
   function scoreClass(id) {
-    console.log("id", id)
+    console.log("id", id);
     if (!props.report.questionWise[id].attempted) return "un-attempted";
     if (
       props.report.questionWise[id].score ==
@@ -30,90 +30,108 @@ function ScoreCard(props) {
       {detail && <AnsDesc data={detail} close={closeDetail} />}
       {!detail && (
         <div>
+          <div className="center-v-1">
+          <div className="t4-3"><label>{DateUTC(props.report.finishedAt).toString().substr(0, 15)}</label></div>
+          <div className="t4-3"><label>{DateUTC(props.report.finishedAt).toString().substr(15, 9)}</label></div>
+          </div>
+          <div className="vspace-1"/>
           <div className="center-h-1">
-            <div className="summary-card">
-              <div className="nav t4-2">
-                <label>Marks Scored </label>
-                <label>{props.report.totalScore}</label>
+            <div className="flex-raster-1">
+              <div id="score-card">
+                <div>
+                  <label className="t4-4">Marks Scored </label>
+                </div>
+                <div style={{ alignSelf: "flex-end" }}>
+                  <label className="t4-1">{props.report.totalScore}</label>
+                </div>
               </div>
-              <div className="nav t4-2">
-                <label>Maximum Score </label>
-                <label>{props.report.totalMaxScore}</label>
+              <div id="score-card">
+                <div>
+                  <label className="t4-4">Max Score </label>
+                </div>
+                <div style={{ alignSelf: "flex-end" }}>
+                  <label className="t4-1">{props.report.totalMaxScore}</label>
+                </div>
               </div>
-              <div className="nav t4-2">
-                <label>Correct</label>
-                <label> {props.report.correct}</label>
+              <div id="score-card">
+                <div>
+                  <label className="t4-4">Correct</label>
+                </div>
+                <div style={{ alignSelf: "flex-end" }}>
+                  <label className="t4-1"> {props.report.correct}</label>
+                </div>
               </div>
-              <div className="nav t4-2">
-                <label>Partial Correct</label>
-                <label> {props.report.partialCorrect}</label>
+              <div id="score-card">
+                <div>
+                  <label className="t4-4">Partial Correct</label>
+                </div>
+                <div style={{ alignSelf: "flex-end" }}>
+                  <label className="t4-1"> {props.report.partialCorrect}</label>
+                </div>
               </div>
-              {/* <div>Incorrect {props.report.attempted}</div> */}
-              <div className="nav t4-2">
-                <label>Attempted</label>
-                <label> {props.report.attempted}</label>
+              <div id="score-card">
+                <div>
+                  <label className="t4-4">Attempted</label>
+                </div>
+                <div style={{ alignSelf: "flex-end" }}>
+                  <label className="t4-1"> {props.report.attempted}</label>
+                </div>
               </div>
-              <div className="nav t4-2">
-                <label>Un-Attempted</label>
-                <label> {props.report.unAttempted}</label>
+              <div id="score-card">
+                <div>
+                  <label className="t4-4">Total Questions </label>
+                </div>
+                <div style={{ alignSelf: "flex-end" }}>
+                  <label className="t4-1">{props.report.totalQuestion}</label>
+                </div>
               </div>
-              <div className="nav t4-2">
-                <label>Total Questions </label>
-                <label>{props.report.totalQuestion}</label>
-              </div>
-              <div className="nav t4-2">
-                <label>Time </label>
-                <label>{DateUTC(props.report.finishedAt).toLocaleDateString()}{" "}{DateUTC(props.report.finishedAt).toLocaleTimeString()}</label>
+            </div>
+          </div>
+          <div className="vspace-1"/>
+          <div className="center-h-1">
+            <div className="">
+              <div className="flex-raster-1">
+                <div id="color-card" className="correct padding-1">
+                  <div>Correct</div>
+                </div>
+                <div id="color-card" className="p-correct padding-1">
+                  <div>Partial Correct</div>
+                </div>
+                <div id="color-card" className="incorrect padding-1">
+                  <div>Incorrect</div>
+                </div>
+                <div id="color-card" className="un-attempted padding-1">
+                  <span>Unattempted</span>
+                </div>
               </div>
             </div>
           </div>
           <Heading>Question Wise</Heading>
           {props.data.map((item, i) => (
             <div>
-              <div
-                className="nav"
-              >
-                <div className="title">Section {i+1}</div>
+              <div className="test-exp-section">
+                <div className="">
+                  Section {i + 1}: {item.description.text}
+                </div>
               </div>
 
               <div className="flex-raster-1">
                 {item.questions.map((ques, j) => (
                   <div className="padding-1">
                     <div
-                      className={scoreClass(ques.id) + " square-round-1"}
+                      id="btn-round"
+                      className={scoreClass(ques.id)}
                       onClick={() => showDetail(ques)}
                     >
-                      Q {ques.id}
+                    {ques.id}
                     </div>
                   </div>
                 ))}
               </div>
+              <div className="vspace-0"/>
             </div>
           ))}
           <div className="vspace-1" />
-          <Heading>Colour Code</Heading>
-          <div className="center-h-1">
-            <div className="color-card">
-              <div className="tab-body-1">
-                <div className="nav padding-1">
-                  <div className="btn-circle-1 correct"> </div>
-                  <div className="t4-2">Correct</div>
-                </div>
-                <div className="nav padding-1">
-                  <div className="btn-circle-1 p-correct"> </div>
-                  <div className="t4-2">Partial Correct</div>
-                </div>
-                <div className="nav padding-1">
-                  <div className="btn-circle-1 incorrect"> </div>
-                  <div className="t4-2">Incorrect</div>
-                </div>
-                <div className="nav padding-1">
-                  <div className="btn-circle-1 un-attempted"> </div>
-                  <div className="t4-2">Not Attempted</div>
-                </div>
-              </div>
-            </div>
-          </div>
           <div className="vspace-1" />
         </div>
       )}

@@ -1,12 +1,18 @@
-import React, { useContext, useState, useEffect } from 'react'
-import { useParams } from 'react-router-dom/cjs/react-router-dom.min';
-import { UserContext } from '../routes';
+import React, { useContext, useState, useEffect } from "react";
+import { useParams } from "react-router-dom/cjs/react-router-dom.min";
+import { UserContext } from "../routes";
 import CONF from "../config.json";
 import { useToasts } from "react-toast-notifications";
-import axios from 'axios';
+import axios from "axios";
 
 function QuizKeyPage(props) {
-  const userProfile = useContext(UserContext);
+  // const userProfile = useContext(UserContext);
+  const userProfile = {
+    userId: "5f4f81e2f7bb967caa4c6a46",
+    sourceUserId: "guest",
+    name: "Anand",
+    avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  };
   const { addToast } = useToasts();
   const [key, setKey] = useState("NA");
   function getProtectedQuiz() {
@@ -15,22 +21,22 @@ function QuizKeyPage(props) {
     const quizUrl =
       CONF.baseUrl +
       "user/" +
-      userProfile.profile.profile.userId +
+      userProfile.userId +
       "/prasn-patra-shelf/" +
       props.quizId;
     const headers = {
       "quiz-key": key,
     };
 
-    axios.get(quizUrl, { headers: headers })
+    axios
+      .get(quizUrl, { headers: headers })
       .then((data) => {
-        data.status == 200 ? props.success(data.data) : null
-        data.status == 403 ? failedQuizKey() : null
+        props.success(data.data);
       })
       .catch((error) => {
-        alert(JSON.stringify(error))
+        if (error.message == "Request failed with status code 403")
+          failedQuizKey();
       });
-
   }
 
   function failedQuizKey() {
@@ -38,7 +44,7 @@ function QuizKeyPage(props) {
     addToast(
       <div>
         <div className="t4-3">Invalid Key</div> Please provide correct key
-          </div>,
+      </div>,
       {
         appearance: "error",
         autoDismiss: true,
@@ -46,19 +52,37 @@ function QuizKeyPage(props) {
     );
   }
 
-
   return (
     <div>
-      <div className="display-t4-1">Protected Quiz</div>
+      <div id="home_header">
+        <div id="header_tabs">
+          <div className="header_tab">
+            <div className="display-t4-1">Protected Quiz</div>
+          </div>
+        </div>
+        <div id="header_profile">
+          <div id="pp-btn-secondary" onClick={props.close}>
+            Exit
+          </div>
+        </div>
+      </div>
+      <div id="home_tab_panel t4-2" className="center-v-1">
       <div className="vspace-1" />
-      <input
-        type="number"
-        placeholder="input quiz key"
-        onChange={(e) => setKey(e.target.value)}
-      />
-      <button onClick={getProtectedQuiz}>Go</button>
+        This Quiz is protected. Please enter key!
+        <div className="vspace-1" />
+        <input
+          type="number"
+          style={{"text-align": "center"}}
+          placeholder="Enter quiz key"
+          onChange={(e) => setKey(e.target.value)}
+        />
+         <div className="vspace-1" />
+        <div id="pp-btn-secondary" onClick={getProtectedQuiz}>
+          Go
+        </div>
+      </div>
     </div>
-  )
+  );
 }
 
-export default QuizKeyPage
+export default QuizKeyPage;

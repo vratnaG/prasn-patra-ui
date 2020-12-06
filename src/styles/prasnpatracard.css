@@ -3,11 +3,12 @@
     /* flex: 1 1 10vw; */
     flex-direction: column; /* mobile view */
     width: 98%;
+    margin-left: 10px;
     margin-bottom: 10px;
     border-radius: 20px;
     padding: 5px;
-    background-color: var(--main-comp-color);
-    /* border: 1px solid var(--main-text-color); */
+    /* background-color: var(--main-comp-color); */
+    /* border: 1px solid white; */
 }
 
 #pp-overall{
@@ -196,6 +197,67 @@ div.i {
     /* overflow: auto; */
 }
 
+#score-card{
+    display: flex;
+    justify-content: center;
+    /* flex-direction: row;
+    flex-wrap: wrap; */
+    width: 100px;
+    height: 80px;
+    padding: 5px;
+    border-radius: 10px;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    background-color: var(--main-comp-color);
+}
+#btn-round{
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    height: 50px;
+    width: 50px;
+    border-radius: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+    font-size: var(--font-subtitle-size);
+    font-weight: bold;
+    margin-left: 10px;
+    margin-bottom: 10px;
+}
+.correct{
+    border: 3px solid green;
+    color: var(--ques-text-correct);
+    background-color: var(--main-color);
+}
+.incorrect{
+    border: 3px solid red;
+    color: var(--ques-text-incorrect);
+    background-color: var(--main-color);
+}
+.p-correct{
+    border: 2px solid mediumaquamarine;
+    color: var(--ques-text-p-correct);
+    background-color: var(--main-color);
+}
+.un-attempted{
+    border: 2px solid grey;
+    color: var(--ques-text-unattempted);
+    background-color: var(--main-color);
+}
+
+#color-card{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100px;
+    height: 60px;
+    padding: 5px;
+    border-radius: 10px;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    background-color: var(--main-comp-color);
+}
 @media(max-width: 500){
     #pp-display-card{
         flex-direction: column;

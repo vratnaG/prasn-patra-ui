@@ -131,7 +131,7 @@ function QcStart(props) {
       {view==_editView &&<div> <div className="nav header-1">
         <button
           id="back_button"
-          onClick={() => history.push("/?view=quiz_bank")}
+          onClick={() => history.push("/?view=2")}
         >
           <i className="fa fa-chevron-left" />
         </button>
@@ -175,23 +175,25 @@ function QcStart(props) {
               </Popup>
             </div>
             <div className="li-content-1">
-              <div className="title">
-                <TextArea
-                  // style={titleStyle}
+              <div id="pp-title">
+                <input
+                  style={{width: "strech"}}
+                  className="search-input-box"
                   type="text"
                   value={props.prasnPatra.title}
                   placeholder="Enter title"
-                  updateText={(value) => updateQuiz("title", value)}
+                  onChange={(e) => updateQuiz("title", e.target.value)}
                   disabled={props.disabled?true:false}
                 />
               </div>
               <div className="category">
-                <TextArea
-                  // style={categoryStyle}
+                <input
+                  style={{width: "strech"}}
+                  className="search-input-box"
                   type="text"
                   value={props.prasnPatra.category}
                   placeholder="Enter category"
-                  updateText={(value) => updateQuiz("category", value)}
+                  onChange={(e) => updateQuiz("category", e.target.value)}
                   disabled={props.disabled?true:false}
                 />
               </div>

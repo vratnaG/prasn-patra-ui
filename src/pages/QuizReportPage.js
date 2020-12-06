@@ -15,7 +15,8 @@ function QuizReportPage() {
     name: "Anand",
     avatarUrl: "5f831e91ffdbacb6d859cd6c",
   };
-
+  const [touchStart, setTouchStart] = useState(0);
+  const [touchEnd, setTouchEnd] = useState(0);
   const [result, setResult] = useState(null);
   const [prasnPatra, setPrasnPatra] = useState(null);
   const [reportCursor, setReportCursor] = useState(0);
@@ -23,23 +24,37 @@ function QuizReportPage() {
   let { quizId } = useParams();
   const history = useHistory();
   useEffect(() => {
-    const evalUrl = CONF.baseUrl + "user/" + userProfile.userId + "/quizbank/" + quizId + "/evaluate"
-    const quizUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra-shelf/" + quizId +"/answers/"
+    const evalUrl =
+      CONF.baseUrl +
+      "user/" +
+      userProfile.userId +
+      "/quizbank/" +
+      quizId +
+      "/evaluate";
+    const quizUrl =
+      CONF.baseUrl +
+      "user/" +
+      userProfile.userId +
+      "/prasn-patra-shelf/" +
+      quizId +
+      "/answers/";
 
-    axios.get(evalUrl)
+    axios
+      .get(evalUrl)
       .then((data) => {
         setResult(data.data);
         setReportCursor(Math.max(data.data.length - 1, 0));
       })
       .catch((err) => {
-        alert(JSON.stringify(err))
+        alert(JSON.stringify(err));
       });
-    axios.get(quizUrl)
+    axios
+      .get(quizUrl)
       .then((data) => {
         setPrasnPatra(data.data);
       })
       .catch((err) => {
-        alert(JSON.stringify(err))
+        alert(JSON.stringify(err));
       });
 
     return () => {
@@ -57,42 +72,68 @@ function QuizReportPage() {
     if (cursor >= 0) setReportCursor(cursor);
   }
 
+
+
+function handleTouchStart(e) {
+    setTouchStart(e.targetTouches[0].clientX);
+}
+
+function handleTouchMove(e) {
+    setTouchEnd(e.targetTouches[0].clientX);
+}
+
+function handleTouchEnd() {
+    if (touchStart - touchEnd > 100) {
+        // do your stuff here for left swipe
+        prevReport()
+    }
+
+    if (touchStart - touchEnd < -100) {
+        // do your stuff here for right swipe
+        nextReport();
+    }
+}
+
   return (
     <div id="view">
-      <div className="header-1 nav">
-        <button
-          onClick={() => history.push("/")}
-        >
-          <i className="fa fa-chevron-left" />
-        </button>
+      <div id="home_header">
+        <div id="header_tabs">
+          <div className="header_tab">
+            <div className="display-t4-1">Score Card</div>
+          </div>
+        </div>
+        <div id="header_profile">
+          <div id="pp-btn-icon-secondary" onClick={() => history.push("/")}>
+            X
+          </div>
+        </div>
       </div>
-      <h3>Report Card</h3>
-
-      <div className="content-container">
-        <div className="left-content"></div>
-        <div className="main-content">
+      <div id="home_tab_panel">
+        <div className="home_tab_panel" onTouchEnd={handleTouchEnd} onTouchStart={handleTouchStart} onTouchMove={handleTouchMove}>
           {!(prasnPatra && result) && <Loading />}
           {prasnPatra && result && (
-            <div >
+            <div>
               <div className="flex-space-around">
-                <button className="t4-1" onClick={() => nextReport()}>
+                <div className="t4-1" onClick={() => nextReport()}>
                   <i className="fa fa-caret-left" />
-                </button>
-                <div className="btn-circle-1">{reportCursor + 1}</div>
+                </div>
+                <div id="pp-btn-icon-secondary">{reportCursor + 1}</div>
                 {/* {new Date(result[reportCursor].datetime).toString()} */}
 
-                <button className="t4-1" onClick={() => prevReport()}>
+                <div className="t4-1" onClick={() => prevReport()}>
                   <i className="fa fa-caret-right" />
-                </button>
+                </div>
               </div>
               <div className="vspace-1" />
-              <Report data={prasnPatra.sections} report={result[reportCursor]} />
+              <Report
+                data={prasnPatra.sections}
+                report={result[reportCursor]}
+              />
             </div>
           )}
         </div>
-        <div className='right-content'></div>
       </div>
-      <div className="footer-1 center-v-1"><Language /></div>
+      {/* <div className="footer-1 center-v-1"><Language /></div> */}
     </div>
   );
 }
