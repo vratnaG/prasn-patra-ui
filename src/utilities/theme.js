@@ -37,8 +37,8 @@ function setTheme(d) {
         "--main-text-comp-color",
         "#2D313E"
       );
-      document.documentElement.style.setProperty("--ques-text-correct", "green" )
-      document.documentElement.style.setProperty("--ques-text-incorrect", "red" )
+      document.documentElement.style.setProperty("--ques-text-correct", "#00CC80" )
+      document.documentElement.style.setProperty("--ques-text-incorrect", "coral" )
       document.documentElement.style.setProperty("--ques-text-p-correct", "mediumaquamarine" )
       document.documentElement.style.setProperty("--ques-text-unattempted", "grey" )
     }

@@ -224,13 +224,14 @@ div.i {
     margin-left: 10px;
     margin-bottom: 10px;
 }
-.correct{
-    border: 3px solid green;
+.correct, .n-correct{
+    border: 3px solid #00CC80;;
     color: var(--ques-text-correct);
     background-color: var(--main-color);
 }
+
 .incorrect{
-    border: 3px solid red;
+    border: 3px solid coral;
     color: var(--ques-text-incorrect);
     background-color: var(--main-color);
 }

@@ -1,40 +1,44 @@
 import React from "react";
 import Heading from "../Heading";
 import Description from "../quiz_test/Description";
+import AnsOptions from "./AnsOptions";
 
-function GetAns(props) {
-  return (<div>
-    {(props.type === 'single-select-mcq' || props.type === 'multi-select-mcq') && props.data.map((value) => value.correctAnswer === "yes" ? <Description data={value.optionDescription} /> : null)}
-    {(props.type === 'input-number' || props.type === 'input-text') && props.data[0].correctAnswer}
-  </div>);
-}
 function AnsDesc(props) {
-  console.log('check data', props);
+  console.log("check data", props);
   const answer = props.data.options;
-  console.log('check ans', answer);
+  console.log("check ans", answer);
+  function correct_answers(options){
+    let ans = []
+    for (const [key, value] of Object.entries(options)) {
+      console.log(key, value);
+      if (value.correctAnswer == 'yes'){
+          ans.push(value.id)
+      }
+    }
+    return ans
+  }
+  
 
   return (
     <div>
-      <div className="top-start">
-        <div className="header-1 nav">
-          <button onClick={() => props.close()}>
-            <i className="fa fa-chevron-left" />
-          </button>
-        </div>
-        <div className="content-container">
-          <div className="left-content"></div>
-          <div className="main-content">
-            <Heading>Question Description</Heading>
-            <Description data={props.data.questionDescription} />
-            <Heading>Correct Answer</Heading>
-            <GetAns data={answer} type={props.data.type} />
-            <Heading>Answer Description</Heading>
-            <Description data={props.data.answerDescription} />
-          </div>
-          <div className="right-content"></div>
+      <div id="pp-btn-icon-secondary" onClick={() => props.close()}>
+        X
+      </div>
+      <div id="home_tab_panel">
+        <div className="home_tab_panel" style={{display: "flex",  flexDirection: "column"}}>
+          <div className="t4-2">Question {props.data.id}</div>
+          <Description data={props.data.questionDescription} />
+          <AnsOptions data={props.data.options}
+              type={props.data.type}
+              response={props.response}
+              saveResponse={()=>console.log("ok")}
+              questionId={props.data.id}
+              questionType={props.data.type}/>
+          <Heading>Answer Description</Heading>
+          <Description data={props.data.answerDescription} />
         </div>
       </div>
-    </div >
+    </div>
   );
 }
 

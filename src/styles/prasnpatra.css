@@ -8,8 +8,8 @@
     --font-title-size: 20px;
     --font-subtitle-size: 18px;
     --font-text-size: 14px;
-    --ques-text-correct: green;
-    --ques-text-incorrect: red;
+    --ques-text-correct: #00CC80;;
+    --ques-text-incorrect: coral;
     --ques-text-p-correct: mediumaquamarine;
     --ques-text-unattempted: grey;
     --web-view-ids: iPhone_XR_XS_Max_11__2;
@@ -52,7 +52,12 @@
     /* bottom: 0px; */
     width: 100%;
 }
-
+.fixed-up{
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+}
 #home_header{
     position: sticky;
     display: flex;

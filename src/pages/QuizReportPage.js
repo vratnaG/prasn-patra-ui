@@ -6,6 +6,7 @@ import Loading from "../components/Loading";
 import { UserContext } from "../routes";
 import { Language } from "./LanguagePage";
 import axios from "axios";
+import AnsDesc from "../components/reports/AnsDesc";
 
 function QuizReportPage() {
   // const userProfile = useContext(UserContext)
@@ -20,7 +21,7 @@ function QuizReportPage() {
   const [result, setResult] = useState(null);
   const [prasnPatra, setPrasnPatra] = useState(null);
   const [reportCursor, setReportCursor] = useState(0);
-
+  const [detailView, setDetailView] = useState(false)
   let { quizId } = useParams();
   const history = useHistory();
   useEffect(() => {
@@ -95,8 +96,16 @@ function handleTouchEnd() {
 }
 
   return (
-    <div id="view">
-      <div id="home_header">
+    <div>
+      <div id="view">
+      {detailView &&
+            <AnsDesc
+              section={detailView.section}
+              data={detailView.data}
+              response={result[reportCursor].userResponse}
+              close={()=>setDetailView(false)}
+            />}
+      {!detailView && <div id="home_header">
         <div id="header_tabs">
           <div className="header_tab">
             <div className="display-t4-1">Score Card</div>
@@ -107,11 +116,11 @@ function handleTouchEnd() {
             X
           </div>
         </div>
-      </div>
+      </div>}
       <div id="home_tab_panel">
         <div className="home_tab_panel" onTouchEnd={handleTouchEnd} onTouchStart={handleTouchStart} onTouchMove={handleTouchMove}>
           {!(prasnPatra && result) && <Loading />}
-          {prasnPatra && result && (
+          {prasnPatra && result && detailView == false &&(
             <div>
               <div className="flex-space-around">
                 <div className="t4-1" onClick={() => nextReport()}>
@@ -128,12 +137,13 @@ function handleTouchEnd() {
               <Report
                 data={prasnPatra.sections}
                 report={result[reportCursor]}
+                showDetail={(e)=>setDetailView(e)}
               />
             </div>
           )}
+          </div>
         </div>
       </div>
-      {/* <div className="footer-1 center-v-1"><Language /></div> */}
     </div>
   );
 }

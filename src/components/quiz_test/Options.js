@@ -32,9 +32,8 @@ function Options(props) {
     <div id="pp-options-list">
       {props.questionType == "input-text" && (
         <div>
-          <div>Option</div>
           <input
-            className={"pp-test-option selected"} 
+            className={"pp-test-option "+activeClass(props.data[0])} 
             type="text"
             placeholder="Enter Answer Here"
             onChange={(e) => onselect(e.target.value)}
@@ -46,7 +45,7 @@ function Options(props) {
         <div>
           <div>Option</div>
           <input
-            className={"pp-test-option selected"}
+            className={"pp-test-option "+activeClass(props.data[0])} 
             type="number"
             placeholder="Enter Answer Here"
             onChange={(e) => onselect(e.target.value)}

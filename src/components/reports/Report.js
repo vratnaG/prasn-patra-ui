@@ -25,10 +25,9 @@ function ScoreCard(props) {
   function showDetail(data) {
     setdetail(data);
   }
+
   return (
-    <div>
-      {detail && <AnsDesc data={detail} close={closeDetail} />}
-      {!detail && (
+    <div >
         <div>
           <div className="center-v-1">
           <div className="t4-3"><label>{DateUTC(props.report.finishedAt).toString().substr(0, 15)}</label></div>
@@ -121,7 +120,7 @@ function ScoreCard(props) {
                     <div
                       id="btn-round"
                       className={scoreClass(ques.id)}
-                      onClick={() => showDetail(ques)}
+                      onClick={() => props.showDetail({sec:i, data: ques})}
                     >
                     {ques.id}
                     </div>
@@ -134,7 +133,6 @@ function ScoreCard(props) {
           <div className="vspace-1" />
           <div className="vspace-1" />
         </div>
-      )}
     </div>
   );
 }

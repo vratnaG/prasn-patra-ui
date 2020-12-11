@@ -224,6 +224,8 @@ function ExamRunner(props) {
               submitQuiz={submitQuiz}
               startedAt={_startedAt}
               timer={timer}
+              response={ppResponse}
+              saveResponse={saveResponse}
               explorerdata={prasnPatra.sections}
               setExplorerView={setExplorerView}
               slide={slide}
