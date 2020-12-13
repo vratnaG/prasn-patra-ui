@@ -2,19 +2,19 @@ import React, { useState, useEffect, useContext } from "react";
 import Loading from "../components/Loading";
 import { useParams, useHistory } from "react-router";
 import CONF from "../config.json";
-import { UserContext } from "../routes";
+import { UserContext } from "../PrasnPatraRoutes";
 import QuizKeyPage from "./QuizKeyRequired";
 import ExamRunner from "../components/ExamRunner";
 import axios from "axios";
 
 function QuizTestPage() {
-  // const userProfile = useContext(UserContext);
-  const userProfile = {
-    userId: "5f4f81e2f7bb967caa4c6a46",
-    sourceUserId: "guest",
-    name: "Anand",
-    avatarUrl: "5f831e91ffdbacb6d859cd6c",
-  };
+  const userProfile = useContext(UserContext);
+  // const userProfile = {
+  //   userId: "5f4f81e2f7bb967caa4c6a46",
+  //   sourceUserId: "guest",
+  //   name: "Anand",
+  //   avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  // };
 
   const history = useHistory();
   const [isBackButtonClicked, setBackButtonPress] = useState(false);

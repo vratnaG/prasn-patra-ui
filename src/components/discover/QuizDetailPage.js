@@ -2,7 +2,7 @@ import React, { useEffect, useContext, useReducer } from "react";
 import { useHistory } from "react-router";
 import imgUrlResolver, { apiReducer } from "../../utilities/api";
 import Loading from "../Loading";
-import { UserContext } from "../../routes";
+import { UserContext } from "../../PrasnPatraRoutes";
 import { useTranslation } from "react-i18next";
 import CONF from '../../config.json';
 import axios from "axios";
@@ -15,13 +15,13 @@ const initialState = {
 };
 
 function QuizDetailPage(props) {
-  // const userProfile = useContext(UserContext)
-  const userProfile = {
-    userId: "5f4f81e2f7bb967caa4c6a46",
-    sourceUserId: "guest",
-    name: "Anand",
-    avatarUrl: "5f831e91ffdbacb6d859cd6c",
-  };
+  const userProfile = useContext(UserContext)
+  // const userProfile = {
+  //   userId: "5f4f81e2f7bb967caa4c6a46",
+  //   sourceUserId: "guest",
+  //   name: "Anand",
+  //   avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  // };
   const history = useHistory();
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(apiReducer, initialState);

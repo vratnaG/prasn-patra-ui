@@ -101,7 +101,7 @@ function AppRouter() {
         onRefresh={handleRefresh}
       >
         <UserContext.Provider
-          value={{ profile: user, profileDispatch: dispatch }}
+          value={{ profile: user, dispatch: dispatch }}
         >
           <Router>
             <Switch>

@@ -6,7 +6,7 @@ import { useHistory } from "react-router";
 import Loading from "../Loading";
 import { useTranslation } from "react-i18next";
 import axios from "axios";
-import { UserContext } from "../../routes";
+import { UserContext } from "../../PrasnPatraRoutes";
 
 function QuizListContainer(props) {
   //console.log("del", props.data);
@@ -39,13 +39,13 @@ const reducer = (state, action) => {
 };
 
 function QuizShelf() {
-  // const userProfile = useContext(UserContext)
-  const userProfile = {
-    userId: "5f4f81e2f7bb967caa4c6a46",
-    sourceUserId: "guest",
-    name: "Anand",
-    avatarUrl: "5f831e91ffdbacb6d859cd6c",
-  };
+  const userProfile = useContext(UserContext)
+  // const userProfile = {
+  //   userId: "5f4f81e2f7bb967caa4c6a46",
+  //   sourceUserId: "guest",
+  //   name: "Anand",
+  //   avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  // };
   const history = useHistory();
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(reducer, initialState);

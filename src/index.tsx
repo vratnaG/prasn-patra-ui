@@ -7,6 +7,7 @@ import "./styles/fonts.css";
 import "./styles/cards.css";
 import "./styles/prasnpatra.css";
 import "./styles/prasnpatratest.css";
+import "./styles/prasnpatracard.css";
 
 import TranslationService from "./services/TranslationService";
 import PrasnPatraRoutes from "./PrasnPatraRoutes";

@@ -4,7 +4,7 @@ import CONF from "../config.json";
 import Popup from "reactjs-popup";
 import imgUrlResolver from '../utilities/api';
 import { useTranslation } from "react-i18next";
-import { UserContext } from "../routes";
+import { UserContext } from "../PrasnPatraRoutes";
 import EditLogoPopup from "../components/EditLogoPopup";
 import axios from "axios";
 
@@ -24,13 +24,13 @@ const initialState = {
 };
 
 function QuizCreatePage() {
-  // const userProfile = useContext(UserContext)
-  const userProfile = {
-    userId: "5f4f81e2f7bb967caa4c6a46",
-    sourceUserId: "guest",
-    name: "Anand",
-    avatarUrl: "5f831e91ffdbacb6d859cd6c",
-  };
+  const userProfile = useContext(UserContext)
+  // const userProfile = {
+  //   userId: "5f4f81e2f7bb967caa4c6a46",
+  //   sourceUserId: "guest",
+  //   name: "Anand",
+  //   avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  // };
   const { t } = useTranslation();
   const history = useHistory();
 

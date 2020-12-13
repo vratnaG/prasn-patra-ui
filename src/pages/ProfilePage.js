@@ -1,21 +1,16 @@
 import React, { useState, useContext, useEffect } from "react";
 import CONF from "../config.json";
-import { UserContext } from "../routes";
+import { UserContext } from "../PrasnPatraRoutes";
 import Loading from "../components/Loading";
 import AddProfile from "../components/AddProfile";
 import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
 import { useToasts } from "react-toast-notifications";
 import imgUrlResolver from "../utilities/api";
+import {logout} from "../authProvider.tsx";
 import axios from "axios";
 function Profiles(props) {
   const edit = true;
   const view = false;
-  const userProfile = {
-    userId: "5f4f81e2f7bb967caa4c6a46",
-    sourceUserId: "guest",
-    name: "Anand",
-    avatarUrl: "5f831e91ffdbacb6d859cd6c",
-  };
   return (
     <div>
       <div className="vspace-0" />
@@ -71,13 +66,13 @@ function Profiles(props) {
 }
 
 export default function ProfilePage(props) {
-  // const profile = useContext(UserContext);
-  const userProfile = {
-    userId: "5f4f81e2f7bb967caa4c6a46",
-    sourceUserId: "guest",
-    name: "Anand",
-    avatarUrl: "5f831e91ffdbacb6d859cd6c",
-  };
+  const userProfile = useContext(UserContext);
+  // const userProfile = {
+  //   userId: "5f4f81e2f7bb967caa4c6a46",
+  //   masterUserId: "guest",
+  //   name: "Anand",
+  //   avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  // };
   const history = useHistory();
   const [view, setView] = useState(0);
   const [manageProfile, setManageProfile] = useState(false);
@@ -104,9 +99,10 @@ export default function ProfilePage(props) {
   }
   useEffect(() => {
     console.log("user context", userProfile);
+    if(!userProfile.masterUserId) return;
 
-    const url = CONF.baseUrl + "user/" + userProfile.sourceUserId + "/profile";
-    if (userProfile.sourceUserId && userProfile.sourceUserId != "unknown")
+    const url = CONF.baseUrl + "user/" + userProfile.masterUserId + "/profile";
+    if (userProfile.masterUserId && userProfile.masterUserId != "unknown")
       axios
         .get(url)
         .then((data) => {
@@ -134,10 +130,10 @@ export default function ProfilePage(props) {
     return () => {
       console.log("cleanup");
     };
-  }, []);
+  }, [userProfile]);
 
   function loadProfiles() {
-    const url = CONF.baseUrl + "user/" + userProfile.sourceUserId + "/profile";
+    const url = CONF.baseUrl + "user/" + userProfile.masterUserId + "/profile";
     axios
       .get(url)
       .then((data) => {
@@ -165,7 +161,7 @@ export default function ProfilePage(props) {
   }
 
   function createNewProfile(data) {
-    const url = CONF.baseUrl + "user/" + userProfile.sourceUserId + "/profile";
+    const url = CONF.baseUrl + "user/" + userProfile.masterUserId + "/profile";
     axios
       .post(url, data)
       .then((data) => {
@@ -179,10 +175,10 @@ export default function ProfilePage(props) {
 
   function setProfile(value) {
     console.log("setting session storage ");
-    console.log(userProfile.sourceUserId, JSON.stringify(value));
-    const username = userProfile.sourceUserId;
-    localStorage.setItem(username, JSON.stringify(value));
-    // profile.profileDispatch({ type: "profile", data: value });
+    console.log(userProfile.masterUserId, JSON.stringify(value));
+    const masterUserId = userProfile.masterUserId;
+    localStorage.setItem(masterUserId, JSON.stringify(value));
+    userProfile.dispatch({ type: "profile", data: value });
     addToast(
       <div>
         <div className="t4-3">{value.name}</div> profile is set
@@ -196,9 +192,10 @@ export default function ProfilePage(props) {
   }
 
   function logOut() {
-    const username = userProfile.sourceUserId;
+    const username = userProfile.masterUserId;
     console.log("clearing local storage", username);
-    localStorage.removeItem(username);
+    localStorage.removeItem("userProfile");
+    localStorage.removeItem("token")
     history.push("/log-out");
   }
 
@@ -212,12 +209,12 @@ export default function ProfilePage(props) {
     if (!confirmed) return;
     console.log("deleting...", id, userProfile);
     const url =
-      CONF.baseUrl + "user/" + userProfile.sourceUserId + "/profile/" + id;
+      CONF.baseUrl + "user/" + userProfile.masterUserId + "/profile/" + id;
 
     axios
       .delete(url)
       .then((data) => {
-        // if (userProfile.userId == id) profile.profileDispatch({ type: "profile", data: undefined });
+        if (userProfile.userId == id) profile.dispatch({ type: "profile", data: {userId: null} });
         loadProfiles();
         addToast(
           <div>
@@ -240,7 +237,7 @@ export default function ProfilePage(props) {
     const url =
       CONF.baseUrl +
       "user/" +
-      userProfile.sourceUserId +
+      userProfile.masterUserId +
       "/profile/" +
       data.userId;
     const headers = { "access-token": sessionStorage.getItem("token") };
@@ -302,7 +299,7 @@ export default function ProfilePage(props) {
             </div>
             <div id="header_profile">
               
-              <div id="pp-btn-test" onClick={logOut}>
+              <div id="pp-btn-test" onClick={()=>{logout(); history.push("/login")}}>
                 Logout
               </div>
             </div>

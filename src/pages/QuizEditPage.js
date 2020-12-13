@@ -7,7 +7,7 @@ import QcOption from "../components/quiz_create/QcOption";
 import Publish from "../components/quiz_create/Publish";
 import CONF from "../config.json";
 import { useParams } from "react-router-dom";
-import { UserContext } from "../routes";
+import { UserContext } from "../PrasnPatraRoutes";
 import { useToasts } from 'react-toast-notifications'
 import axios from "axios";
 
@@ -43,13 +43,13 @@ const reducer = (state, action) => {
 };
 
 function QuizEditPage() {
-  // const userProfile = useContext(UserContext);
-  const userProfile = {
-    userId: "5f4f81e2f7bb967caa4c6a46",
-    sourceUserId: "guest",
-    name: "Anand",
-    avatarUrl: "5f831e91ffdbacb6d859cd6c",
-  };
+  const userProfile = useContext(UserContext);
+  // const userProfile = {
+  //   userId: "5f4f81e2f7bb967caa4c6a46",
+  //   sourceUserId: "guest",
+  //   name: "Anand",
+  //   avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  // };
   const [state, dispatch] = useReducer(reducer, initialState);
   let { quizId } = useParams();
   const { addToast } = useToasts();

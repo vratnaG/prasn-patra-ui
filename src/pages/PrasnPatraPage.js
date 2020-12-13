@@ -1,14 +1,13 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Tabs, useTabState, usePanelState } from "../utilities/tabView";
 import { useTranslation } from "react-i18next";
 import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
-import PrasnPatraCard from "./PrasnPatraCard";
 import QuizShelf from "../components/home/QuizShelf";
 import setTheme from "../utilities/theme";
 import imgUrlResolver from "../utilities/api";
 import DiscoverPage from "./DiscoverPage";
 import QuizBank from "../components/home/QuizBank";
-import PpLogo from "../assets/PpLogo";
+import { UserContext } from "../PrasnPatraRoutes";
 const Tab = ({ children }) => {
   const { isActive, onClick } = useTabState();
   // const isActive = usePanelState();
@@ -30,12 +29,13 @@ const Panel = ({ children }) => {
 export default function PrasnPatraPage() {
   const { t } = useTranslation();
   const history = useHistory();
-  const userProfile = {
-    userId: "5f4f81e2f7bb967caa4c6a46",
-    sourceUserId: "guest",
-    name: "Anand",
-    avatarUrl: "5f831e91ffdbacb6d859cd6c",
-  };
+  const userProfile = useContext(UserContext)
+  // const userProfile = {
+  //   userId: "5f4f81e2f7bb967caa4c6a46",
+  //   sourceUserId: "guest",
+  //   name: "Anand",
+  //   avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  // };
 
   return (
     <div id="view">

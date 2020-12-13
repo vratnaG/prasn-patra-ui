@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { useHistory, useParams } from 'react-router';
 import Heading from '../components/Heading'
-import { UserContext } from '../routes';
+import { UserContext } from '../PrasnPatraRoutes';
 import CONF from "../config.json";
 import axios from 'axios'
 import CalendarView from './CalendarView';
@@ -18,13 +18,13 @@ const _loadingView = 2
 
 function StatsPage() {
 
-    // const userProfile = useContext(UserContext)
-    const userProfile = {
-        userId: "5f4f81e2f7bb967caa4c6a46",
-        sourceUserId: "guest",
-        name: "Anand",
-        avatarUrl: "5f831e91ffdbacb6d859cd6c",
-      };
+    const userProfile = useContext(UserContext)
+    // const userProfile = {
+    //     userId: "5f4f81e2f7bb967caa4c6a46",
+    //     sourceUserId: "guest",
+    //     name: "Anand",
+    //     avatarUrl: "5f831e91ffdbacb6d859cd6c",
+    //   };
     let { ppId } = useParams();
     const [count, setCount] = useState([])
     const history = useHistory();

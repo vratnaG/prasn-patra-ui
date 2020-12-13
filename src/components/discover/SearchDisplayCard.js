@@ -2,20 +2,20 @@ import React, { useState, useContext } from "react";
 import axios from "axios";
 import CONF from "../../config.json";
 import { useHistory } from "react-router";
-import { UserContext } from '../../routes';
+import { UserContext } from '../../PrasnPatraRoutes';
 import Popup from "reactjs-popup";
 import { useToasts } from "react-toast-notifications";
 import { useTranslation } from "react-i18next";
 import imgUrlResolver from "../../utilities/api";
 import truncate from "../../utilities/queryString";
 function SearchDisplayCard(props) {
-  // const userProfile = useContext(UserContext)
-  const userProfile = {
-    userId: "5f4f81e2f7bb967caa4c6a46",
-    sourceUserId: "guest",
-    name: "Anand",
-    avatarUrl: "5f831e91ffdbacb6d859cd6c",
-  };
+  const userProfile = useContext(UserContext)
+  // const userProfile = {
+  //   userId: "5f4f81e2f7bb967caa4c6a46",
+  //   sourceUserId: "guest",
+  //   name: "Anand",
+  //   avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  // };
   var keyvalue = null;
   const { addToast } = useToasts();
   const {t} = useTranslation();

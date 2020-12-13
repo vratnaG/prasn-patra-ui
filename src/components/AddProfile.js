@@ -108,16 +108,6 @@ export default function AddProfile(props) {
           </div> */}
         </div>
       <div className="vspace-0" />
-      {/* <div>
-        <select
-          value={profDetail.relation}
-          onChange={(e) => setProfileAttr("relation", e.target.value)}
-        >
-          <option value="self">Self</option>
-          <option value="son">Son</option>
-          <option value="daughter">Daughter</option>
-        </select>
-      </div> */}
       <div className="vspace-1" />
 
         <div id="pp-btn-primary" onClick={onCreate}>
