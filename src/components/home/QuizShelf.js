@@ -7,7 +7,7 @@ import Loading from "../Loading";
 import { useTranslation } from "react-i18next";
 import axios from "axios";
 import { UserContext } from "../../PrasnPatraRoutes";
-
+import {authFetch} from "../../authProvider.tsx"
 function QuizListContainer(props) {
   //console.log("del", props.data);
   return props.data.length ? (
@@ -63,18 +63,27 @@ function QuizShelf() {
   useEffect(() => {
     console.log("quiz_shelf:", state);
     const shelfUrl = `${CONF.baseUrl}user/${userProfile.userId}/prasn-patra-shelf/?skip=${skip}&limit=${_limit}`;
-    axios
-      .get(shelfUrl)
-      .then((response) => {
-        response.data.length < _limit ? setShowMore(false) : null;
-        dispatch({
-          type: "FETCH_SUCCESS",
-          payload: [...state.data, ...response.data],
-        });
-      })
-      .catch((error) => {
-        dispatch({ type: "FETCH_ERROR" });
+    authFetch(shelfUrl)
+    .then(r=>r.json())
+    .then(r =>{
+      r < _limit ? setShowMore(false) : null;
+      dispatch({
+        type: "FETCH_SUCCESS",
+        payload: [...state.data, ...r],
       });
+    })
+    // axios
+    //   .get(shelfUrl)
+    //   .then((response) => {
+    //     response.data.length < _limit ? setShowMore(false) : null;
+    //     dispatch({
+    //       type: "FETCH_SUCCESS",
+    //       payload: [...state.data, ...response.data],
+    //     });
+    //   })
+    //   .catch((error) => {
+    //     dispatch({ type: "FETCH_ERROR" });
+    //   });
   }, [skip]);
 
   function delFromQuizshelf(quesId) {

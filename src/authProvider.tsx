@@ -37,16 +37,45 @@ const createTokenProvider = () => {
         }
     
         if (isExpired(getExpirationDate(_token.accessToken))) {
-            const updatedToken = await fetch(CONF.baseUrl+'update-token/', {
+            const headers = {Authorization: `Bearer ${_token.refreshToken}`}
+            const updatedToken = await fetch(CONF.baseUrl+'token-refresh/', {
                 method: 'POST',
-                body: _token.refreshToken
-            })
+                body: _token.refreshToken,
+                headers: headers
+            } )
                 .then(r => r.json());
-    
+            updatedToken["refreshToken"] = _token.refreshToken
             setToken(updatedToken);
         }
     
         return _token && _token.accessToken;
+    };
+    const revokeToken = async () => {
+        if (!_token) {
+            return null;
+        }
+    
+        if (!isExpired(getExpirationDate(_token.accessToken))) {
+            const headers = {Authorization: `Bearer ${_token.accessToken}`}
+            const response = await fetch(CONF.baseUrl+'access-revoke/', {
+                method: 'DELETE',
+                body: null,
+                headers: headers
+            } )
+                .then(r => r.json());
+        }
+
+        if (!isExpired(getExpirationDate(_token.refreshToken))) {
+            const headers = {Authorization: `Bearer ${_token.refreshToken}`}
+            const response = await fetch(CONF.baseUrl+'refresh-revoke/', {
+                method: 'DELETE',
+                body: null,
+                headers: headers
+            } )
+                .then(r => r.json());
+        }
+        setToken(null);
+        return _token;
     };
     const isLoggedIn = () => {
         return !!_token;
@@ -83,6 +112,7 @@ const createTokenProvider = () => {
         setToken,
         subscribe,
         unsubscribe,
+        revokeToken
     };
 }
 export const createAuthProvider = () => {
@@ -93,7 +123,7 @@ export const createAuthProvider = () => {
     };
     
     const logout = () => {
-        tokenProvider.setToken(null);
+        tokenProvider.revokeToken()
     };
 
     const authFetch = async (input: RequestInfo, init?: RequestInit): Promise<Response> => {
@@ -130,7 +160,7 @@ export const createAuthProvider = () => {
         useAuth,
         authFetch,
         login,
-        logout
+        logout,
     }
 };
 

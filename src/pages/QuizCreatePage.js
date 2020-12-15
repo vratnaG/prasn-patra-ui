@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { UserContext } from "../PrasnPatraRoutes";
 import EditLogoPopup from "../components/EditLogoPopup";
 import axios from "axios";
+import { authFetch } from "../authProvider.tsx";
 
 const initialState = {
   code: null,
@@ -45,7 +46,7 @@ function QuizCreatePage() {
 
   function quiz_init() {
     const bankUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra/"
-    fetch(bankUrl, {
+    authFetch(bankUrl, {
       method: "POST",
       body: JSON.stringify(prasnPatra),
     })
@@ -53,7 +54,7 @@ function QuizCreatePage() {
       .then((data) => {
         console.log("quiz created: ", data);
         //init_instr(data.id);
-        history.push("/edit/" + data.data.id);
+        history.push("/edit/" + data.id);
       }).catch(
         (err) => {
           alert(JSON.stringify(err))

@@ -11,8 +11,8 @@ import PrasnPatraTest from "./pages/PrasnPatraTest";
 import ProfilePage from "./pages/ProfilePage";
 import Login from "./pages/Login";
 import ProfileWrap from "./components/ProfileWrap";
-import axios from 'axios';
-import CONF from './config.json'
+import axios from "axios";
+import CONF from "./config.json";
 import { useAuth } from "./authProvider.tsx";
 import { Redirect } from "react-router-dom/cjs/react-router-dom.min";
 export const UserContext = React.createContext();
@@ -30,7 +30,7 @@ const reducer = (state, action) => {
   switch (action.type) {
     case "masterUser":
       profile.masterUserId = action.data;
-      console.log("profile", profile)
+      console.log("profile", profile);
       return profile;
     case "profile":
       return { ...profile, ...action.data };
@@ -65,30 +65,46 @@ function PrasnPatraRoutes() {
       autoDismissTimeout={2000}
       components={{ Toast: MyCustomToast }}
     >
-      <UserContext.Provider value={{ ...user, "dispatch": dispatch }}>
+      <UserContext.Provider value={{ ...user, dispatch: dispatch }}>
         <Router>
-          <Switch>    
-            <Route path="/login" ><Login/></Route>
+          <Switch>
+            <Route path="/login">
+              <Login />
+            </Route>
             <Route exact path="/">
-               <ProfileWrap><PrasnPatraPage/></ProfileWrap> 
+              <ProfileWrap>
+                <PrasnPatraPage />
+              </ProfileWrap>
             </Route>
             <Route path="/test/:quizId">
-              <PrasnPatraTest />
+              <ProfileWrap>
+                <PrasnPatraTest />
+              </ProfileWrap>
             </Route>
             <Route path="/result/:quizId">
-              <TestResult />
+              <ProfileWrap>
+                <TestResult />
+              </ProfileWrap>
             </Route>
             <Route path="/edit/:quizId">
-              <QuizEditPage />
+              <ProfileWrap>
+                <QuizEditPage />
+              </ProfileWrap>
             </Route>
             <Route path="/stats/:ppId">
-              <StatsPage />
+              <ProfileWrap>
+                <StatsPage />
+              </ProfileWrap>
             </Route>
             <Route path="/create">
-              <QuizCreatePage />
+              <ProfileWrap>
+                <QuizCreatePage />
+              </ProfileWrap>
             </Route>
             <Route path="/profile">
-              <ProfilePage />
+              <ProfileWrap>
+                <ProfilePage />
+              </ProfileWrap>
             </Route>
           </Switch>
         </Router>
