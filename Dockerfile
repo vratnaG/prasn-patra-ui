@@ -4,7 +4,10 @@ WORKDIR /app
 ENV PATH /app/node_modules/.bin:$PATH
 COPY package.json ./
 COPY package-lock.json ./
-RUN npm ci --silent
+RUN npm config set @bit:registry https://node.bit.dev
+RUN npm i  webpack -g
+RUN npm i  webpack-cli -g
+RUN npm i --save-dev html-webpack-plugin
 RUN npm install react-scripts@3.4.1 -g --silent
 COPY . ./
 RUN npm run build
