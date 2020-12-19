@@ -47,10 +47,10 @@ function Login(props) {
     <div id="view">
       <div id="home_header">
         <div id="header_tabs">
-          {/* <div>
+          <div>
               <i style={{ color: "#00CC80" }} className="fa fa-book" />{" "}
-              Option B
-            </div> */}
+              Prasn Patra
+            </div>
         </div>
         {/* <div id="header_profile" onClick={() => history.push("/profile")}>
           <div>
@@ -64,15 +64,15 @@ function Login(props) {
       </div>
 
       <div id="home_tab_panel">
-        <div className="home_tab_panel">
-          <GoogleLogin
+          <div className="title">Welcome to Prasn Patra</div>
+          <div className="vspace-1"/>
+          <div><GoogleLogin
             clientId="573578405019-4h2buo8de5evcl5ucb5akjf8u752s00l.apps.googleusercontent.com"
             buttonText="Start"
             onSuccess={onSuccessGoogle}
             onFailure={responseGoogle}
             cookiePolicy={"single_host_origin"}
-          />
-        </div>
+          /></div>
       </div>
       <div className="section-body">
         <div id="header">

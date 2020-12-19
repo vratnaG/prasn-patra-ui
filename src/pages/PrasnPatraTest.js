@@ -6,6 +6,7 @@ import { UserContext } from "../PrasnPatraRoutes";
 import QuizKeyPage from "./QuizKeyRequired";
 import ExamRunner from "../components/ExamRunner";
 import axios from "axios";
+import { authFetch } from "../authProvider.tsx";
 
 function QuizTestPage() {
   const userProfile = useContext(UserContext);
@@ -39,9 +40,10 @@ function QuizTestPage() {
       quizId +
       "/";
 
-    axios.get(quizUrl)
+    authFetch(quizUrl)
+      .then((data)=>data.json())
       .then((data) => {
-        if (data.status == 200) { setPrasnPatra(data.data), setLoading(false) };
+        setPrasnPatra(data), setLoading(false) 
         
       })
       .catch((error) => {if (error.message == 'Request failed with status code 403') { setProtected(true) };});
