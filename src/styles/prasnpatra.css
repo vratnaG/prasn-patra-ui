@@ -249,6 +249,7 @@ cursor: pointer;
     padding: 10px;
     justify-content: space-around;
     flex-direction: row;
+    flex-wrap: wrap;
 }
 #feature-card{
     display: flex;
