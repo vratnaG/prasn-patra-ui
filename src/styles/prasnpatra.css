@@ -231,6 +231,83 @@ cursor: pointer;
 
     /*
   =============================================
+  rainbow-text
+  =============================================
+  */
+
+/* Style the rainbow text element. */
+.rainbow-text {
+    /* Create a conic gradient. */
+    /* Double percentages to avoid blur (#000 10%, #fff 10%, #fff 20%, ...). */
+    background: #1098f7;
+    background-color: #084c7c;
+    background: conic-gradient(
+      #1098f7 50%, 
+      #F9C40A 50%, 
+      coral 66.666%, 
+      #00C2FF 83.333%, 
+      #00CC80 83.333%);
+    
+    /* Set thee background size and repeat properties. */
+    background-size: 57%;
+    background-repeat: repeat;
+    
+    /* Use the text as a mask for the background. */
+    /* This will show the gradient as a text color rather than element bg. */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; 
+    
+    /* Animate the text when loading the element. */
+    /* This animates it on page load and when hovering out. */
+    animation: rainbow-text-animation-rev 0.5s ease forwards;
+  
+    cursor: pointer;
+  }
+  
+  /* Add animation on hover. */
+  .rainbow-text:hover {
+    animation: rainbow-text-animation 0.5s ease forwards;
+  }
+  
+  /* Move the background and make it larger. */
+  /* Animation shown when hovering over the text. */
+  @keyframes rainbow-text-animation {
+    0% {
+      background-size: 57%;
+      background-position: 0 0;
+    }
+    20% {
+      background-size: 57%;
+      background-position: 0 1em;
+    }
+    100% {
+      background-size: 300%;
+      background-position: -9em 1em;
+    }
+  }
+  
+  /* Move the background and make it smaller. */
+  /* Animation shown when entering the page and after the hover animation. */
+  @keyframes rainbow-text-animation-rev {
+    0% {
+      background-size: 300%;
+      background-position: -9em 1em;
+    }
+    20% {
+      background-size: 57%;
+      background-position: 0 1em;
+    }
+    100% {
+      background-size: 57%;
+      background-position: 0 0;
+    }
+  }
+  
+
+
+
+    /*
+  =============================================
   Landing
   =============================================
   */
@@ -238,9 +315,11 @@ cursor: pointer;
 #start-cover{
     display: flex;
     width: 100%;
-    background-color: lightblue;
+    background-color: var(--main-comp-color);
     padding: 10px;
+    min-height:500px;
     justify-content: center;
+    align-items: center;
     flex-direction: column;
 }
 #cover-feature{
@@ -260,6 +339,17 @@ cursor: pointer;
     flex-direction: column;
     /* background-color: var(--main-comp-color); */
 
+}
+#share-footer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100px;
+    background-color: var(--main-comp-color);
+}
+.share-button{
+    margin: 5px;
 }
 
     /*

@@ -8,12 +8,20 @@ import { useContext } from "react";
 import setTheme from "../utilities/theme";
 import { useAuth, login } from "../authProvider.tsx";
 import { useTranslation } from "react-i18next";
+import {
+  FacebookShareButton,
+  WhatsappIcon,
+  WhatsappShareButton,
+} from "react-share";
+import PpLogo from "../assets/PpLogo";
 
 function Login(props) {
   const history = useHistory();
   const userProfile = useContext(UserContext);
   const [logged] = useAuth();
   const { t } = useTranslation();
+  const title = "Prasn Patra";
+  const shareUrl = "http://prasnpatra.in";
   useEffect(() => {
     if (logged) {
       props.redirect ? history.push(props.redirect) : history.push("/");
@@ -49,10 +57,10 @@ function Login(props) {
     <div id="view">
       <div id="home_header">
         <div id="header_tabs">
-          <div className="display-t4-1">
-            <i style={{ color: "#00CC80" }} className="fa fa-book" /> Prasn
-            Patra
-          </div>
+          <h1 >
+            {/* <i style={{ color: "#00CC80" }} className="fa fa-book" />  */}
+            <label style={{color: "#1098f7"}}>Prasn</label><label style={{color: "grey"}}>Patra</label>
+          </h1>
         </div>
         {/* <div id="header_profile" onClick={() => history.push("/profile")}>
           <div>
@@ -68,13 +76,15 @@ function Login(props) {
       <div id="home_tab_panel">
         <div id="start-cover">
           <div className="t4-3">Learn</div>
-
-          <div className="display-t4-1">Practice to Excel</div>
+          <div className="vspace-0"/>
+          <h1 className="rainbow-text">Practice</h1>
+          <div className="vspace-0"/>
           <div className="t4-2">Improve</div>
+          <div className="vspace-1"/>
           <div>
             <GoogleLogin
               clientId="573578405019-4h2buo8de5evcl5ucb5akjf8u752s00l.apps.googleusercontent.com"
-              buttonText="Start Now"
+              buttonText="Login to Start Now"
               onSuccess={onSuccessGoogle}
               onFailure={responseGoogle}
               cookiePolicy={"single_host_origin"}
@@ -100,7 +110,7 @@ function Login(props) {
             <div className="display-t4-1">
               <i style={{ color: "coral" }} className="fa fa-pie-chart" />
             </div>
-            <div className="display-t4-1">{t("Track your Goal")}</div>
+            <div className="display-t4-1">{t("Track your Score")}</div>
             <div>Content</div>
           </div>
           <div id="feature-card">
@@ -109,6 +119,27 @@ function Login(props) {
             </div>
             <div className="display-t4-1">{t("Create Your Own")}</div>
             <div>Coming Soon</div>
+          </div>
+        </div>
+        <div id="share-footer">
+          <div>
+            <WhatsappShareButton
+              url={shareUrl}
+              title={title}
+              separator=" :: "
+              className="share-button"
+            >
+              <i className="fa fa-whatsapp" />
+              {/* <WhatsappIcon size={32} round /> */}
+            </WhatsappShareButton>
+            <FacebookShareButton
+              url={shareUrl}
+              quote={title}
+              className="share-button"
+            >
+              <i className="fa fa-facebook" />
+              {/* <FacebookIcon size={32} round /> */}
+            </FacebookShareButton>
           </div>
         </div>
       </div>
