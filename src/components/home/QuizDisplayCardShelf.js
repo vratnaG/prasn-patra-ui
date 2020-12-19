@@ -69,7 +69,7 @@ function QuizDisplayCard(props) {
             />
             <i
               id="share"
-              className="fa fa-share"
+              className="fa fa-share-alt-square"
               style={{ paddingLeft: "15px", cursor: "pointer", color: "#1098F7" }}
             />
           </div>

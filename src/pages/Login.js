@@ -7,11 +7,13 @@ import { UserContext } from "../PrasnPatraRoutes";
 import { useContext } from "react";
 import setTheme from "../utilities/theme";
 import { useAuth, login } from "../authProvider.tsx";
+import { useTranslation } from "react-i18next";
 
 function Login(props) {
   const history = useHistory();
   const userProfile = useContext(UserContext);
   const [logged] = useAuth();
+  const { t } = useTranslation();
   useEffect(() => {
     if (logged) {
       props.redirect ? history.push(props.redirect) : history.push("/");
@@ -47,10 +49,10 @@ function Login(props) {
     <div id="view">
       <div id="home_header">
         <div id="header_tabs">
-          <div>
-              <i style={{ color: "#00CC80" }} className="fa fa-book" />{" "}
-              Prasn Patra
-            </div>
+          <div className="display-t4-1">
+            <i style={{ color: "#00CC80" }} className="fa fa-book" /> Prasn
+            Patra
+          </div>
         </div>
         {/* <div id="header_profile" onClick={() => history.push("/profile")}>
           <div>
@@ -64,15 +66,51 @@ function Login(props) {
       </div>
 
       <div id="home_tab_panel">
-          <div className="title">Welcome to Prasn Patra</div>
-          <div className="vspace-1"/>
-          <div><GoogleLogin
-            clientId="573578405019-4h2buo8de5evcl5ucb5akjf8u752s00l.apps.googleusercontent.com"
-            buttonText="Start"
-            onSuccess={onSuccessGoogle}
-            onFailure={responseGoogle}
-            cookiePolicy={"single_host_origin"}
-          /></div>
+        <div id="start-cover">
+          <div className="t4-3">Learn</div>
+
+          <div className="display-t4-1">Practice to Excel</div>
+          <div className="t4-2">Improve</div>
+          <div>
+            <GoogleLogin
+              clientId="573578405019-4h2buo8de5evcl5ucb5akjf8u752s00l.apps.googleusercontent.com"
+              buttonText="Start Now"
+              onSuccess={onSuccessGoogle}
+              onFailure={responseGoogle}
+              cookiePolicy={"single_host_origin"}
+            />
+          </div>
+        </div>
+        <div id="cover-feature">
+          <div id="feature-card">
+            <div className="display-t4-1">
+              <i style={{ color: "#00C2FF" }} className="fa fa-globe" />
+            </div>
+            <div className="display-t4-1">{t("Discover")}</div>
+            <div>Content</div>
+          </div>
+          <div id="feature-card">
+            <div className="display-t4-1">
+              <i style={{ color: "#00CC80" }} className="fa fa-book" />
+            </div>
+            <div className="display-t4-1">{t("PrasnPatra")}</div>
+            <div>Content</div>
+          </div>
+          <div id="feature-card">
+            <div className="display-t4-1">
+              <i style={{ color: "coral" }} className="fa fa-pie-chart" />
+            </div>
+            <div className="display-t4-1">{t("Track your Goal")}</div>
+            <div>Content</div>
+          </div>
+          <div id="feature-card">
+            <div className="display-t4-1">
+              <i style={{ color: "#F9C40A" }} className="fa fa-wrench" />
+            </div>
+            <div className="display-t4-1">{t("Create Your Own")}</div>
+            <div>Coming Soon</div>
+          </div>
+        </div>
       </div>
       <div className="section-body">
         <div id="header">

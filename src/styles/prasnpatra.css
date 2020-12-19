@@ -231,6 +231,38 @@ cursor: pointer;
 
     /*
   =============================================
+  Landing
+  =============================================
+  */
+
+#start-cover{
+    display: flex;
+    width: 100%;
+    background-color: lightblue;
+    padding: 10px;
+    justify-content: center;
+    flex-direction: column;
+}
+#cover-feature{
+    display: flex;
+    width: 100%;
+    padding: 10px;
+    justify-content: space-around;
+    flex-direction: row;
+}
+#feature-card{
+    display: flex;
+    width: 250px;
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    /* background-color: var(--main-comp-color); */
+
+}
+
+    /*
+  =============================================
   Test
   =============================================
   */
