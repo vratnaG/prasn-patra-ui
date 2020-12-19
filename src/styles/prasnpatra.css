@@ -240,7 +240,7 @@ cursor: pointer;
     /* Create a conic gradient. */
     /* Double percentages to avoid blur (#000 10%, #fff 10%, #fff 20%, ...). */
     background: #1098f7;
-    background-color: #084c7c;
+    background-color: #1098f7;
     background: conic-gradient(
       #1098f7 50%, 
       #F9C40A 50%, 
@@ -348,9 +348,33 @@ cursor: pointer;
     height: 100px;
     background-color: var(--main-comp-color);
 }
-.share-button{
-    margin: 5px;
+.share-button, 
+.share-button-whatsapp, 
+.share-button-facebook, 
+.share-button-copy{
+  color: gray;
+    margin: 10px;
 }
+.fa-whatsapp:hover{
+  color: #25D366;
+  font-weight: bold;
+}
+.fa-facebook:hover{
+  color: #4267B2;
+  font-weight: bold;
+}
+.fa-copy:hover{
+  color: coral;
+  font-weight: bold;
+}
+.fa-sign-out{
+  font-size: var(--font-title-size);
+}
+.fa-sign-out:hover{
+color: #1098f7;
+}
+
+
 
     /*
   =============================================

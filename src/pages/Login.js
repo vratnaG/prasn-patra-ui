@@ -24,7 +24,7 @@ function Login(props) {
   const shareUrl = "http://prasnpatra.in";
   useEffect(() => {
     if (logged) {
-      props.redirect ? history.push(props.redirect) : history.push("/");
+      props.redirectTo ? history.push(props.redirectTo) : null;
     }
     return () => {
       console.log("login cleaned");
@@ -45,7 +45,7 @@ function Login(props) {
         });
         login(res.data);
         console.log(res.data);
-        history.push("/");
+        props.redirectTo? history.push(props.redirectTo): null;
       })
       .catch((err) => alert(err));
   }
@@ -79,16 +79,16 @@ function Login(props) {
           <div className="vspace-0"/>
           <h1 className="rainbow-text">Practice</h1>
           <div className="vspace-0"/>
-          <div className="t4-2">Improve</div>
+          <div className="t4-2">Make Impact</div>
           <div className="vspace-1"/>
           <div>
             <GoogleLogin
               clientId="573578405019-4h2buo8de5evcl5ucb5akjf8u752s00l.apps.googleusercontent.com"
-              buttonText="Login to Start Now"
+              // buttonText="Login to Start Now"
               onSuccess={onSuccessGoogle}
               onFailure={responseGoogle}
               cookiePolicy={"single_host_origin"}
-            />
+            ><label style={{color: "#1098F7"}}>Login to Start Now</label></GoogleLogin>
           </div>
         </div>
         <div id="cover-feature">
@@ -101,7 +101,7 @@ function Login(props) {
           </div>
           <div id="feature-card">
             <div className="display-t4-1">
-              <i style={{ color: "#00CC80" }} className="fa fa-book" />
+              <i style={{ color: "#1098f7" }} className="fa fa-book" />
             </div>
             <div className="display-t4-1">{t("PrasnPatra")}</div>
             <div>Content</div>

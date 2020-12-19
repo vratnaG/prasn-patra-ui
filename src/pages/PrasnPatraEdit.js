@@ -51,7 +51,7 @@ function QuizEditPage() {
   //   avatarUrl: "5f831e91ffdbacb6d859cd6c",
   // };
   const [state, dispatch] = useReducer(reducer, initialState);
-  let { quizId } = useParams();
+  let { ppId } = useParams();
   const { addToast } = useToasts();
 
   useEffect(() => {
@@ -61,7 +61,7 @@ function QuizEditPage() {
       questionId: "NA",
       optionId: "NA",
     }
-    syncQuiz({ type: "download" }, quizId, nav);
+    syncQuiz({ type: "download" }, ppId, nav);
   }, []);
 
   function syncQuiz(action, id, nav = state.nav) {

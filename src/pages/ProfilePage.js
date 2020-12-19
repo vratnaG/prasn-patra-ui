@@ -279,20 +279,21 @@ export default function ProfilePage(props) {
           
             <div id="header_tabs">
             <div className="header_tab" onClick={close}>
-                <i className="fa fa-home"/> PrasnPatra
+            <i style={{color:"#1098f7"}} className="fa fa-book"/> 
+            <label style={{color: "#1098f7"}}> Prasn</label><label style={{color: "grey"}}>Patra</label>
           </div>
               <div
                 className={manageProfile ? "header_tab" : "header_tab active"}
               >
                 <label onClick={() => setManageProfile(false)}>
-                  <i className="fa fa-user"/> Profile</label>
+                  <i style={{color:"#00C2FF"}} className="fa fa-user"/> Profile</label>
               </div>
               <div>
                 <label
                   className={manageProfile ? "header_tab active" : "header_tab"}
                   onClick={() => setManageProfile(true)}
                 >
-                 <i className="fa fa-pencil-square"/> ManageProfile
+                 <i style={{color:"#F9C40A"}} className="fa fa-pencil-square"/> ManageProfile
                 </label>
               </div>
               
@@ -300,7 +301,7 @@ export default function ProfilePage(props) {
             <div id="header_profile">
               
               <div id="pp-btn-test" onClick={()=>{logout(); history.push("/login")}}>
-                Logout
+                <i className="fa fa-sign-out"/>
               </div>
             </div>
           </div>

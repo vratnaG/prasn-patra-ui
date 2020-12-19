@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import "../../styles/quizlist.css";
 import { useHistory } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import imgUrlResolver from "../../utilities/api";

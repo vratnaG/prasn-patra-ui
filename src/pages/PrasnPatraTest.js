@@ -3,7 +3,7 @@ import Loading from "../components/Loading";
 import { useParams, useHistory } from "react-router";
 import CONF from "../config.json";
 import { UserContext } from "../PrasnPatraRoutes";
-import QuizKeyPage from "./QuizKeyRequired";
+import QuizKeyPage from "./PrasnPatraKeyRequired";
 import ExamRunner from "../components/ExamRunner";
 import axios from "axios";
 import { authFetch } from "../authProvider.tsx";
@@ -25,7 +25,7 @@ function QuizTestPage() {
   const [isProtected, setProtected] = useState(false);
 
   // var countDownTime = 0;
-  let { quizId } = useParams();
+  let { ppId } = useParams();
   function setQuizData(data) {
     setPrasnPatra(data);
     setLoading(false);
@@ -37,7 +37,7 @@ function QuizTestPage() {
       "user/" +
       userProfile.userId +
       "/prasn-patra-shelf/" +
-      quizId +
+      ppId +
       "/";
 
     authFetch(quizUrl)
@@ -113,7 +113,7 @@ function QuizTestPage() {
     <div >
       {loading ? (
         isProtected ? (
-          <QuizKeyPage success={setQuizData} quizId={quizId} />
+          <QuizKeyPage success={setQuizData} ppId={ppId} />
         ) : (
             <Loading />
           )

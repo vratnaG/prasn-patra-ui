@@ -1,11 +1,11 @@
 import React, { useReducer } from "react";
 import CONF from "../config.json";
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
-import QcNavigator from "../pages/QuizEditPage";
-import QuizCreatePage from "../pages/QuizCreatePage";
+import QcNavigator from "../pages/PrasnPatraEdit";
+import QuizCreatePage from "../pages/PrasnPatraCreate";
 import TabsView from "../pages/HomePage";
 import QuizTestPage from "../pages/PrasnPatraTest";
-import TestResult from "../pages/QuizReportPage";
+import TestResult from "../pages/PrasnPatraScoreCard";
 import DiscoverPage from "../pages/DiscoverPage";
 import QuizDetailPage from "../components/discover/QuizDetailPage";
 import Language from "../pages/LanguagePage";
@@ -22,11 +22,11 @@ import Loading from "../components/Loading";
 import DemoPage from "../pages/DemoPage";
 import ProfileWrap from "../components/ProfileWrap";
 import ProfilePage from "../pages/ProfilePage";
-import QuizKeyPage from "../pages/QuizKeyRequired";
+import QuizKeyPage from "../pages/PrasnPatraKeyRequired";
 import { ToastProvider } from "react-toast-notifications";
 import FeedbackPage from "../pages/FeedbackPage";
 import StatsPage from "../pages/StatsPage";
-import PrasnPatraOverView from "../pages/PrasnPatraOverView";
+import PrasnPatraOverView from "../pages/PrasnPatraDetail";
 
 export const UserContext = React.createContext();
 
@@ -148,12 +148,12 @@ function AppRouter() {
                   </ProfileWrap>)}
               />
 
-              <Route path="/detail/:quizId">
+              <Route path="/detail/:ppId">
                 <QuizDetailPage />
               </Route>
               <PrivateRoute
                 exact
-                path="/test/:quizId"
+                path="/test/:ppId"
                 component={() => (
                   <ProfileWrap>
                     <QuizTestPage />
@@ -189,7 +189,7 @@ function AppRouter() {
               />
               <PrivateRoute
                 exact
-                path="/key/:quizId"
+                path="/key/:ppId"
                 component={() => <QuizKeyPage />}
               />
               <PrivateRoute path="/profile" component={() => <ProfilePage />} />
@@ -204,7 +204,7 @@ function AppRouter() {
               />
 
               <PrivateRoute
-                path="/edit/:quizId"
+                path="/edit/:ppId"
                 component={() => (
                   <ProfileWrap>
                     <QcNavigator />
@@ -213,7 +213,7 @@ function AppRouter() {
               />
 
               <PrivateRoute
-                path="/result/:quizId"
+                path="/result/:ppId"
                 component={() => (
                   <ProfileWrap>
                     <TestResult />

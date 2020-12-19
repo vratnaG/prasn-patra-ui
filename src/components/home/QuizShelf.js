@@ -1,6 +1,5 @@
 import React, { useEffect, useReducer, useState, useContext } from "react";
 import QuizDisplayCardShelf from "./QuizDisplayCardShelf";
-import "../../styles/quizlist.css";
 import CONF from "../../config.json";
 import { useHistory } from "react-router";
 import Loading from "../Loading";
@@ -86,8 +85,8 @@ function QuizShelf() {
     //   });
   }, [skip]);
 
-  function delFromQuizshelf(quesId) {
-    if (!confirm("Are you sure you want to delete \n" + quesId)) return;
+  function delFromQuizshelf(quesId,  title) {
+    if (!confirm(`Are you sure you want to delete \n ${title}::${quesId}`)) return;
 
     const shelfUrl =
       CONF.baseUrl +

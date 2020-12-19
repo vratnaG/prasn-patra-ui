@@ -44,7 +44,7 @@ function QuizDetailPage(props) {
 
   function addProtectedQuiz(close) {
     console.log('value', keyvalue)
-    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/"
+    const shelfUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra-shelf/"
     const headers = {
       "quiz-key": keyvalue,
     };
@@ -69,7 +69,7 @@ function QuizDetailPage(props) {
 
   function addToQuizshelf() {
     console.log('protected', state.data.published);
-    const shelfUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra-shelf/"
+    const shelfUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra-shelf/"
     axios
       .post(shelfUrl, {
         ppId: state.data.id,
@@ -90,7 +90,7 @@ function QuizDetailPage(props) {
   }
   useEffect(() => {
     console.log("quiz_shelf:", state);
-    const detailUrl = CONF.baseUrl + "user/" + userProfile.userId + "/overview/" + props.quizId
+    const detailUrl = `${CONF.baseUrl}user/${userProfile.userId}/overview/${props.ppId}/`
     axios
       .get(detailUrl)
       .then((response) => {
@@ -137,7 +137,7 @@ function QuizDetailPage(props) {
                   <div id="pp-btn-secondary" onClick={() => addProtectedQuiz(close)}>Add</div></div>
                 }
               </Popup>}   
-          <div  id="pp-btn-primary" onClick={() => { const conf = confirm(" Ready to take test!"); if (!conf) return; history.push('/test/' + props.quizId) }} >START</div>  
+          <div  id="pp-btn-primary" onClick={() => { const conf = confirm(" Ready to take test!"); if (!conf) return; history.push('/test/' + props.ppId) }} >START</div>  
           </div>  
         </div>
       }

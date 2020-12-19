@@ -145,7 +145,7 @@ function DiscoverPage() {
       {searchStatus == _loading && <Loading />}
     </div>
   ) : (
-    <QuizDetailPage close={closeDetail} quizId={detail} />
+    <QuizDetailPage close={closeDetail} ppId={detail} />
   );
 }
 export default DiscoverPage;

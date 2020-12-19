@@ -23,7 +23,7 @@ function QuizKeyPage(props) {
       "user/" +
       userProfile.userId +
       "/prasn-patra-shelf/" +
-      props.quizId;
+      props.ppId;
     const headers = {
       "quiz-key": key,
     };

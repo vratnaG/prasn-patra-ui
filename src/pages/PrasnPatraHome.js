@@ -26,7 +26,7 @@ const Panel = ({ children }) => {
   return isActive ? <div id="width100p">{children}</div> : null;
 };
 
-export default function PrasnPatraPage() {
+export default function PrasnPatraPage(props) {
   const { t } = useTranslation();
   const history = useHistory();
   const userProfile = useContext(UserContext)
@@ -42,9 +42,13 @@ export default function PrasnPatraPage() {
       <Tabs>
         <div id="home_header">
           <div id="header_tabs">
-            <Tab><div ><i style={{color:"#00CC80"}} className="fa fa-book"/> {t("PrasnPatra")}</div></Tab>
+            <Tab>
+              <div ><i style={{color:"#1098f7"}} className="fa fa-book"/> 
+                <label style={{color: "#1098f7"}}> Prasn</label><label style={{color: "grey"}}>Patra</label>
+              </div>
+            </Tab>
             <Tab><div ><i style={{color:"#00C2FF"}} className="fa fa-globe"/> {t("Discover")}</div></Tab>
-            <Tab><div ><i style={{color:"#00FF00"}} className="fa fa-wrench"/> {t("CreateYours")}</div></Tab>
+            <Tab><div ><i style={{color:"#F9C40A"}} className="fa fa-wrench"/> {t("CreateYours")}</div></Tab>
           </div>
           <div id="header_profile" onClick={()=> history.push("/profile")}>
             <div>

@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useReducer, useContext } from "react";
 import { useHistory } from "react-router-dom";
 import QuizDisplayCardBank from "./QuizDisplayCardBank";
-import "../../styles/quizlist.css";
 import CONF from "../../config.json";
 import Loading from "../Loading";
 import { useTranslation } from "react-i18next";

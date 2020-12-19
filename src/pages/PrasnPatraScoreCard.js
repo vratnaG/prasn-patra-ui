@@ -22,7 +22,7 @@ function QuizReportPage() {
   const [prasnPatra, setPrasnPatra] = useState(null);
   const [reportCursor, setReportCursor] = useState(0);
   const [detailView, setDetailView] = useState(false)
-  let { quizId } = useParams();
+  let { ppId } = useParams();
   const history = useHistory();
   useEffect(() => {
     const evalUrl =
@@ -30,14 +30,14 @@ function QuizReportPage() {
       "user/" +
       userProfile.userId +
       "/quizbank/" +
-      quizId +
+      ppId +
       "/evaluate";
     const quizUrl =
       CONF.baseUrl +
       "user/" +
       userProfile.userId +
       "/prasn-patra-shelf/" +
-      quizId +
+      ppId +
       "/answers/";
 
     axios

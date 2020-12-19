@@ -2,11 +2,11 @@ import React, { useEffect, useReducer } from "react";
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
 import { ToastProvider } from "react-toast-notifications/dist/ToastProvider";
 import { DefaultToast } from "react-toast-notifications";
-import PrasnPatraPage from "./pages/PrasnPatraPage";
-import TestResult from "./pages/QuizReportPage";
-import QuizEditPage from "./pages/QuizEditPage";
+import PrasnPatraPage from "./pages/PrasnPatraHome";
+import TestResult from "./pages/PrasnPatraScoreCard";
+import QuizEditPage from "./pages/PrasnPatraEdit";
 import StatsPage from "./pages/StatsPage";
-import QuizCreatePage from "./pages/QuizCreatePage";
+import QuizCreatePage from "./pages/PrasnPatraCreate";
 import PrasnPatraTest from "./pages/PrasnPatraTest";
 import ProfilePage from "./pages/ProfilePage";
 import Login from "./pages/Login";
@@ -15,6 +15,7 @@ import axios from "axios";
 import CONF from "./config.json";
 import { useAuth } from "./authProvider.tsx";
 import { Redirect } from "react-router-dom/cjs/react-router-dom.min";
+import PrasnPatraDetail from "./pages/PrasnPatraDetail";
 export const UserContext = React.createContext();
 
 const userProfile = {
@@ -69,24 +70,29 @@ function PrasnPatraRoutes() {
         <Router>
           <Switch>
             <Route path="/login">
-              <Login />
+              <Login redirectTo={"/?view=1"}/>
             </Route>
             <Route exact path="/">
               <ProfileWrap>
                 <PrasnPatraPage />
               </ProfileWrap>
             </Route>
-            <Route path="/test/:quizId">
+            <Route path="/detail/:ppId">
+              <ProfileWrap>
+                <PrasnPatraDetail />
+              </ProfileWrap>
+            </Route>
+            <Route path="/test/:ppId">
               <ProfileWrap>
                 <PrasnPatraTest />
               </ProfileWrap>
             </Route>
-            <Route path="/result/:quizId">
+            <Route path="/result/:ppId">
               <ProfileWrap>
                 <TestResult />
               </ProfileWrap>
             </Route>
-            <Route path="/edit/:quizId">
+            <Route path="/edit/:ppId">
               <ProfileWrap>
                 <QuizEditPage />
               </ProfileWrap>

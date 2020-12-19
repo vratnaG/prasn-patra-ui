@@ -3,7 +3,6 @@ import CONF from "../config.json"
 import axios from "axios"
 import imgUrlResolver from '../utilities/api'
 import styled from 'styled-components';
-import "../styles/quizlist.css";
 
 function CandidateList(props) {
     const [detail, setDetail] = useState(null)

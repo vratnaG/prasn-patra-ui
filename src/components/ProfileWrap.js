@@ -3,12 +3,13 @@ import { useHistory } from "react-router";
 import ProfilePage from "../pages/ProfilePage";
 import { UserContext } from "../PrasnPatraRoutes";
 import { useAuth, currentUser } from "../authProvider.tsx";
+import Login from "../pages/Login";
 export default function ProfileWrap({ children }) {
   const [logged] = useAuth();
   const userProfile = useContext(UserContext);
   const history = useHistory();
   useEffect(() => {
-    if (!logged) history.push("/login");
+    if (!logged) return;
     if (!userProfile.masterUserId) {
       const masterUserId = localStorage.getItem("masterUserId");
       userProfile.dispatch({
@@ -24,14 +25,15 @@ export default function ProfileWrap({ children }) {
 
   function success() {
     console.log("Profile is set in local session ..");
-    history.push("/");
+    // history.push("/");
     // sessionStorage.setItem(userProfile.profile.username, JSON.stringify(userProfile.profile.profile))
   }
 
   return (
     <div>
-      {!userProfile.userId && <ProfilePage onSuccess={success} />}
-      {userProfile.userId && children}
+      {!logged && <Login/>}
+      {logged && !userProfile.userId && <ProfilePage onSuccess={success} />}
+      {logged && userProfile.userId && children}
     </div>
   );
 }
