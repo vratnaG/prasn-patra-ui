@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 function Tags(props) {
-  console.log("tags", props.data);
+  //console.log("tags", props.data);
   const [tag, setTag] = useState("");
   function deleteTag(index) {
     let tags = props.data.filter((_, pos) => pos != index);
@@ -9,12 +9,12 @@ function Tags(props) {
   }
 
   function addTag(data) {
-    console.log("add tag");
+    //console.log("add tag");
     if (!data) return
     let tags = [...props.data];
     tags.push(data);
     props.onUpdate(tags);
-    console.log(tags);
+    //console.log(tags);
     setTag("");
   }
   return (

@@ -4,6 +4,7 @@ import { UserContext } from "../PrasnPatraRoutes";
 import CONF from "../config.json";
 import { useToasts } from "react-toast-notifications";
 import axios from "axios";
+import {authFetch} from '../authProvider.tsx'
 
 function QuizKeyPage(props) {
   const userProfile = useContext(UserContext);
@@ -16,7 +17,7 @@ function QuizKeyPage(props) {
   const { addToast } = useToasts();
   const [key, setKey] = useState("NA");
   function getProtectedQuiz() {
-    console.log("protected");
+    //console.log("protected");
 
     const quizUrl =
       CONF.baseUrl +
@@ -28,10 +29,10 @@ function QuizKeyPage(props) {
       "quiz-key": key,
     };
 
-    axios
-      .get(quizUrl, { headers: headers })
+    authFetch(quizUrl, { headers: headers })
+      .then(response=>response.json())
       .then((data) => {
-        props.success(data.data);
+        props.success(data);
       })
       .catch((error) => {
         if (error.message == "Request failed with status code 403")

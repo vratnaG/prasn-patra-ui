@@ -72,7 +72,7 @@ function SectionList(props) {
 
 function QcStart(props) {
   const { t } = useTranslation();
-  console.log("start", props.prasnPatra);
+  //console.log("start", props.prasnPatra);
   const [view, setView] = useState(false);
   const [loading, setLoading] = useState(false);
   const history = useHistory();

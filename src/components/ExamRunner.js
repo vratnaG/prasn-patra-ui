@@ -24,7 +24,7 @@ const initNav = {
   questionId: 0,
 }
 function ExamRunner(props) {
-  console.log("exam runner", props.prasnPatra)
+  //console.log("exam runner", props.prasnPatra)
 
   const [timer, setTimer] = useState(initTimer);
   const [prasnPatra, setPrasnPatra] = useState(props.prasnPatra);
@@ -58,7 +58,7 @@ function ExamRunner(props) {
   useEffect(() => {
     disableNavDir();
     return () => {
-      console.log("cleaned");
+      //console.log("cleaned");
     };
   }, [nav]);
 
@@ -70,7 +70,7 @@ function ExamRunner(props) {
     const countDownTime = new Date().getTime() + prasnPatra.maxTimeSec * 1000;
     const intervalId = setInterval(() => startTimer(countDownTime), 1000);
     _intervalId = intervalId;
-    console.log("interval id", intervalId);
+    //console.log("interval id", intervalId);
     return () => {
       clearTimeout(_intervalId);
     };
@@ -81,19 +81,19 @@ function ExamRunner(props) {
     clearTimeout(_intervalId);
     submitQuiz()
     return () => {
-      console.log("cleaned")
+      //console.log("cleaned")
     }
   }, [timeOut])
   // Update the count down every 1 second
   function startTimer(countDownTime) {
     // If the count down is finished, write some text
-    console.log("timer click");
+    //console.log("timer click");
 
     var now = new Date().getTime();
     // Find the distance between now and the count down date
     var distance = countDownTime - now;
     if (distance < 0) {
-      console.log("timed out")
+      //console.log("timed out")
       clearTimeout(_intervalId);
       setTimeOut(true)
     }
@@ -122,7 +122,7 @@ function ExamRunner(props) {
   }
   function submitQuiz() {
     const body =  {...ppResponse}
-    console.log("submitting...", body)
+    //console.log("submitting...", body)
     props.submit? props.submit(body, _startedAt):
     alert("submitted")
   }
@@ -130,7 +130,7 @@ function ExamRunner(props) {
     let _ppResponse = { ...ppResponse };
     _ppResponse[qid] = res;
     setResponse(_ppResponse);
-    console.log("res", _ppResponse);
+    //console.log("res", _ppResponse);
   }
   function onNext() {
     window.scroll(0,0);

@@ -13,7 +13,7 @@ import TranslationService from "./services/TranslationService";
 import PrasnPatraRoutes from "./PrasnPatraRoutes";
 const lang = localStorage.getItem("lang");
 TranslationService.initLang("en");
-console.log("language", lang)
+//console.log("language", lang)
 const renderApp = () =>
   ReactDOM.render(<PrasnPatraRoutes/> , document.getElementById("root"));
 

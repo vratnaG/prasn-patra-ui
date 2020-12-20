@@ -45,7 +45,7 @@ function QcQuestion(props) {
     ].type;
 
   function back() {
-    console.log("back to section");
+    //console.log("back to section");
     props.dispatch({
       nav: {
         page: "section",
@@ -68,7 +68,7 @@ function QcQuestion(props) {
   }
 
   function addOption() {
-    console.log("qd-0", props.prasnPatra);
+    //console.log("qd-0", props.prasnPatra);
     const optionId =
       props.prasnPatra.sections[props.nav.sectionId].questions[
         props.nav.questionId
@@ -93,7 +93,7 @@ function QcQuestion(props) {
       props.prasnPatra.sections[props.nav.sectionId].questions[
         props.nav.questionId
       ].length;
-    console.log("sub str", value.substring(0, 6));
+    //console.log("sub str", value.substring(0, 6));
     // case1 : mcq -> mcq
     // case2 : mcq -> input // delete all options and place a single option
     if (questionType.endsWith("-mcq") && value.substring(0, 6) == "input-") {

@@ -6,6 +6,7 @@ import Loading from "../Loading";
 import { useTranslation } from "react-i18next";
 import axios from "axios"
 import { UserContext } from '../../PrasnPatraRoutes';
+import {authFetch} from "../../authProvider.tsx"
 
 // import QuizFullBody from "./QuizFullBody";
 
@@ -68,26 +69,26 @@ function QuizBank() {
 
   function cloneCreate(quiz_id) {
 
-    axios
-      .post(`${CONF.baseUrl}user/${userProfile.userId}/prasn-patra/${quiz_id}/clone/`)
+    authFetch(`${CONF.baseUrl}user/${userProfile.userId}/prasn-patra/${quiz_id}/clone/`, {method: "POST"})
+    .then(res=>res.json())
       .then((data) => {
-        history.push("edit/" + data.data.id)
-        console.log(data)
+        history.push("edit/" + data.id)
+        //console.log(data)
       })
       .catch((err) => {
-        //console.log(err);
+        ////console.log(err);
         alert("ERROR: " + JSON.stringify(err));
       });
   }
 
   useEffect(() => {
-    console.log("quiz_bank:", state);
+    //console.log("quiz_bank:", state);
     const bankUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra/?skip=" + skip + "&limit=10"
-    axios
-      .get(bankUrl)
-      .then((response) => {
-        dispatch({ type: "FETCH_SUCCESS", payload: [...state.data, ...response.data] });
-        response.data.length == 10 ? null : setShowMore(false);
+    authFetch(bankUrl)
+      .then(res=>res.json())
+      .then((data) => {
+        dispatch({ type: "FETCH_SUCCESS", payload: [...state.data, ...data] });
+        data.length == 10 ? null : setShowMore(false);
       })
       .catch((error) => {
         dispatch({ type: "FETCH_ERROR" });
@@ -99,16 +100,15 @@ function QuizBank() {
     if (!confirm("Are you sure you want to delete \n" + quesId)) return;
 
     const bankUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra/" + quesId
-    axios
-      .delete(bankUrl)
+    authFetch(bankUrl, {method: "DELETE"})
       .then((res) => {
         removeItem(quesId);
         //setReload(!reload);
-        //console.log(res.status);
+        ////console.log(res.status);
         // alert(JSON.stringify(res.data));
       })
       .catch((err) => {
-        //console.log(err);
+        ////console.log(err);
         alert(JSON.stringify(err));
       });
   }
@@ -116,7 +116,7 @@ function QuizBank() {
   function addButtonStatus() {
     setAddQuizButton(!addquizbutton);
   }
-  console.log('data', state);
+  //console.log('data', state);
   return (
     <div className="center-v-1">
       <div className="vspace-0" />

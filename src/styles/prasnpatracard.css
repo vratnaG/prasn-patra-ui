@@ -111,7 +111,7 @@ div.i {
     border-radius: 30px;
     cursor: pointer;
     fill: url(#pp-btn-test);
-    stroke-width: 1px;
+    strokeWidth: 1px;
     stroke-linejoin: miter;
     stroke-linecap: butt;
     stroke-miterlimit: 4;

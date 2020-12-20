@@ -6,7 +6,7 @@ import FaconButton from "../FaconButton";
 function QuizDisplayCardBank(props) {
   const { t } = useTranslation();
   const history = useHistory();
-  //console.log(props);
+  ////console.log(props);
   function delFromQuizBank() {
     props.delQuiz(props.data.id);
   }

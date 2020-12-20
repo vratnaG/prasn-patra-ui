@@ -26,12 +26,12 @@ const userProfile = {
 };
 
 const reducer = (state, action) => {
-  console.log("user context dispatch:", action);
+  //console.log("user context dispatch:", action);
   let profile = { ...state };
   switch (action.type) {
     case "masterUser":
       profile.masterUserId = action.data;
-      console.log("profile", profile);
+      //console.log("profile", profile);
       return profile;
     case "profile":
       return { ...profile, ...action.data };
@@ -57,7 +57,7 @@ function PrasnPatraRoutes() {
   //     });
   //   }
   //   return () => {
-  //     console.log("router")
+  //     //console.log("router")
   //   }
   // }, [logged])
 

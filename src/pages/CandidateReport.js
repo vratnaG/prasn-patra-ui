@@ -6,7 +6,7 @@ import Loading from "../components/Loading";
 import { UserContext } from "../routes";
 import { Language } from "./LanguagePage";
 import imgUrlResolver from "../utilities/api";
-
+import{authFetch} from '../authProvider.tsx';
 function CandidateReport(props) {
   const userProfile = useContext(UserContext)
   const [result, setResult] = useState(null);
@@ -18,21 +18,21 @@ function CandidateReport(props) {
   useEffect(() => {
     const evalUrl = CONF.baseUrl + "user/" + props.candidateId + "/quizbank/" + ppId + "/evaluate"
     const quizUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra/" + ppId + "/"
-    fetch(evalUrl)
+    authFetch(evalUrl)
       .then((response) => response.json())
       .then((data) => {
         setResult(data);
         setReportCursor(Math.max(data.length - 1, 0));
       });
 
-    fetch(quizUrl)
+      authFetch(quizUrl)
       .then((response) => response.json())
       .then((data) => {
         setPrasnPatra(data);
       });
 
     return () => {
-      console.log("cleanup");
+      //console.log("cleanup");
     };
   }, []);
 

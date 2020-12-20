@@ -48,14 +48,14 @@ function DiscoverPage() {
     if (searchStatus === _loading) return;
     setSearchStatus(_loading);
 
-    console.log(_skip);
+    //console.log(_skip);
 
     if (_clearResultFirst) {
-      console.log("result cleard");
+      //console.log("result cleard");
       _skip = 0
     } else {
       _skip += searchResult.length
-      console.log("skipping", _skip);
+      //console.log("skipping", _skip);
 
     }
 
@@ -67,7 +67,7 @@ function DiscoverPage() {
           setSearchStatus(_noResultFound);
         } else {
           if (_clearResultFirst) {
-            console.log("result cleard");
+            //console.log("result cleard");
             _clearResultFirst = !_clearResultFirst;
             setSearchResult(res.data);
           } else {
@@ -79,7 +79,7 @@ function DiscoverPage() {
         }
       })
       .catch((err) => {
-        console.log(err);
+        //console.log(err);
       });
   }
   const handleKeyPress = (event) => {

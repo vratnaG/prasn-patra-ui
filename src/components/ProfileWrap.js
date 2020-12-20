@@ -16,15 +16,15 @@ export default function ProfileWrap({ children }) {
         type: "masterUser",
         data: masterUserId,
       });
-      console.log("userProfile", userProfile)
+      //console.log("userProfile", userProfile)
     }
     return () => {
-      console.log("redirect to login page");
+      //console.log("redirect to login page");
     };
   }, [logged]);
 
   function success() {
-    console.log("Profile is set in local session ..");
+    //console.log("Profile is set in local session ..");
     // history.push("/");
     // sessionStorage.setItem(userProfile.profile.username, JSON.stringify(userProfile.profile.profile))
   }

@@ -7,7 +7,7 @@ import { UserContext } from "../PrasnPatraRoutes";
 import { Language } from "./LanguagePage";
 import axios from "axios";
 import AnsDesc from "../components/reports/AnsDesc";
-
+import {authFetch} from "../authProvider.tsx";
 function QuizReportPage() {
   const userProfile = useContext(UserContext)
   // const userProfile = {
@@ -39,27 +39,26 @@ function QuizReportPage() {
       "/prasn-patra-shelf/" +
       ppId +
       "/answers/";
-
-    axios
-      .get(evalUrl)
+      authFetch(evalUrl)
+      .then(response => response.json())
       .then((data) => {
-        setResult(data.data);
-        setReportCursor(Math.max(data.data.length - 1, 0));
+        setResult(data);
+        setReportCursor(Math.max(data.length - 1, 0));
       })
       .catch((err) => {
         alert(JSON.stringify(err));
       });
-    axios
-      .get(quizUrl)
+    authFetch(quizUrl)
+    .then(response => response.json())
       .then((data) => {
-        setPrasnPatra(data.data);
+        setPrasnPatra(data);
       })
       .catch((err) => {
         alert(JSON.stringify(err));
       });
 
     return () => {
-      console.log("cleanup");
+      //console.log("cleanup");
     };
   }, []);
 
@@ -118,7 +117,7 @@ function handleTouchEnd() {
         </div>
       </div>}
       <div id="home_tab_panel">
-        <div className="home_tab_panel" onTouchEnd={handleTouchEnd} onTouchStart={handleTouchStart} onTouchMove={handleTouchMove}>
+        <div className="home_tab_panel" >
           {!(prasnPatra && result) && <Loading />}
           {prasnPatra && result && detailView == false &&(
             <div>

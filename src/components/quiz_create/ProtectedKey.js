@@ -4,7 +4,8 @@ import { useHistory } from "react-router";
 import Loading from "../Loading";
 import { useTranslation } from "react-i18next";
 import axios from "axios";
-import { UserContext } from "../../routes";
+import { UserContext } from "../../PrasnPatraRoutes";
+import {authFetch} from "../../authProvider.tsx"
 
 const reducer = (state, action) => {
   switch (action.type) {
@@ -18,18 +19,20 @@ const reducer = (state, action) => {
 };
 const initialState = { loading: true, data: null, error: null };
 function ProtectedKey(props) {
-  // const userProfile = useContext(UserContext);
-  const userProfile = {
-    userId: "5f4f81e2f7bb967caa4c6a46",
-    sourceUserId: "guest",
-    name: "Anand",
-    avatarUrl: "5f831e91ffdbacb6d859cd6c",
-  };
+  const userProfile = useContext(UserContext);
+  //console.log(userProfile)
+  // const userProfile = {
+  //   userId: "5f4f81e2f7bb967caa4c6a46",
+  //   sourceUserId: "guest",
+  //   name: "Anand",
+  //   avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  // };
   const history = useHistory();
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(reducer, initialState);
   useEffect(() => {
-    console.log("quiz_shelf:", state);
+    if(!userProfile){dispatch({ type: "FETCH_ERROR" }); return}
+    //console.log("quiz_shelf:", state);
     const keyUrl =
       CONF.baseUrl +
       "user/" +
@@ -37,18 +40,18 @@ function ProtectedKey(props) {
       "/prasn-patra/" +
       props.ppId +
       "/key/";
-    axios
-      .get(keyUrl)
-      .then((response) => {
+    authFetch(keyUrl)
+    .then(res=>res.json())
+      .then((data) => {
         dispatch({
           type: "FETCH_SUCCESS",
-          payload: response.data,
+          payload: data,
         });
       })
       .catch((error) => {
         dispatch({ type: "FETCH_ERROR" });
       });
-  }, []);
+  }, [userProfile]);
 
   return (
     <div>

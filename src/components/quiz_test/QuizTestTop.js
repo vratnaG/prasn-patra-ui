@@ -18,7 +18,7 @@ function QuizTestTop(props) {
     var mm = Math.floor(msec / 1000 / 60);
     msec -= mm * 1000 * 60;
     var ss = Math.floor(msec / 1000);
-    // console.log(hh,mm,ss)
+    // //console.log(hh,mm,ss)
     sethh(pad0(hh));
     setmm(pad0(mm));
     setss(pad0(ss));

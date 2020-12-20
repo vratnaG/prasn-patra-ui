@@ -4,13 +4,13 @@ import Description from "../quiz_test/Description";
 import AnsOptions from "./AnsOptions";
 
 function AnsDesc(props) {
-  console.log("check data", props);
+  //console.log("check data", props);
   const answer = props.data.options;
-  console.log("check ans", answer);
+  //console.log("check ans", answer);
   function correct_answers(options){
     let ans = []
     for (const [key, value] of Object.entries(options)) {
-      console.log(key, value);
+      //console.log(key, value);
       if (value.correctAnswer == 'yes'){
           ans.push(value.id)
       }

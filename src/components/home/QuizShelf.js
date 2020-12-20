@@ -8,7 +8,7 @@ import axios from "axios";
 import { UserContext } from "../../PrasnPatraRoutes";
 import {authFetch} from "../../authProvider.tsx"
 function QuizListContainer(props) {
-  //console.log("del", props.data);
+  ////console.log("del", props.data);
   return props.data.length ? (
     props.data.map((quizCard) => (
       <QuizDisplayCardShelf data={quizCard} delQuiz={props.delQuiz} />
@@ -60,7 +60,7 @@ function QuizShelf() {
     dispatch({ type: "FETCH_SUCCESS", payload: data });
   }
   useEffect(() => {
-    console.log("quiz_shelf:", state);
+    //console.log("quiz_shelf:", state);
     const shelfUrl = `${CONF.baseUrl}user/${userProfile.userId}/prasn-patra-shelf/?skip=${skip}&limit=${_limit}`;
     authFetch(shelfUrl)
     .then(r=>r.json())
@@ -95,16 +95,15 @@ function QuizShelf() {
       "/prasn-patra-shelf/" +
       quesId +
       "/";
-    axios
-      .delete(shelfUrl)
+    authFetch(shelfUrl, {method: "DELETE"})
       .then((res) => {
         removeItem(quesId);
-        //console.log(res.status);
+        ////console.log(res.status);
         //setReload(!reload);
         // alert(JSON.stringify(res.data));
       })
       .catch((err) => {
-        //console.log(err);
+        ////console.log(err);
         alert(JSON.stringify(err));
       });
   }

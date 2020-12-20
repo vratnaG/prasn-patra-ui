@@ -73,7 +73,7 @@ export default function CalendarView(props) {
         var _yearList = [];
         for (let y = 2020; y <= date.getFullYear(); y++) _yearList.push(y)
         setYearList(_yearList)
-        console.log(props)
+        //console.log(props)
         setDay(date.getDate());
         setMonth(date.getMonth());
         setYear(date.getFullYear());

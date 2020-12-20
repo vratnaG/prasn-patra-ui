@@ -6,8 +6,8 @@ import DateTimePicker from "@bit/nexxtway.react-rainbow.date-time-picker";
 import Heading from "../Heading";
 import { DateUTC } from "../../utilities/api";
 function Publish(props) {
-  console.log("Result", props.prasnPatra.scheduledResult)
-  console.log("Result", new Date(props.prasnPatra.scheduledResult))
+  //console.log("Result", props.prasnPatra.scheduledResult)
+  //console.log("Result", new Date(props.prasnPatra.scheduledResult))
 
   function setPrasnPatra(attr, value) {
     let prasnPatra = { ...props.prasnPatra };

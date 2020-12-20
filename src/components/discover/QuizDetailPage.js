@@ -43,7 +43,7 @@ function QuizDetailPage(props) {
   }
 
   function addProtectedQuiz(close) {
-    console.log('value', keyvalue)
+    //console.log('value', keyvalue)
     const shelfUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra-shelf/"
     const headers = {
       "quiz-key": keyvalue,
@@ -58,17 +58,17 @@ function QuizDetailPage(props) {
         res.status==200 && tost("success", "Added", state.data.title)
         res.status==208 && tost("warning", "Already exist", state.data.title)
         res.status != 403 ? close() : null
-        console.log('res:', res.status);
+        //console.log('res:', res.status);
       })
       .catch((err) => {
-        console.log('err:', err);
+        //console.log('err:', err);
         err.response.status == 403 ? tost("error", "Invalid Key", "Please input correct key") : null
         //alert(JSON.stringify(err));
       });
   }
 
   function addToQuizshelf() {
-    console.log('protected', state.data.published);
+    //console.log('protected', state.data.published);
     const shelfUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra-shelf/"
     axios
       .post(shelfUrl, {
@@ -77,19 +77,19 @@ function QuizDetailPage(props) {
         headers: {}
       })
       .then((res) => {
-        //console.log(res.status);
+        ////console.log(res.status);
         res.status==200 && tost("success", "Added", state.data.title)
         res.status==208 && tost("warning", "Already exist", state.data.title)
 
       })
       .catch((err) => {
-        //console.log(err);
+        ////console.log(err);
         //alert(JSON.stringify(err));
         tost("error", err.message, state.data.title)
       });
   }
   useEffect(() => {
-    console.log("quiz_shelf:", state);
+    //console.log("quiz_shelf:", state);
     const detailUrl = `${CONF.baseUrl}user/${userProfile.userId}/overview/${props.ppId}/`
     axios
       .get(detailUrl)

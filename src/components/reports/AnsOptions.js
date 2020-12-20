@@ -21,7 +21,7 @@ function AnsOptions(props) {
   function onselect(id) {
     
     if (props.type == "multi-select-mcq" && props.response[props.questionId]) {
-      console.log("multi select type")
+      //console.log("multi select type")
       if (props.response[props.questionId].includes(id)) {
         const response = props.response[props.questionId].filter((item)=> item!=id)
         props.saveResponse(props.questionId, response);

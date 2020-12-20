@@ -82,7 +82,7 @@ function QuizTestPage() {
 
 
   function submitQuiz(resp, startTime) {
-    console.log("submitting...", startTime,  resp )
+    //console.log("submitting...", startTime,  resp )
     const payload = {
       startedAt: startTime.toISOString(),
       response: resp,
@@ -97,9 +97,10 @@ function QuizTestPage() {
       prasnPatra.id +
       "/evaluate";
 
-    axios.post(evalUrl, payload)
+    authFetch(evalUrl, {method: "POST", body: JSON.stringify(payload)})
+      .then(res=>res.json())
       .then((data) => {
-        console.log(data.data)
+        //console.log(data)
         history.push("/result/" + prasnPatra.id);
       })
       .catch((err) => {

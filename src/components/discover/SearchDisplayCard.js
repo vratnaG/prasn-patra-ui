@@ -9,6 +9,8 @@ import { useTranslation } from "react-i18next";
 import imgUrlResolver from "../../utilities/api";
 import truncate from "../../utilities/queryString";
 import Share from "../Share";
+import{authFetch} from '../../authProvider.tsx';
+
 function SearchDisplayCard(props) {
   const userProfile = useContext(UserContext);
   // const userProfile = {
@@ -38,29 +40,30 @@ function SearchDisplayCard(props) {
   }
 
   function addProtectedQuiz(close) {
-    console.log("value", keyvalue);
+    //console.log("value", keyvalue);
     const shelfUrl =
       CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra-shelf/";
     const headers = {
       "quiz-key": keyvalue,
     };
-    axios
-      .post(
+    const payload = {
+      ppId: props.data.id,
+    }
+    authFetch(
         shelfUrl,
         {
-          ppId: props.data.id,
-        },
-        {
+          method: "POST",
+          body: JSON.stringify(payload),
           headers: headers,
         }
       )
       .then((res) => {
         res.status == 200 && tost("success", "Added", props.data.title);
         res.status == 200 ? close() : null;
-        console.log("res:", res.status);
+        //console.log("res:", res.status);
       })
       .catch((err) => {
-        console.log("err:", err);
+        //console.log("err:", err);
         err.response.status == 403
           ? tost("error", "Invalid Key", "Please input correct key")
           : null;
@@ -69,26 +72,26 @@ function SearchDisplayCard(props) {
   }
 
   function addToQuizshelf() {
-    console.log("protected", props.data.published);
+    //console.log("protected", props.data.published);
     const shelfUrl =
       CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra-shelf/";
-    axios
-      .post(
+      const payload = {
+        ppId: props.data.id,
+      }
+      authFetch(
         shelfUrl,
         {
-          ppId: props.data.id,
-        },
-        {
-          headers: {},
+          method: "POST",
+          body: JSON.stringify(payload),
         }
       )
       .then((res) => {
-        //console.log(res.status);
+        ////console.log(res.status);
         res.status == 200 && tost("success", "Added", props.data.title);
         res.status == 208 && tost("warning", "Already exist", props.data.title);
       })
       .catch((err) => {
-        //console.log(err);
+        ////console.log(err);
         //alert(JSON.stringify(err));
         tost("error", err.message, props.data.title);
       });

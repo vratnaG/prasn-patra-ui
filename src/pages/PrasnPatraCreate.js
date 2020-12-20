@@ -38,7 +38,7 @@ function QuizCreatePage() {
   const [prasnPatra, setPrasnPatra] = useState(initialState);
 
   function updateQuiz(attr, value) {
-    console.log("updating");
+    //console.log("updating");
     let newprasnPatra = { ...prasnPatra };
     newprasnPatra[attr] = value;
     setPrasnPatra(newprasnPatra);
@@ -52,7 +52,7 @@ function QuizCreatePage() {
     })
       .then((response) => response.json())
       .then((data) => {
-        console.log("quiz created: ", data);
+        //console.log("quiz created: ", data);
         //init_instr(data.id);
         history.push("/edit/" + data.id);
       }).catch(

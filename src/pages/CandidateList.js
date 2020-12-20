@@ -3,6 +3,7 @@ import CONF from "../config.json"
 import axios from "axios"
 import imgUrlResolver from '../utilities/api'
 import styled from 'styled-components';
+import{authFetch} from '../authProvider.tsx';
 
 function CandidateList(props) {
     const [detail, setDetail] = useState(null)
@@ -11,15 +12,16 @@ function CandidateList(props) {
         const start_date = props.date
         const end_date = new Date(start_date)
         end_date.setDate(end_date.getDate() + 1)
-            console.log(CONF)
-    console.log('can-list:', start_date)
-    console.log('can-list:',  end_date)
+            //console.log(CONF)
+    //console.log('can-list:', start_date)
+    //console.log('can-list:',  end_date)
         const url = `${CONF.baseUrl}user/${props.userId}/prasn-patra/${props.ppId}/candidate-list/?limit=20&start_time=${start_date.toISOString()}&end_time=${end_date.toISOString()}`        
-        console.log(url);
-        axios.get(url)
-            .then((res) => {
-                setDetail(res.data)
-                console.log(res.data)
+        //console.log(url);
+        authFetch(url)
+            .then(res=>res.json())
+            .then((data) => {
+                setDetail(data)
+                //console.log(data)
             })
             .catch((err) => {
                 props.error(err.message)

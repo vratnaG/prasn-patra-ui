@@ -25,7 +25,7 @@ function SummaryCard(props) {
   useEffect(() => {
     const url = CONF.baseUrl + "user/" + userProfile.profile.profile.userId +
       "/summary/" + props.for;
-    console.log("user context", userProfile);
+    //console.log("user context", userProfile);
 
     // if(profile.profile.username && profile.profile.username!='unknown')
     axios
@@ -38,14 +38,14 @@ function SummaryCard(props) {
             <div>{response.data[key]}</div>
           </div>
 
-        ); console.log("Items", items); setData(items)
+        ); //console.log("Items", items); setData(items)
       }
       )
       .catch((err) => {
         tost('error', 'Data not found', err.message)
       })
     return () => {
-      console.log("cleanup");
+      //console.log("cleanup");
     };
   }, []);
 

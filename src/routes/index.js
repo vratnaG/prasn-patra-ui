@@ -36,7 +36,7 @@ const initialState = {
 };
 
 const reducer = (state, action) => {
-  console.log("user context dispatch:", action);
+  //console.log("user context dispatch:", action);
   switch (action.type) {
     case "username":
       return { username: action.data, profile: state.profile };
@@ -65,31 +65,31 @@ function AppRouter() {
 
   function handleRefresh(token) {
     sessionStorage.setItem("token", token)
-    console.log(
-      "Called every time the token is refreshed so you can update it locally",
-      token
-    );
+    //console.log(
+    //   "Called every time the token is refreshed so you can update it locally",
+    //   token
+    // );
   }
 
   function handleLoginSuccess(token) {
     sessionStorage.setItem("token", token)
     const username = JSON.parse(atob(token.split(".")[1])).preferred_username;
-    console.log("username: ", username);
+    //console.log("username: ", username);
     // sessionStorage.setItem("username", "guest")
     const _profile = localStorage.getItem(username)
-    console.log("_profile: ", _profile);
+    //console.log("_profile: ", _profile);
     const profile = _profile ? JSON.parse(_profile) : null
     dispatch({ type: "username", data: username });
     profile ? dispatch({ type: "profile", data: profile }) : null
-    console.log("Login Success", token);
+    //console.log("Login Success", token);
 
   }
 
   function handleLogoutSuccess() {
     // clear user context
-    console.log("clearing local storage", user);
+    //console.log("clearing local storage", user);
     localStorage.removeItem(user.username)
-    console.log("Logout Success");
+    //console.log("Logout Success");
   }
 
 

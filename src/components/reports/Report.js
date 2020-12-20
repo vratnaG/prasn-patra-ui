@@ -6,10 +6,10 @@ import AnsDesc from "./AnsDesc";
 
 function ScoreCard(props) {
   const history = useHistory();
-  console.log("explorer", props.report);
+  //console.log("explorer", props.report);
   const [detail, setdetail] = useState(false);
   function scoreClass(id) {
-    console.log("id", id);
+    //console.log("id", id);
     if (!props.report.questionWise[id].attempted) return "un-attempted";
     if (
       props.report.questionWise[id].score ==

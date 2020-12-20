@@ -6,7 +6,7 @@ const _explorerView = 2;
 
 export function ExploreView(props) {
   function activeClass(questionId){
-    // console.log("active response", props.response)
+    // //console.log("active response", props.response)
     return props.response && props.response[questionId] && 
                 props.response[questionId].length
                   ? "correct"
@@ -37,7 +37,7 @@ export function ExploreView(props) {
   </div>);
 }
 function Explorer(props) {
-  console.log("explorer", props.data);
+  //console.log("explorer", props.data);
   return (
     <div className="slide-up">
       <div id="home_tab_panel">
@@ -45,7 +45,7 @@ function Explorer(props) {
           id="pp-btn-icon-primary"
           className="float-right"
           onClick={() =>{
-            console.log("closeing explorer")
+            //console.log("closeing explorer")
             props.setExplorerView(false)
           }
           }

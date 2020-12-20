@@ -9,6 +9,7 @@ import CandidateList from './CandidateList';
 import { useToasts } from 'react-toast-notifications';
 import CandidateReport from './CandidateReport';
 import imgUrlResolver from '../utilities/api';
+import {authFetch} from '../authProvider.tsx'
 
 const _calenderView = 0
 const _candidateView = 1
@@ -64,10 +65,11 @@ function StatsPage() {
 
     useEffect(() => {
         const url = `${CONF.baseUrl}user/${userProfile.userId}/prasn-patra/${ppId}/`
-        axios.get(url)
-            .then((res) => {
-                setQuizDetail(res.data)
-                console.log('quiz-detail', prasnPatra)
+        authFetch(url)
+        .then(response=>response.json())
+            .then((data) => {
+                setQuizDetail(data)
+                //console.log('quiz-detail', prasnPatra)
             })
             .catch((err) => {
                 alert(JSON.stringify(err))
@@ -75,13 +77,14 @@ function StatsPage() {
     }, [])
 
     useEffect(() => {
-        console.log('stas:', startdate)
-        console.log('stas:', enddate)
+        //console.log('stas:', startdate)
+        //console.log('stas:', enddate)
         const url = `${CONF.baseUrl}user/${userProfile.userId}/prasn-patra/${ppId}/stats-quiz-count/?start_time=${startdate}&end_time=${enddate}`
-        axios.get(url)
-            .then((res) => {
-                setCount(res.data)
-                console.log('count-list:', res.data)
+        authFetch(url)
+        .then(res=>res.json())
+            .then((data) => {
+                setCount(data)
+                //console.log('count-list:', data)
                 setView(_calenderView)
             })
             .catch((err) => {

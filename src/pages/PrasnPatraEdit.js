@@ -10,6 +10,7 @@ import { useParams } from "react-router-dom";
 import { UserContext } from "../PrasnPatraRoutes";
 import { useToasts } from 'react-toast-notifications'
 import axios from "axios";
+import {authFetch} from '../authProvider.tsx'
 
 const initialState = {
   nav: {
@@ -37,8 +38,8 @@ const description = {
 };
 
 const reducer = (state, action) => {
-  console.log("dispatch called");
-  console.log(action);
+  //console.log("dispatch called");
+  //console.log(action);
   return action;
 };
 
@@ -65,14 +66,14 @@ function QuizEditPage() {
   }, []);
 
   function syncQuiz(action, id, nav = state.nav) {
-    console.log("syncing.....");
+    //console.log("syncing.....");
     const baseUrl = CONF.baseUrl + "user/" + userProfile.userId
     const quizUrl = baseUrl + "/prasn-patra/" + id
     const publishUrl = baseUrl + "/prasn-patra/" + id + "/publish/"
     const tagUrl = baseUrl + "/quizbank/" + id + "/tags"
 
     if (action.type == "upload") {
-      axios.put(quizUrl, state.prasnPatra)
+      authFetch(quizUrl, {method: "PUT", body: JSON.stringify(state.prasnPatra)})
         .then((data) => addToast("synced", {
           appearance: 'success',
           autoDismiss: true,
@@ -80,7 +81,7 @@ function QuizEditPage() {
         .catch((err) => { alert(JSON.stringify(err)) });
     }
     if (action.type == "publish") {
-      axios.post(publishUrl, state.prasnPatra)
+      authFetch(publishUrl, {method: "POST", body: JSON.stringify(state.prasnPatra)})
         .then((data) => {
           addToast("publish", {
             appearance: 'success',
@@ -93,8 +94,9 @@ function QuizEditPage() {
         .catch((err) => { alert(JSON.stringify(err)) });;
     }
     if (action.type === "download") {
-      axios.get(quizUrl)
-        .then((data) => dispatch({ nav: nav, prasnPatra: data.data }))
+      authFetch(quizUrl)
+        .then(res=>res.json())
+        .then((data) => dispatch({ nav: nav, prasnPatra: data }))
         .catch((err) => { alert(JSON.stringify(err)) });
     }
   }
@@ -136,7 +138,7 @@ function QuizEditPage() {
     nav.page = "question"
     dispatch({ nav: nav, prasnPatra: prasnPatra });
   }
-  console.log("redux", state);
+  //console.log("redux", state);
   return (
     <div className="page-container">
       {state.nav.page == "quiz" && (

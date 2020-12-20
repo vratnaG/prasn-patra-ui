@@ -18,7 +18,7 @@ function PpLogo() {
     <path id="Polygon_7" data-name="Polygon 7" d="M5,0l5,10H0Z" transform="matrix(0.616, 0.788, -0.788, 0.616, 38.861, 70.982)" fill="#d68cb3"/>
     <path id="Polygon_8" data-name="Polygon 8" d="M5,0l5,10H0Z" transform="matrix(0.616, 0.788, -0.788, 0.616, 52.861, 60.982)" fill="#57b368"/>
     <path id="Polygon_9" data-name="Polygon 9" d="M5,0l5,10H0Z" transform="matrix(0.616, 0.788, -0.788, 0.616, 22.861, 82.982)" fill="#9c91d4"/>
-    <g id="Ellipse_29" data-name="Ellipse 29" transform="translate(60 54)" fill="#57b368" stroke="#707070" stroke-width="1">
+    <g id="Ellipse_29" data-name="Ellipse 29" transform="translate(60 54)" fill="#57b368" stroke="#707070" strokeWidth="1">
       <circle cx="5" cy="5" r="5" stroke="none"/>
       <circle cx="5" cy="5" r="4.5" fill="none"/>
     </g>

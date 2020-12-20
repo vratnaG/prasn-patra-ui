@@ -26,7 +26,7 @@ export function qcDeleteQuestion(questionId, sectionId, prasnPatra) {
   for (var i = 0; i < sections.length; i++) {
     if (newPrasnPatra.sections[i].questions.length > 0)
       for (var j = 0; j < newPrasnPatra.sections[i].questions.length; j++) {
-        console.log("ques", newPrasnPatra.sections[i].questions[j]);
+        //console.log("ques", newPrasnPatra.sections[i].questions[j]);
         newPrasnPatra.sections[i].questions[j].id = qId;
         qId++;
       }
@@ -34,7 +34,7 @@ export function qcDeleteQuestion(questionId, sectionId, prasnPatra) {
   return newPrasnPatra;
 }
 export function qcDeleteOption(optionId, questionId, sectionId, prasnPatra) {
-  console.log("Delete Option");
+  //console.log("Delete Option");
   let questions = prasnPatra.sections[sectionId].questions;
   let options = questions[questionId].options.filter(
     (_, index) => index !== optionId
@@ -45,10 +45,10 @@ export function qcDeleteOption(optionId, questionId, sectionId, prasnPatra) {
   const optionLen =
     newPrasnPatra.sections[sectionId].questions[questionId].options.length;
   for (var j = 0; j < optionLen; j++) {
-    console.log(
-      "option",
-      newPrasnPatra.sections[sectionId].questions[questionId].options[j]
-    );
+    //console.log(
+    //   "option",
+    //   newPrasnPatra.sections[sectionId].questions[questionId].options[j]
+    // );
     newPrasnPatra.sections[sectionId].questions[questionId].options[
       j
     ].id = j;
@@ -104,7 +104,7 @@ export function qcAddQuestion(sectionId, prasnPatra) {
 }
 
 export function qcAddOption(questionId, sectionId, prasnPatra) {
-  console.log("qd-1", prasnPatra);
+  //console.log("qd-1", prasnPatra);
   const option = {
     id: prasnPatra.sections[sectionId].questions[questionId].options.length,
     optionDescription: { text: "", attachments: [] },

@@ -69,7 +69,7 @@ function QcSection(props) {
   }
 
   function addQuestion(sectionId) {
-    console.log("section", sectionId);
+    //console.log("section", sectionId);
     props.dispatch({
       nav: {
         page: "question",

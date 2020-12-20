@@ -27,11 +27,11 @@ function Login(props) {
       props.redirectTo ? history.push(props.redirectTo) : null;
     }
     return () => {
-      console.log("login cleaned");
+      //console.log("login cleaned");
     };
   }, [logged]);
   function onSuccessGoogle(resp) {
-    console.log(resp);
+    //console.log(resp);
     const url = `${CONF.baseUrl}token-exchange/google/`;
     axios
       .post(url, { token: resp.tokenId })
@@ -44,14 +44,14 @@ function Login(props) {
           data: masterUserId,
         });
         login(res.data);
-        console.log(res.data);
+        //console.log(res.data);
         props.redirectTo? history.push(props.redirectTo): null;
       })
       .catch((err) => alert(err));
   }
 
   function responseGoogle(err) {
-    console.log(err);
+    //console.log(err);
   }
   return (
     <div id="view">

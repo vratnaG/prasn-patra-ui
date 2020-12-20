@@ -14,7 +14,7 @@ function AttachmentList(props) {
           <TextArea
             value={item.data}
             updateText={(value) => {
-              console.log("text area", value), props.setAttchText(index, value);
+              //console.log("text area", value), props.setAttchText(index, value);
             }}
             disabled={props.disabled ? true : false}
           />
@@ -35,7 +35,7 @@ function AttachmentList(props) {
 
 function Description(props) {
   function deleteAttch(pos) {
-    console.log("deleting attch");
+    //console.log("deleting attch");
     let data = { ...props.data };
     const attachments = props.data.attachments.filter(
       (_, index) => index !== pos
@@ -44,23 +44,23 @@ function Description(props) {
     props.onUpdate(data);
   }
   function setAttchText(pos, val) {
-    console.log("upadating attch");
+    //console.log("upadating attch");
     let data = { ...props.data };
     data.attachments[pos].data = val;
     props.onUpdate(data);
   }
   function setAttchCaption(pos, val) {
-    console.log("updating attch", props.data);
+    //console.log("updating attch", props.data);
     let data = { ...props.data };
     data.attachments[pos].caption = val;
     props.onUpdate(data);
   }
   function setDescText(value) {
-    console.log("setting desc text");
+    //console.log("setting desc text");
     let data = { ...props.data };
     data.text = value;
     props.onUpdate(data);
-    console.log("data", data);
+    //console.log("data", data);
   }
 
   return (
@@ -68,7 +68,7 @@ function Description(props) {
       <TextArea
         value={props.data.text}
         updateText={(value) => {
-          console.log("text area", value), setDescText(value);
+          //console.log("text area", value), setDescText(value);
         }}
         disabled={props.disabled ? true : false}
       />

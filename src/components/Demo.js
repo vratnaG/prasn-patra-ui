@@ -6,13 +6,13 @@ function Demo(props) {
     
     function inc(){
         count = count+1
-        console.log("count", count)
+        //console.log("count", count)
     }
 
     function inc1(){
         const newCount = count1+1
         setCount1(newCount)
-        console.log("count1", count1)
+        //console.log("count1", count1)
     }
 
 

@@ -1,7 +1,7 @@
 let theme = false;
 
 function setTheme(d) {
-    console.log(theme);
+    //console.log(theme);
     theme = !theme;
     if (theme ) {
       document.documentElement.style.setProperty("--main-color", "#2A313E");
