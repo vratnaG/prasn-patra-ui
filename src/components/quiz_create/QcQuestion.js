@@ -220,6 +220,7 @@ function QcQuestion(props) {
               ].options
             }
             onEdit={editOption}
+            addOption={()=>addOption()}
           />
 
           {questionType === "input-text" ||

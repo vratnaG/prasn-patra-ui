@@ -2,7 +2,7 @@ import React, { useReducer, useState, useEffect, useContext } from "react";
 import QcStart from "../components/quiz_create/QcStart";
 import QcSection from "../components/quiz_create/QcSection";
 import QcQuestion from "../components/quiz_create/QcQuestion";
-import { qcDeleteQuestion, qcDeleteSection, qcDeleteOption } from "../utilities/QuizCreateUtils";
+import { qcDeleteQuestion, qcDeleteSection, qcDeleteOption, qcAddOption, qcState } from "../utilities/QuizCreateUtils";
 import QcOption from "../components/quiz_create/QcOption";
 import Publish from "../components/quiz_create/Publish";
 import CONF from "../config.json";
@@ -74,23 +74,26 @@ function QuizEditPage() {
 
     if (action.type == "upload") {
       authFetch(quizUrl, {method: "PUT", body: JSON.stringify(state.prasnPatra)})
-        .then((data) => addToast("synced", {
+        .then((res) => {
+          res.status==200? addToast("synced", {
           appearance: 'success',
           autoDismiss: true,
-        }))
+        }): res.text().then(text => addToast(text, {
+          appearance: 'error',
+          autoDismiss: true,
+        }))})
         .catch((err) => { alert(JSON.stringify(err)) });
     }
     if (action.type == "publish") {
       authFetch(publishUrl, {method: "POST", body: JSON.stringify(state.prasnPatra)})
-        .then((data) => {
-          addToast("publish", {
-            appearance: 'success',
-            autoDismiss: true,
-          });
-          prasnPatra.published = true;
-          dispatch({ nav: nav, prasnPatra: prasnPatra })
-        }
-        )
+      .then((res) => {
+        res.status==200? addToast("synced", {
+        appearance: 'success',
+        autoDismiss: true,
+      }): res.text().then(text => addToast(text, {
+        appearance: 'error',
+        autoDismiss: true,
+      }))})
         .catch((err) => { alert(JSON.stringify(err)) });;
     }
     if (action.type === "download") {
@@ -139,6 +142,27 @@ function QuizEditPage() {
     dispatch({ nav: nav, prasnPatra: prasnPatra });
   }
   //console.log("redux", state);
+  function addOption() {
+    //console.log("qd-0", props.prasnPatra);
+    const optionId =
+      state.prasnPatra.sections[state.nav.sectionId].questions[
+        state.nav.questionId
+      ].options.length;
+    const newPrasnPatra = qcAddOption(
+      state.nav.questionId,
+      state.nav.sectionId,
+      state.prasnPatra
+    );
+    
+    const newState = qcState(
+      "option",
+      state.nav.sectionId,
+      state.nav.questionId,
+      optionId,
+      newPrasnPatra
+    );
+    dispatch(newState);
+  }
   return (
     <div className="page-container">
       {state.nav.page == "quiz" && (
@@ -178,6 +202,7 @@ function QuizEditPage() {
           dispatch={dispatch}
           nav={state.nav}
           prasnPatra={state.prasnPatra}
+          addOption={addOption}
           onDelete={deleteOption}
           syncQuiz={syncQuiz}
           disabled={state.prasnPatra.published}

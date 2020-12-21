@@ -73,7 +73,7 @@ export default function QcOption(props) {
         <div className="left-content"></div>
         <div className="main-content">
           <Heading>Option Description</Heading>
-          <Description
+          {(quesType === "single-select-mcq" || quesType === "multi-select-mcq") && <Description
             onUpdate={updateOptionDesc}
             data={
               props.prasnPatra.sections[props.nav.sectionId].questions[
@@ -81,7 +81,7 @@ export default function QcOption(props) {
               ].options[props.nav.optionId].optionDescription
             }
             disabled={props.disabled?true:false}
-          />
+          />}
           <div className="vspace-0" />
           {quesType === "single-select-mcq" && (
             <div className="">
@@ -139,6 +139,19 @@ export default function QcOption(props) {
                 onChange={(e) => updateCorrectAns(e.target.value)}
                 disabled={props.disabled?true:false}
               />
+            </div>
+          )}
+          {quesType === "input-text" ||
+          quesType === "input-number" ? null : (
+            <div className="send-right">
+              <div
+                id="pp-btn-secondary"
+                className="vspace-0"
+                onClick={()=>props.addOption()}
+                disabled={props.disabled?true:false}
+              >
+                 Add More
+              </div>
             </div>
           )}
           <Heading>More</Heading>
