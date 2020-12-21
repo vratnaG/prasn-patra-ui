@@ -16,7 +16,7 @@ function QuizDisplayCardBank(props) {
   }
 
   return (
-    <div className="flex-col-1 basic-card">
+    <div id="pp-display-card" className="flex-col-1 basic-card">
       <div className="flex-row-1" id={props.data.id}>
         <div className="center-v-1">
           <img className="square-round-1" src={imgUrlResolver(props.data.logo)} alt="" />

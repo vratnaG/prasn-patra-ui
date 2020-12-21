@@ -48,7 +48,7 @@ function SectionList(props) {
             </div>
           )}
           <div className="li-body-1">
-            <div className="square-round-1">
+            <div id="btn-round" className="correct">
               <span>{"S " + (index + 1)}</span>
             </div>
             <div className="li-content-1">
@@ -128,24 +128,24 @@ function QcStart(props) {
   return (
     <div>
       {loading && <Loading />}
-      {view==_editView &&<div> <div className="nav header-1">
+      {view==_editView &&<div> <div id="home_header" className="nav header-1">
         <button
           id="back_button"
           onClick={() => history.push("/?view=2")}
         >
           <i className="fa fa-chevron-left" />
         </button>
-        <button
-          className="btn-round-1"
+        <div
+          id="pp-btn-icon-secondary"
           onClick={() =>
             props.syncQuiz({ type: "upload" }, props.prasnPatra.id)
           }
           disabled={props.disabled?true:false}
         >
-          {t("save")} <i className="fa fa-save" />
-        </button>
+          <i className="fa fa-save" />
+        </div>
       </div>
-      <div className="content-container">
+      <div id="home_tab_panel" className="content-container">
         <div className="left-content"></div>
         <div className="main-content">
           <div className="flex-row-1">
@@ -245,23 +245,23 @@ function QcStart(props) {
             />
             <div className="vspace-1" />
             <div className="send-right">
-              <button
-                className="btn-round-1"
+              <div
+                id="pp-btn-icon-primary"
                 onClick={() => addSection()}
                 disabled={props.disabled ? true : false}
               >
-                {t("add")} <i className="fa fa-plus" />
-              </button>
+                 <i className="fa fa-plus" />
+              </div>
             </div>
           </div>
           <Heading>More</Heading>
-          <button className="btn-round-1" onClick={() => publish_init()}>
+          <div id="pp-btn-secondary" onClick={() => publish_init()}>
             {t("publish")}
-          </button>
+          </div>
           <div className="vspace-0"/>
-          <button className="btn-round-1" onClick={() => setView(_demoView)}>
+          <div id="pp-btn-secondary" onClick={() => setView(_demoView)}>
             {t("Demo")}
-          </button>
+          </div>
         </div>
         <div className="right-content"></div>
       </div>

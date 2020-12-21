@@ -18,7 +18,7 @@ function QuestionList(props) {
             </div>
           )}
           <div className="li-body-1">
-            <div className="square-round-1">
+            <div id="btn-round" className="correct">
               <span>{"Q " + (index + 1)}</span>
             </div>
             <div className="li-content-1">
@@ -85,23 +85,23 @@ function QcSection(props) {
   }
   return (
     <div>
-      <div className="nav header-1">
+      <div id="home_header" className="nav header-1">
         <button onClick={() => back()}>
           <i className="fa fa-chevron-left" />
         </button>
 
-        <button
-          className="btn-round-1"
+        <div
+          id="pp-btn-icon-secondary"
           onClick={() => {
             props.syncQuiz({ type: "upload" }, props.prasnPatra.id);
             back();
           }}
           disabled={props.disabled?true:false}
         >
-          save
-        </button>
+          <i className="fa fa-save"/>
+        </div>
       </div>
-      <div className="content-container">
+      <div id="home_tab_panel" className="content-container">
         <div className="left-content"></div>
         <div className="main-content">
           <Heading>Section Description</Heading>
@@ -120,13 +120,13 @@ function QcSection(props) {
 
           <div className="vspace-1" />
           <div className="send-right">
-            <button
-              className="btn-round-1"
+            <div
+              id="pp-btn-icon-primary"
               onClick={() => addQuestion(props.nav.sectionId)}
               disabled={props.disabled?true:false}
             >
-              {t("add")} <i className="fa fa-plus" />
-            </button>
+              <i className="fa fa-plus" />
+            </div>
           </div>
 
           <div className="vspace-1" />

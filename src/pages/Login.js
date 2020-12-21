@@ -97,30 +97,31 @@ function Login(props) {
               <i style={{ color: "#00C2FF" }} className="fa fa-globe" />
             </div>
             <div className="display-t4-1">{t("Discover")}</div>
-            <div>Content</div>
+            <div>Discover over 10000 questions across 20+ examinations and launch your preparation into top gear</div>
           </div>
           <div id="feature-card">
             <div className="display-t4-1">
               <i style={{ color: "#1098f7" }} className="fa fa-book" />
             </div>
             <div className="display-t4-1">{t("PrasnPatra")}</div>
-            <div>Content</div>
+            <div>Find up-to-date, relevant and great quality questions and crack your exam</div>
           </div>
           <div id="feature-card">
             <div className="display-t4-1">
               <i style={{ color: "coral" }} className="fa fa-pie-chart" />
             </div>
             <div className="display-t4-1">{t("Track your Score")}</div>
-            <div>Content</div>
+            <div>Stay on top of your preparation by tracking your performance. Understand your areas of strength and weakness and prepare smarter and not just harder.</div>
           </div>
           <div id="feature-card">
             <div className="display-t4-1">
               <i style={{ color: "#F9C40A" }} className="fa fa-wrench" />
             </div>
             <div className="display-t4-1">{t("Create Your Own")}</div>
-            <div>Coming Soon</div>
+            <div>Create your own custom tests and help others prepare better. Coming Soon!</div>
           </div>
         </div>
+        <div className="vspace-1"/>
         <div id="share-footer">
           <div>
             <WhatsappShareButton

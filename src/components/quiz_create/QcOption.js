@@ -53,23 +53,23 @@ export default function QcOption(props) {
   }
   return (
     <div disabled={true}>
-      <div className="nav header-1">
+      <div id="home_header" className="nav header-1">
         <button onClick={() => back()}>
           <i className="fa fa-chevron-left" />
         </button>
-        <button
-          className="btn-round-1"
+        <div
+          id="pp-btn-icon-secondary"
           onClick={() => {
             props.syncQuiz({ type: "upload" }, props.prasnPatra.id);
             back();
           }}
           disabled={props.disabled?true:false}
         >
-          save
-        </button>
+          <i className="fa fa-save"/>
+        </div>
       </div>
 
-      <div className="content-container">
+      <div id="home_tab_panel" className="content-container">
         <div className="left-content"></div>
         <div className="main-content">
           <Heading>Option Description</Heading>

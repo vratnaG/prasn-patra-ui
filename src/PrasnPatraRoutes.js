@@ -41,8 +41,9 @@ const reducer = (state, action) => {
   return state;
 };
 export const MyCustomToast = ({ children, ...props }) => (
-  <div style={{ maxWidth: "350px" }}>
-    <DefaultToast {...props}>{children}</DefaultToast>
+  <div id="snackbar" className={props.appearance}>
+    {children}
+    {/* <DefaultToast {...props}>{children}</DefaultToast> */}
   </div>
 );
 function PrasnPatraRoutes() {

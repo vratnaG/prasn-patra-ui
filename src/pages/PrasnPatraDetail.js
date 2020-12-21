@@ -6,7 +6,7 @@ function PrasnPatraDetail() {
     let { ppId } = useParams();
 
     return (
-        <div id="home_tab_panel">
+        <div id="home_tab_panel">            
             <QuizDetailPage
             ppId={ppId}
             />

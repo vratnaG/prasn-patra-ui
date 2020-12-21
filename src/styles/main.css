@@ -389,9 +389,13 @@ Tags
   opacity: 0.8;
 
 }
+.error{
+  background-color: coral !important;
+  opacity: 0.8;
+}
 
 .warning {
-  background-color: yellow !important;
+  background-color: rgb(231, 196, 40) !important;
   opacity: 0.8;
 
 }

@@ -4,9 +4,9 @@ import QuizDisplayCardBank from "./QuizDisplayCardBank";
 import CONF from "../../config.json";
 import Loading from "../Loading";
 import { useTranslation } from "react-i18next";
-import axios from "axios"
-import { UserContext } from '../../PrasnPatraRoutes';
-import {authFetch} from "../../authProvider.tsx"
+import axios from "axios";
+import { UserContext } from "../../PrasnPatraRoutes";
+import { authFetch } from "../../authProvider.tsx";
 
 // import QuizFullBody from "./QuizFullBody";
 
@@ -14,17 +14,22 @@ function QuizListContainer(props) {
   //   data.push(...data);
   //   data.push(...data);
 
-  return props.data.length
-    ? props.data.map((quizCard) => (
+  return props.data.length ? (
+    props.data.map((quizCard) => (
       <div className="quiz-item-len">
-        <QuizDisplayCardBank data={quizCard} delQuiz={props.delFromQuizshelf} cloneCreate={props.cloneCreate} />
+        <QuizDisplayCardBank
+          data={quizCard}
+          delQuiz={props.delFromQuizshelf}
+          cloneCreate={props.cloneCreate}
+        />
       </div>
     ))
-    : (
-      <div className="center-v-w100"><div>{"Create Your first Question Paper"}</div></div>
-    );
+  ) : (
+    <div className="center-v-w100">
+      <div>{"Create Your first Question Paper"}</div>
+    </div>
+  );
 }
-
 
 const initialState = {
   loading: true,
@@ -43,9 +48,8 @@ const reducer = (state, action) => {
   }
 };
 
-
 function QuizBank() {
-  const userProfile = useContext(UserContext)
+  const userProfile = useContext(UserContext);
   // const userProfile = {
   //   userId: "5f4f81e2f7bb967caa4c6a46",
   //   sourceUserId: "guest",
@@ -63,16 +67,18 @@ function QuizBank() {
     setSkip(skip + 10);
   }
   function removeItem(Id) {
-    const data = state.data.filter(data => Id != data.id)
+    const data = state.data.filter((data) => Id != data.id);
     dispatch({ type: "FETCH_SUCCESS", payload: data });
   }
 
   function cloneCreate(quiz_id) {
-
-    authFetch(`${CONF.baseUrl}user/${userProfile.userId}/prasn-patra/${quiz_id}/clone/`, {method: "POST"})
-    .then(res=>res.json())
+    authFetch(
+      `${CONF.baseUrl}user/${userProfile.userId}/prasn-patra/${quiz_id}/clone/`,
+      { method: "POST" }
+    )
+      .then((res) => res.json())
       .then((data) => {
-        history.push("edit/" + data.id)
+        history.push("edit/" + data.id);
         //console.log(data)
       })
       .catch((err) => {
@@ -83,9 +89,15 @@ function QuizBank() {
 
   useEffect(() => {
     //console.log("quiz_bank:", state);
-    const bankUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra/?skip=" + skip + "&limit=10"
+    const bankUrl =
+      CONF.baseUrl +
+      "user/" +
+      userProfile.userId +
+      "/prasn-patra/?skip=" +
+      skip +
+      "&limit=10";
     authFetch(bankUrl)
-      .then(res=>res.json())
+      .then((res) => res.json())
       .then((data) => {
         dispatch({ type: "FETCH_SUCCESS", payload: [...state.data, ...data] });
         data.length == 10 ? null : setShowMore(false);
@@ -96,11 +108,11 @@ function QuizBank() {
   }, [skip]);
 
   function delFromQuizshelf(quesId) {
-
     if (!confirm("Are you sure you want to delete \n" + quesId)) return;
 
-    const bankUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra/" + quesId
-    authFetch(bankUrl, {method: "DELETE"})
+    const bankUrl =
+      CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra/" + quesId;
+    authFetch(bankUrl, { method: "DELETE" })
       .then((res) => {
         removeItem(quesId);
         //setReload(!reload);
@@ -117,9 +129,13 @@ function QuizBank() {
     setAddQuizButton(!addquizbutton);
   }
   //console.log('data', state);
-  return (
-    <div className="center-v-1">
-      <div className="vspace-0" />
+  return state.loading ? (
+    <div className="quiz-item-loading-container">
+      <Loading />
+    </div>
+  ) : (
+    <div className="home_tab_panel">
+      <div className="center-h-1">
       <div
         id="pp-btn-secondary"
         onClick={() => {
@@ -128,17 +144,21 @@ function QuizBank() {
       >
         {t("create_quiz")} <i className="fa fa-pencil" />
       </div>
-      {state.loading ? (
-        <div className="quiz-item-loading-container">
-          <Loading />
-        </div>
-      ) : (<div>
-        <div className="flex-raster-1">
-          <QuizListContainer data={state.data} delFromQuizshelf={delFromQuizshelf} cloneCreate={cloneCreate} />
-        </div>
-        {showmore && <div className="center-h-1"><button onClick={() => setLimit()}>Show more</button></div>}
+
       </div>
+      <QuizListContainer
+        data={state.data}
+        delFromQuizshelf={delFromQuizshelf}
+        cloneCreate={cloneCreate}
+      />
+      
+      <div className="center-h-1">
+        {showmore && (
+          <div className="center-h-1">
+            <button onClick={() => setLimit()}>Show more</button>
+          </div>
         )}
+      </div>
       {state.error ? state.error : null}
     </div>
   );

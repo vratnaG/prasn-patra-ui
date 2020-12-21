@@ -14,7 +14,7 @@ function AttachmentList(props) {
           <TextArea
             value={item.data}
             updateText={(value) => {
-              //console.log("text area", value), props.setAttchText(index, value);
+               props.setAttchText(index, value); //console.log("text area", value),
             }}
             disabled={props.disabled ? true : false}
           />
@@ -68,7 +68,7 @@ function Description(props) {
       <TextArea
         value={props.data.text}
         updateText={(value) => {
-          //console.log("text area", value), setDescText(value);
+           setDescText(value) //console.log("text area", value),;
         }}
         disabled={props.disabled ? true : false}
       />

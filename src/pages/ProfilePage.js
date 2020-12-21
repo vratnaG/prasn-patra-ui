@@ -88,8 +88,8 @@ export default function ProfilePage(props) {
     // setProtected(true);
     addToast(
       <div>
-        <div className="t4-3">{title}</div>
-        {message}
+        {title}
+        <div className="t4-4">{message}</div>
       </div>,
       {
         appearance: appearance,

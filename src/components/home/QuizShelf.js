@@ -48,7 +48,7 @@ function QuizShelf() {
   const history = useHistory();
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(reducer, initialState);
-  const [showmore, setShowMore] = useState(true);
+  const [showmore, setShowMore] = useState(false);
   const [skip, setSkip] = useState(0);
   const _limit = 5;
 
@@ -65,7 +65,7 @@ function QuizShelf() {
     authFetch(shelfUrl)
     .then(r=>r.json())
     .then(r =>{
-      r < _limit ? setShowMore(false) : null;
+      r.length < _limit ? setShowMore(false) : setShowMore(true);
       dispatch({
         type: "FETCH_SUCCESS",
         payload: [...state.data, ...r],
