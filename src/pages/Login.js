@@ -14,6 +14,7 @@ import {
   WhatsappShareButton,
 } from "react-share";
 import PpLogo from "../assets/PpLogo";
+import theme from "../utilities/theme";
 
 function Login(props) {
   const history = useHistory();
@@ -141,12 +142,10 @@ function Login(props) {
               <i className="fa fa-facebook" />
               {/* <FacebookIcon size={32} round /> */}
             </FacebookShareButton>
+
+            <i className="fa fa-paint-brush" onClick={theme}/>
+            
           </div>
-        </div>
-      </div>
-      <div className="section-body">
-        <div id="header">
-          <button onClick={() => setTheme("dark")}>Theme</button>
         </div>
       </div>
     </div>

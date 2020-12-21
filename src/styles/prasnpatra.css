@@ -109,6 +109,7 @@ cursor: pointer;
 
 }
 #header_profile_text{
+    margin-right: 3px;
     margin-top: 5px;
     color: var(--main-text-comp-color);
 }
@@ -167,6 +168,7 @@ cursor: pointer;
 
  
   @media(min-width: 900px) {
+    
     #home_tab_panel{
         padding-left: 100px;
         padding-right: 100px;
@@ -514,3 +516,9 @@ color: #1098f7;
   top: 10px; /* 30px from the top */
   font-size: var(--font-text-size);
 }
+
+.fa-paint-brush{
+  margin-left: 10px;
+  color: var(--main-text-color);
+}
+

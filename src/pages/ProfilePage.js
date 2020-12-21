@@ -8,6 +8,7 @@ import { useToasts } from "react-toast-notifications";
 import imgUrlResolver from "../utilities/api";
 import {logout, authFetch} from "../authProvider.tsx";
 import axios from "axios";
+import theme from "../utilities/theme";
 function Profiles(props) {
   const edit = true;
   const view = false;
@@ -205,6 +206,19 @@ export default function ProfilePage(props) {
   }
 
   function deleteProfile(id) {
+    if(id == userProfile.userId) {
+      addToast(
+        <div>
+          <div className="t4-3">Profile Can't delete</div>
+          profile is in use
+        </div>,
+        {
+          appearance: "warning",
+          autoDismiss: true,
+        }
+      );
+      return
+    }
     const confirmed = confirm("are you sure want to delete");
     if (!confirmed) return;
     //console.log("deleting...", id, userProfile);
@@ -275,7 +289,7 @@ export default function ProfilePage(props) {
       {view == _chooseProfile && (
         <div>
           <div id="home_header">
-          
+
             <div id="header_tabs">
             <div className="header_tab" onClick={close}>
             <i style={{color:"#1098f7"}} className="fa fa-book"/> 
@@ -298,7 +312,7 @@ export default function ProfilePage(props) {
               
             </div>
             <div id="header_profile">
-              
+            <div ><i className="fa fa-paint-brush" onClick={theme}/></div>
               <div id="pp-btn-test" onClick={()=>{logout(); history.push("/login")}}>
                 <i className="fa fa-sign-out"/>
               </div>

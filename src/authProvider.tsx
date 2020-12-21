@@ -54,7 +54,16 @@ const createTokenProvider = () => {
         if (!_token) {
             return null;
         }
-    
+        if (!isExpired(getExpirationDate(_token.refreshToken))) {
+            const headers = {Authorization: `Bearer ${_token.refreshToken}`}
+            const response = await fetch(CONF.baseUrl+'refresh-revoke/', {
+                method: 'DELETE',
+                body: null,
+                headers: headers
+            } )
+                .then(r => r.json());
+        }
+        
         if (!isExpired(getExpirationDate(_token.accessToken))) {
             const headers = {Authorization: `Bearer ${_token.accessToken}`}
             const response = await fetch(CONF.baseUrl+'access-revoke/', {
@@ -65,16 +74,7 @@ const createTokenProvider = () => {
                 .then(r => r.json());
         }
 
-        if (!isExpired(getExpirationDate(_token.refreshToken))) {
-            const headers = {Authorization: `Bearer ${_token.refreshToken}`}
-            const response = await fetch(CONF.baseUrl+'refresh-revoke/', {
-                method: 'DELETE',
-                body: null,
-                headers: headers
-            } )
-                .then(r => r.json());
-        }
-        setToken(null);
+        
         return _token;
     };
     const isLoggedIn = () => {
@@ -122,8 +122,9 @@ export const createAuthProvider = () => {
         tokenProvider.setToken(newTokens);
     };
     
-    const logout = () => {
-        tokenProvider.revokeToken()
+    const logout = async () => {
+        await tokenProvider.revokeToken();
+        tokenProvider.setToken(null)
     };
 
     const authFetch = async (input: RequestInfo, init?: RequestInit): Promise<Response> => {

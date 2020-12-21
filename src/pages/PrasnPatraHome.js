@@ -80,11 +80,6 @@ export default function PrasnPatraPage(props) {
           </Panel>
         </div>
       </Tabs>
-      <div className="section-body">
-        <div id="header">
-          <button onClick={() => setTheme("dark")}>Theme</button>
-        </div>
-      </div>
     </div>
   );
 }

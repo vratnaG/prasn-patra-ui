@@ -146,6 +146,7 @@ function QuizBank() {
       </div>
 
       </div>
+      
       <QuizListContainer
         data={state.data}
         delFromQuizshelf={delFromQuizshelf}
