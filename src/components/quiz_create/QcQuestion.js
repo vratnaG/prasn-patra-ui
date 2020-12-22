@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import { qcAddOption, qcState } from "../../utilities/QuizCreateUtils";
+import { qcAddOption, qcState, scrollDivByIdToTop, validateOptions } from "../../utilities/QuizCreateUtils";
 import Description from "./Description";
 import Evaluation from "./Evaluation";
 import { useTranslation } from "react-i18next";
 import Heading from "../Heading";
+import { useToasts } from "react-toast-notifications/dist/ToastProvider";
 
 function OptionList(props) {
   return (
@@ -39,6 +40,7 @@ function OptionList(props) {
 }
 function QcQuestion(props) {
   const { t } = useTranslation();
+  const {addToast} = useToasts();
   const questionType =
     props.prasnPatra.sections[props.nav.sectionId].questions[
       props.nav.questionId
@@ -46,6 +48,7 @@ function QcQuestion(props) {
 
   function back() {
     //console.log("back to section");
+    // if(!validate()) return 
     props.dispatch({
       nav: {
         page: "section",
@@ -56,7 +59,29 @@ function QcQuestion(props) {
     });
   }
 
+  function validate(){
+    const data = props.prasnPatra.sections[props.nav.sectionId].questions[
+      props.nav.questionId
+    ]
+    const err = validateOptions(questionType, data)
+    if(err.error){
+        addToast(
+          <div>
+            {"Error"}
+            <div className="t4-4">{err.error}</div>
+          </div>,
+          {
+            appearance: "error",
+            autoDismiss: false,
+          }
+        );
+        return false
+    }
+  return true
+  }
   function editOption(optionId) {
+    scrollDivByIdToTop('home_tab_panel')
+
     const newState = qcState(
       "option",
       props.nav.sectionId,
@@ -68,6 +93,8 @@ function QcQuestion(props) {
   }
 
   function addOption() {
+    scrollDivByIdToTop('home_tab_panel')
+    // window.scroll(0,0);
     //console.log("qd-0", props.prasnPatra);
     const optionId =
       props.prasnPatra.sections[props.nav.sectionId].questions[
@@ -173,6 +200,7 @@ function QcQuestion(props) {
         <div
           id="pp-btn-icon-secondary"
           onClick={() => {
+            if(!validate()) return
             props.syncQuiz({ type: "upload" }, props.prasnPatra.id);
             back();
           }}
@@ -184,7 +212,7 @@ function QcQuestion(props) {
 
       <div id="home_tab_panel" className="content-container">
         <div className="left-content"></div>
-        <div className="main-content">
+        <div id="ques-desc-page" className="main-content">
           <Heading>Question Description</Heading>
           <Description
             onUpdate={updateQuesDesc}
@@ -220,7 +248,6 @@ function QcQuestion(props) {
               ].options
             }
             onEdit={editOption}
-            addOption={()=>addOption()}
           />
 
           {questionType === "input-text" ||

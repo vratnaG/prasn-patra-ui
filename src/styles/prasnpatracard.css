@@ -212,13 +212,14 @@ div.i {
 }
 #btn-round{
     display: flex;
+    justify-content: center;
     align-items: center;
     flex-direction: row;
     height: 50px;
     width: 50px;
     border-radius: 10px;
-    padding-left: 15px;
-    padding-right: 15px;
+    /* padding-left: 15px;
+    padding-right: 15px; */
     font-size: var(--font-subtitle-size);
     font-weight: bold;
     margin-left: 10px;

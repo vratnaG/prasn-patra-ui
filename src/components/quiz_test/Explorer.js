@@ -12,11 +12,25 @@ export function ExploreView(props) {
                   ? "correct"
                   : "un-attempted"
   }
+  function answered(){
+    let count = 0;
+    for(let questionId=1; questionId <= props.quesCount; questionId++ )
+    if(props.response[questionId] && 
+    props.response[questionId].length ){
+      count += 1
+    }
+    return count
+  }
   return (<div>
     {props.data.map((item, i) => (
       <div>
+        <div className="vspace-0">
+        Answered <label id="pp-tag-1">{answered()}</label> 
+        Out of <label  id="pp-tag-2">{props.quesCount}</label>
+        </div>
+        
         <div className="test-exp-section" onClick={() => props.navigate(_sectionView, i, 0)}>
-          <span className="">Section {item.id}: {item.description.text}</span>
+          <span >Section {item.id}: {item.description.text}</span>
         </div>
 
         <div className="flex-raster-1">
@@ -56,7 +70,7 @@ function Explorer(props) {
         Explorer{" "}
       </div>
       
-      <ExploreView data={props.data} navigate={props.navigate} response={props.response}/>
+      <ExploreView data={props.data} navigate={props.navigate} response={props.response} quesCount={props.quesCount}/>
     </div>
     </div>
   );

@@ -134,6 +134,7 @@ function ExamRunner(props) {
   }
   function onNext() {
     window.scroll(0,0);
+    // document.getElementById('test-section-question').className ='animate-right';
     if (nav.page == _sectionView) {
       if(prasnPatra.sections[nav.sectionId].questions.length == 0 ){
         alert("No Question In this section")
@@ -168,6 +169,7 @@ function ExamRunner(props) {
 
   function onPrev() {
     window.scroll(0,0);
+    // document.getElementById('test-section-question').className ='animate-left';
     if (nav.page == _sectionView && nav.sectionId - 1 >= 0) {
       if(prasnPatra.sections[nav.sectionId-1].questions.length == 0 ){
         alert("No Question In this section")
@@ -229,6 +231,7 @@ function ExamRunner(props) {
               explorerdata={prasnPatra.sections}
               setExplorerView={setExplorerView}
               slide={slide}
+              quesCount={prasnPatra.quesCount}
             />
           )}
           {started && !explorerView && nav.page === _questionView && (
@@ -248,6 +251,7 @@ function ExamRunner(props) {
                 explorerdata={prasnPatra.sections}
                 setExplorerView={setExplorerView}
                 slide={slide}
+                quesCount={prasnPatra.quesCount}
               />
             </div>
           )}
@@ -259,6 +263,7 @@ function ExamRunner(props) {
           navigate={onNavigate}
           response={ppResponse}
           setExplorerView={setExplorerView}
+          quesCount={prasnPatra.quesCount}
         />
       )}
     </div>

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { qcAddSection, refactorIds } from "../../utilities/QuizCreateUtils";
+import { qcAddSection, refactorIds, scrollDivByIdToTop } from "../../utilities/QuizCreateUtils";
 import CONF from "../../config.json";
 import Loading from "../Loading";
 import { useHistory } from "react-router-dom";
@@ -41,7 +41,7 @@ function SectionList(props) {
   return (
     <div>
       {props.data.map((item, index) => (
-        <div onClick={() => props.onEdit(index)}>
+        <div onClick={() => {props.onEdit(index); scrollDivByIdToTop("sec-desc-page")}}>
           {index != 0 && (
             <div className="li-sep-1">
               <hr />

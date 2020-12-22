@@ -40,11 +40,11 @@ const reducer = (state, action) => {
   }
   return state;
 };
-export const MyCustomToast = ({ children, ...props }) => (
-  <div id="snackbar" className={props.appearance}>
-    {children}
-    {/* <DefaultToast {...props}>{children}</DefaultToast> */}
-  </div>
+export const MyCustomToast = ({ children, ...props }) => (<DefaultToast {...props}>{children}</DefaultToast>
+  // <div id="snackbar" className={props.appearance}>
+  //   {children}
+  //   <DefaultToast {...props}>{children}</DefaultToast>
+  // </div>
 );
 function PrasnPatraRoutes() {
   // const [logged] = useAuth()
@@ -66,6 +66,7 @@ function PrasnPatraRoutes() {
     <ToastProvider
       autoDismissTimeout={2000}
       components={{ Toast: MyCustomToast }}
+      placement={"top-center"}
     >
       <UserContext.Provider value={{ ...user, dispatch: dispatch }}>
         <Router>

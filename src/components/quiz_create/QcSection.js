@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import {
   qcAddQuestion,
   qcDeleteQuestion,
+  scrollDivByIdToTop,
 } from "../../utilities/QuizCreateUtils";
 import Description from "./Description";
 import { useTranslation } from "react-i18next";
@@ -11,7 +12,7 @@ function QuestionList(props) {
   return (
     <div>
       {props.data.map((item, index) => (
-        <div onClick={() => props.onEdit(index)}>
+        <div onClick={() => {props.onEdit(index); scrollDivByIdToTop("ques-desc-page")}}>
           {index != 0 && (
             <div className="li-sep-1">
               <hr />
@@ -103,7 +104,7 @@ function QcSection(props) {
       </div>
       <div id="home_tab_panel" className="content-container">
         <div className="left-content"></div>
-        <div className="main-content">
+        <div id="sec-desc-page" className="main-content">
           <Heading>Section Description</Heading>
 
           <Description

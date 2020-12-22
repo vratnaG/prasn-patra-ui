@@ -1,6 +1,47 @@
 import qcQuizData from "../mocs/quizsample.json";
+const waitUntilElementExists = (selector, callback) => {
+  // const el = document.querySelector(selector);
+  const el = document.getElementById(selector);
+  
+  if (el){
+      return callback(el);
+  }
+  
+  setTimeout(() => waitUntilElementExists(selector, callback), 500);
+  }
+  
+  
+export function scrollDivByIdToTop(id){
+  waitUntilElementExists(id, (el) => {
+    // console.log(el); 
+    el.scrollIntoView()});
+  
+}
 
+export function validateOption(type, data){
+  if(type == 'single-select-mcq' || type == 'multi-select-mcq'){
+    if(!(data.optionsDescription.text && data.optionsDescription.attachments.length)) return {error: 'option_desc_required'}
 
+  }
+  if(type == 'input-text' || type == 'input-number'){
+    if(!data.correctAnswer) return {error: 'correct_answer_required'}
+  }
+  return null
+}
+export function validateOptions(type, data){
+  if(type == 'single-select-mcq' || type == 'multi-select-mcq'){
+    if(data.options.length < 2) return {error: 'min_two_option_required'}
+    let corrAnsCount = 0
+    data.options.forEach(element => {
+      element.correctAnswer == 'yes'? corrAnsCount++ : null
+    });
+    if(corrAnsCount==0) return {error: 'correct_answer_required'}
+  }
+  if(type == 'input-text' || type == 'input-number'){
+    if(!data.options[0].correctAnswer) return {error: 'correct_answer_required'}
+  }
+  return 
+}
 export function refactorIds(prasnPatra){
   var pp = {...prasnPatra}
   var quesCount = 0

@@ -35,6 +35,7 @@ function QtSection(props) {
             data={props.explorerdata}
             navigate={props.navigate}
             response={props.response}
+            quesCount={props.quesCount}
           />
         </div>
       </div>

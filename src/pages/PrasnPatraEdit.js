@@ -143,6 +143,7 @@ function QuizEditPage() {
   }
   //console.log("redux", state);
   function addOption() {
+    window.scroll(0,0);
     //console.log("qd-0", props.prasnPatra);
     const optionId =
       state.prasnPatra.sections[state.nav.sectionId].questions[

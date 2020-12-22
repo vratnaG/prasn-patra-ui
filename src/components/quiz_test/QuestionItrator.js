@@ -5,14 +5,14 @@ const _explorerView = 2;
 function QuestionItrator(props) {
   return (
     <div id="test-question-iterator">
-      <div
+      <button
         id="pp-btn-secondary"
         onClick={() => props.prev()}
         disabled={props.slide === "start"}
       >
         <i className="fa fa-arrow-left" />
         Prev
-      </div>
+      </button>
       <div id="pp-explorer">
         <div
           id="pp-btn-icon-primary"
@@ -21,14 +21,14 @@ function QuestionItrator(props) {
           <i className="fa fa-chevron-up" />
         </div>
       </div>
-      <div
+      <button
         id="pp-btn-secondary"
         onClick={() => props.next()}
         disabled={props.slide === "end"}
       >
         Next
         <i className="fa fa-arrow-right" />
-      </div>
+      </button>
     </div>
   );
 }

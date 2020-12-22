@@ -33,7 +33,9 @@
       height: 100%;
       width: 100%;
   }
-
+button{
+  color: var(--main-text-color);
+}
 #root{
     /* position: absolute;
     left: 0;
@@ -504,16 +506,17 @@ color: #1098f7;
 
 #snackbar {
   min-width: 200px; /*Set a default minimum width*/
-  margin-left: -100px; /*Divide value of min-width by 2*/
+  margin-bottom: 5px;
+  /* margin-left: -100px; Divide value of min-width by 2 */
   /* background-color: #333; Black background color */
-  color: #fff; /* White text color */
+  /* color: #fff; White text color */
   text-align: center; /* Centered text */
   border-radius: 5px; /* Rounded borders */
   padding: 10px; /* Padding */
-  position: fixed; /* Sit on top of the screen */
-  z-index: 1; /* Add a z-index if needed */
-  left: 50%; /* Center the snackbar */
-  top: 10px; /* 30px from the top */
+  /* position: fixed; Sit on top of the screen */
+  /* z-index: 1; Add a z-index if needed */
+  /* left: 50%; Center the snackbar */
+  /* top: 10px; 30px from the top */
   font-size: var(--font-text-size);
 }
 

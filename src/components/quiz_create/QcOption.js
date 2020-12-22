@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import { qcState } from "../../utilities/QuizCreateUtils";
+import { qcState, validateOption } from "../../utilities/QuizCreateUtils";
 import Description from "./Description";
 import Attachment from "./Attachment";
 import Heading from "../Heading";
+import { useToasts } from "react-toast-notifications/dist/ToastProvider";
 
 const style = {
   position: "fixed",
@@ -14,6 +15,7 @@ const style = {
   backgroundColor: "red",
 };
 export default function QcOption(props) {
+  const {addToast, removeToast} = useToasts();
   const quesType =
     props.prasnPatra.sections[props.nav.sectionId].questions[
       props.nav.questionId
@@ -26,7 +28,6 @@ export default function QcOption(props) {
   function back() {
     let nav = { ...props.nav };
     nav.page = "question";
-
     props.dispatch({ nav: nav, prasnPatra: props.prasnPatra });
   }
 
@@ -51,6 +52,27 @@ export default function QcOption(props) {
     props.nav.page = "quiz";
     props.dispatch({ nav: props.nav, prasnPatra: props.prasnPatra });
   }
+  function validate(){
+    const data = props.prasnPatra.sections[props.nav.sectionId].questions[
+      props.nav.questionId
+    ].options[props.nav.optionId]
+    const err = validateOption(quesType, data)
+    if(err.error){
+        addToast(
+          <div>
+            {"Error"}
+            <div className="t4-4">{err.error}</div>
+          </div>,
+          {
+            appearance: "error",
+            autoDismiss: 8000,
+          },
+        );
+        return false
+    }
+  return true
+  }
+
   return (
     <div disabled={true}>
       <div id="home_header" className="nav header-1">
@@ -60,6 +82,7 @@ export default function QcOption(props) {
         <div
           id="pp-btn-icon-secondary"
           onClick={() => {
+            if(!validate()) return
             props.syncQuiz({ type: "upload" }, props.prasnPatra.id);
             back();
           }}
@@ -155,7 +178,7 @@ export default function QcOption(props) {
             </div>
           )}
           <Heading>More</Heading>
-          <button
+          {(quesType=='single-select-mcq'||quesType=='multi-select-mcq') &&<button
             className="btn-round-1 danger"
             onClick={() =>
               props.onDelete(props.nav.questionId, props.nav.sectionId)
@@ -163,7 +186,7 @@ export default function QcOption(props) {
             disabled={props.disabled?true:false}
           >
             Delete <i className="fa fa-trash" />
-          </button>
+          </button>}
         </div>
         <div className="right-content"></div>
       </div>
