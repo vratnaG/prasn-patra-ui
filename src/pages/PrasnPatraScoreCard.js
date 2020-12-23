@@ -72,6 +72,42 @@ function QuizReportPage() {
     if (cursor >= 0) setReportCursor(cursor);
   }
 
+  function nextQues() {
+    window.scroll(0,0)
+    if(!detailView) return
+    const maxSec = prasnPatra.sections.length - 1;
+    const maxQuesSec =  prasnPatra.sections[detailView.sec].questions.length - 1;
+    if(detailView.sec == maxSec && detailView.ques == maxQuesSec) return 
+    if(detailView.ques < maxQuesSec){
+      const sec = detailView.sec;
+      const ques = detailView.ques + 1
+      const data = prasnPatra.sections[sec].questions[ques]
+      setDetailView({sec, ques, data})
+      return
+    }
+    const sec = detailView.sec + 1;
+    const ques = 0
+    const data = prasnPatra.sections[sec].questions[ques]
+    setDetailView({sec, ques, data})
+
+  }
+  function prevQues() {
+    window.scroll(0,0)
+    if(!detailView) return
+    if(detailView.sec == 0 && detailView.ques == 0) return 
+    if(detailView.ques == 0){
+      const sec = detailView.sec - 1;
+      const ques = prasnPatra.sections[sec].questions.length - 1
+      const data = prasnPatra.sections[sec].questions[ques]
+      setDetailView({sec, ques, data})
+      return
+    }
+    const sec = detailView.sec;
+    const ques = detailView.ques - 1
+    const data = prasnPatra.sections[sec].questions[ques]
+    setDetailView({sec, ques, data})
+
+  }
 
 
 function handleTouchStart(e) {
@@ -102,12 +138,15 @@ function handleTouchEnd() {
               section={detailView.section}
               data={detailView.data}
               response={result[reportCursor].userResponse}
+              nextQues={nextQues}
+              prevQues={prevQues}
+              questionWise={result[reportCursor].questionWise}
               close={()=>setDetailView(false)}
             />}
       {!detailView && <div id="home_header">
         <div id="header_tabs">
           <div className="header_tab">
-            <div className="display-t4-1">Score Card</div>
+            <h1>Score Card</h1>
           </div>
         </div>
         <div id="header_profile">
@@ -122,15 +161,15 @@ function handleTouchEnd() {
           {prasnPatra && result && detailView == false &&(
             <div>
               <div className="flex-space-around">
-                <div className="t4-1" onClick={() => nextReport()}>
+                <h1 onClick={() => nextReport()}>
                   <i className="fa fa-caret-left" />
-                </div>
+                </h1>
                 <div id="pp-btn-icon-secondary">{reportCursor + 1}</div>
                 {/* {new Date(result[reportCursor].datetime).toString()} */}
 
-                <div className="t4-1" onClick={() => prevReport()}>
+                <h1 onClick={() => prevReport()}>
                   <i className="fa fa-caret-right" />
-                </div>
+                </h1>
               </div>
               <div className="vspace-1" />
               <Report

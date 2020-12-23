@@ -41,7 +41,7 @@ function ScoreCard(props) {
                   <label className="t4-4">Marks Scored </label>
                 </div>
                 <div style={{ alignSelf: "flex-end" }}>
-                  <label className="t4-1">{props.report.totalScore}</label>
+                  <label className="t4-1">{parseFloat(props.report.totalScore).toFixed(2)}</label>
                 </div>
               </div>
               <div id="score-card">
@@ -105,7 +105,7 @@ function ScoreCard(props) {
               </div>
             </div>
           </div>
-          <Heading>Question Wise</Heading>
+          <h3>Question Wise</h3>
           {props.data.map((item, i) => (
             <div>
               <div className="test-exp-section">
@@ -120,7 +120,7 @@ function ScoreCard(props) {
                     <div
                       id="btn-round"
                       className={scoreClass(ques.id)}
-                      onClick={() => props.showDetail({sec:i, data: ques})}
+                      onClick={() => {props.showDetail({sec:i, "ques": j, data: ques}); window.scroll(0,0)}}
                     >
                     {ques.id}
                     </div>

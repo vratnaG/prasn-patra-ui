@@ -6,7 +6,7 @@ function Heading({ children }) {
             <div className="vspace-1"/>
 
       <div className="test-exp-section" >
-        <div className="title">{children}</div>
+        <h3>{children}</h3>
       </div>
       <div className="vspace-0"/>
     </div>
