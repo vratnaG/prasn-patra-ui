@@ -22,31 +22,28 @@ function QuizReportPage() {
   const [prasnPatra, setPrasnPatra] = useState(null);
   const [reportCursor, setReportCursor] = useState(0);
   const [detailView, setDetailView] = useState(false)
+  const [comingSoon, setComingSoon] = useState(false)
+
   let { ppId } = useParams();
   const history = useHistory();
   useEffect(() => {
     const evalUrl =
-      CONF.baseUrl +
-      "user/" +
-      userProfile.userId +
-      "/quizbank/" +
-      ppId +
-      "/evaluate";
+      `${CONF.baseUrl}user/${userProfile.userId}/quizbank/${ppId}/evaluate`;
     const quizUrl =
-      CONF.baseUrl +
-      "user/" +
-      userProfile.userId +
-      "/prasn-patra-shelf/" +
-      ppId +
-      "/answers/";
-      authFetch(evalUrl)
-      .then(response => response.json())
+      `${CONF.baseUrl}user/${userProfile.userId}/prasn-patra-shelf/${ppId}/answers/`;
+    authFetch(evalUrl)
+      .then(res => res.json())
       .then((data) => {
-        setResult(data);
-        setReportCursor(Math.max(data.length - 1, 0));
+        if (typeof data === 'string' || data instanceof String){
+          setComingSoon(data)
+        }
+        else{
+          setResult(data);
+          setReportCursor(Math.max(data.length - 1, 0));
+        }
       })
       .catch((err) => {
-        alert(JSON.stringify(err));
+        alert("err.message");
       });
     authFetch(quizUrl)
     .then(response => response.json())
@@ -157,8 +154,9 @@ function handleTouchEnd() {
       </div>}
       <div id="home_tab_panel">
         <div className="home_tab_panel" >
-          {!(prasnPatra && result) && <Loading />}
-          {prasnPatra && result && detailView == false &&(
+          {!((prasnPatra && result) || comingSoon) && <Loading />}
+          {comingSoon? "Result is comming soon "+ comingSoon: null}
+          {prasnPatra && !comingSoon && result && detailView == false &&(
             <div>
               <div className="flex-space-around">
                 <h1 onClick={() => nextReport()}>
