@@ -49,18 +49,7 @@ export const MyCustomToast = ({ children, ...props }) => (<DefaultToast {...prop
 function PrasnPatraRoutes() {
   // const [logged] = useAuth()
   const [user, dispatch] = useReducer(reducer, userProfile);
-  // useEffect(() => {
-  //   if(logged){
-  //     const masterUserId = localStorage.getItem("masterUserId")
-  //     dispatch({
-  //       type: "masterUser",
-  //       data: masterUserId,
-  //     });
-  //   }
-  //   return () => {
-  //     //console.log("router")
-  //   }
-  // }, [logged])
+
 
   return (
     <ToastProvider

@@ -127,7 +127,7 @@ function StatsPage() {
 
             <Heading>Stats</Heading>
             {/* {view==_loadingView && <Loading/>} */}
-            {view == _calenderView && 
+            {view == _calenderView && prasnPatra &&
             <CalendarView data={count}
                 ppId={ppId}
                 protected={prasnPatra.protected?true:false }

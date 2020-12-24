@@ -3,24 +3,31 @@ import { useHistory, useParams } from "react-router";
 import CONF from "../config.json";
 import Report from "../components/reports/Report";
 import Loading from "../components/Loading";
-import { UserContext } from "../routes";
+import { UserContext } from "../PrasnPatraRoutes";
 import { Language } from "./LanguagePage";
 import imgUrlResolver from "../utilities/api";
 import{authFetch} from '../authProvider.tsx';
+import AnsDesc from "../components/reports/AnsDesc";
+
 function CandidateReport(props) {
   const userProfile = useContext(UserContext)
   const [result, setResult] = useState(null);
   const [prasnPatra, setPrasnPatra] = useState(null);
   const [reportCursor, setReportCursor] = useState(0);
+  const [detailView, setDetailView] = useState(false)
+  const [comingSoon, setComingSoon] = useState(false)
 
   let { ppId } = useParams();
   const history = useHistory();
   useEffect(() => {
     const evalUrl = CONF.baseUrl + "user/" + props.candidateId + "/quizbank/" + ppId + "/evaluate"
-    const quizUrl = CONF.baseUrl + "user/" + userProfile.profile.profile.userId + "/prasn-patra/" + ppId + "/"
+    const quizUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra/" + ppId + "/"
     authFetch(evalUrl)
       .then((response) => response.json())
       .then((data) => {
+        if (typeof data === 'string' || data instanceof String){
+          setComingSoon(data);
+        }
         setResult(data);
         setReportCursor(Math.max(data.length - 1, 0));
       });
@@ -35,6 +42,43 @@ function CandidateReport(props) {
       //console.log("cleanup");
     };
   }, []);
+
+  function nextQues() {
+    window.scroll(0,0)
+    if(!detailView) return
+    const maxSec = prasnPatra.sections.length - 1;
+    const maxQuesSec =  prasnPatra.sections[detailView.sec].questions.length - 1;
+    if(detailView.sec == maxSec && detailView.ques == maxQuesSec) return 
+    if(detailView.ques < maxQuesSec){
+      const sec = detailView.sec;
+      const ques = detailView.ques + 1
+      const data = prasnPatra.sections[sec].questions[ques]
+      setDetailView({sec, ques, data})
+      return
+    }
+    const sec = detailView.sec + 1;
+    const ques = 0
+    const data = prasnPatra.sections[sec].questions[ques]
+    setDetailView({sec, ques, data})
+
+  }
+  function prevQues() {
+    window.scroll(0,0)
+    if(!detailView) return
+    if(detailView.sec == 0 && detailView.ques == 0) return 
+    if(detailView.ques == 0){
+      const sec = detailView.sec - 1;
+      const ques = prasnPatra.sections[sec].questions.length - 1
+      const data = prasnPatra.sections[sec].questions[ques]
+      setDetailView({sec, ques, data})
+      return
+    }
+    const sec = detailView.sec;
+    const ques = detailView.ques - 1
+    const data = prasnPatra.sections[sec].questions[ques]
+    setDetailView({sec, ques, data})
+
+  }
 
   function prevReport() {
     const cursor = reportCursor + 1;
@@ -57,6 +101,7 @@ function CandidateReport(props) {
         </button>
         <label>Report Card</label>
       </div>
+      
       <div className="flex-row-1">
         <div className="logo-container">
           <img
@@ -71,30 +116,43 @@ function CandidateReport(props) {
             {props.candidateInfo.id}
           </div>
         </div></div>
-      <div className="content-container">
-        <div className="left-content"></div>
-        <div className="main-content">
-          {!(prasnPatra && result) && <Loading />}
-          {prasnPatra && result && (
-            <div >
+        {detailView &&
+            <AnsDesc
+              section={detailView.section}
+              data={detailView.data}
+              response={result[reportCursor].userResponse}
+              nextQues={nextQues}
+              prevQues={prevQues}
+              questionWise={result[reportCursor].questionWise}
+              close={()=>setDetailView(false)}
+            />}
+        <div id="home_tab_panel">
+        <div className="home_tab_panel" >
+          {!((prasnPatra && result) || comingSoon) && <Loading />}
+          {comingSoon? "Result is comming soon "+ comingSoon: null}
+          {prasnPatra && !comingSoon && result && detailView == false &&(
+            <div>
               <div className="flex-space-around">
-                <button className="t4-1" onClick={() => nextReport()}>
+                <h1 onClick={() => nextReport()}>
                   <i className="fa fa-caret-left" />
-                </button>
-                <div className="btn-circle-1">{reportCursor + 1}</div>
+                </h1>
+                <div id="pp-btn-icon-secondary">{reportCursor + 1}</div>
                 {/* {new Date(result[reportCursor].datetime).toString()} */}
 
-                <button className="t4-1" onClick={() => prevReport()}>
+                <h1 onClick={() => prevReport()}>
                   <i className="fa fa-caret-right" />
-                </button>
+                </h1>
               </div>
               <div className="vspace-1" />
-              <Report data={prasnPatra.sections} report={result[reportCursor]} />
+              <Report
+                data={prasnPatra.sections}
+                report={result[reportCursor]}
+                showDetail={(e)=>setDetailView(e)}
+              />
             </div>
           )}
+          </div>
         </div>
-        <div className='right-content'></div>
-      </div>
       <div className="footer-1 center-v-1"><Language /></div>
     </div>
   );
