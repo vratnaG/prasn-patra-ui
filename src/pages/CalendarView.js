@@ -132,7 +132,7 @@ export default function CalendarView(props) {
                                 isSelected={d === day}
                                 onClick={() => setDate(new Date(year, month, d))}
                             >   {d > 0 ? <div>{d}</div> : ''}
-                                {props.data.map((value) => value.dateDMY == `${d < 10 ? `0${d}` : d}-${month + 1}-${year}` ? <div className="cal-stat-count" onClick={() => { props.onSelectDate(new Date(year, month, d)) }}><div className="h-center-1">{props.protected? <i className="fa fa-eye" />: null}<label>{value.count}</label></div></div> : null)}
+                                {props.data.map((value) => value.dateDMY == `${d < 10 ? `0${d}` : d}-${month + 1}-${year}` ? <div className="cal-stat-count" onClick={() => {props.protected? props.onSelectDate(new Date(year, month, d)):null }}><div className="h-center-1">{props.protected? <i className="fa fa-eye" />: null}<label>{value.count}</label></div></div> : null)}
                             </Day>
                         );
                     })}
