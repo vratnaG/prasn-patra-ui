@@ -22,13 +22,12 @@ export function ExploreView(props) {
     return count
   }
   return (<div>
-    {props.data.map((item, i) => (
-      <div>
-        <div className="vspace-0">
+    <div className="vspace-0">
         Answered <label id="pp-tag-1">{answered()}</label> 
         Out of <label  id="pp-tag-2">{props.quesCount}</label>
         </div>
-        
+    {props.data.map((item, i) => (
+      <div>
         <div className="test-exp-section" onClick={() => props.navigate(_sectionView, i, 0)}>
           <span >Section {item.id}: {item.description.text}</span>
         </div>
