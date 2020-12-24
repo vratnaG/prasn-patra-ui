@@ -147,14 +147,10 @@ function SearchDisplayCard(props) {
                   className="fa fa-share-alt-square"
                 />
               }
+              position="left center"
             >
               <Share title={props.data.title} link={shareUrl} />
             </Popup>
-            <i
-              id="share"
-              className="fa fa-share"
-              style={{ paddingLeft: "15px", cursor: "pointer" }}
-            />
           </div>
         </div>
       </div>

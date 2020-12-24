@@ -36,18 +36,18 @@ function Publish(props) {
   }
   return (
     <div>
-      <div className="nav header-1">
+      <div id="home_header" className="nav header-1">
         <button id="back_button" onClick={() => back()}>
           <i className="fa fa-chevron-left" />
         </button>
         <button
-          className="btn-round-1"
+          id="pp-btn-icon-secondary"
           onClick={() =>
             props.syncQuiz({ type: "upload" }, props.prasnPatra.id)
           }
           disabled={props.prasnPatra.published}
         >
-          Save <i className="fa fa-save" />
+          <i  className="fa fa-save" />
         </button>
       </div>
       <div className="content-container">
@@ -86,7 +86,7 @@ function Publish(props) {
           </div>
           <div className="vspace-1" />
           <button
-            className="btn-round-1"
+            id="pp-btn-primary"
             onClick={publishQuiz}
             disabled={props.disabled ? true : false}
           >

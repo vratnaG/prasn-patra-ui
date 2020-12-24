@@ -19,8 +19,8 @@
       <stop offset="1" stop-color="#084c7c" stop-opacity="0.8"/>
     </linearGradient>
   </defs>
-  <g id="Rectangle_346" data-name="Rectangle 346" class="cls-1">
-    <rect class="cls-2" width="150" height="39" rx="19.5"/>
-    <rect class="cls-3" x="0.5" y="0.5" width="149" height="38" rx="19"/>
+  <g id="Rectangle_346" data-name="Rectangle 346" className="cls-1">
+    <rect className="cls-2" width="150" height="39" rx="19.5"/>
+    <rect className="cls-3" x="0.5" y="0.5" width="149" height="38" rx="19"/>
   </g>
 </svg>

@@ -116,7 +116,7 @@ function QuizShelf() {
     <div className="home_tab_panel">
         <QuizListContainer data={state.data} delQuiz={delFromQuizshelf} />
       <div className="vspace-1"></div>
-      <div className="center-h-1">
+      <div className="center-h-1" style={{width: "100%"}}>
         {showmore && <button onClick={() => setLimit()}>Show more</button>}
       </div>
     </div>

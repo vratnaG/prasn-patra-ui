@@ -86,7 +86,7 @@ function Description(props) {
             <div
             id="pp-btn-icon-secondary"
             >
-              <i class="fa fa-paperclip" aria-hidden="true" />
+              <i className="fa fa-paperclip" aria-hidden="true" />
             </div>
         }
         modal={true}

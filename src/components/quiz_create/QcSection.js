@@ -144,7 +144,7 @@ function QcSection(props) {
         <div className="right-content"></div>
       </div>
       <div className="footer-1 nav">
-        <div class="breadcrumb flat">
+        <div className="breadcrumb flat">
           <div onClick={backToStart}>Start</div>
           <div className="active">Section {props.nav.sectionId + 1}</div>
         </div>

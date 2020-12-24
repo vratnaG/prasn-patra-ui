@@ -135,17 +135,18 @@ function QuizBank() {
     </div>
   ) : (
     <div className="home_tab_panel">
-      <div className="center-h-1">
-      <div
+      <div className="center-h-1" style={{width: "100%"}}>
+      <button
         id="pp-btn-secondary"
         onClick={() => {
           addButtonStatus(), history.push("/create");
         }}
       >
         {t("create_quiz")} <i className="fa fa-pencil" />
-      </div>
+      </button>
 
       </div>
+      <div className="vspace-1"/>
       
       <QuizListContainer
         data={state.data}
@@ -153,13 +154,11 @@ function QuizBank() {
         cloneCreate={cloneCreate}
       />
       
-      <div className="center-h-1">
         {showmore && (
-          <div className="center-h-1">
+          <div className="center-h-1" style={{width: "100%"}}>
             <button onClick={() => setLimit()}>Show more</button>
           </div>
         )}
-      </div>
       {state.error ? state.error : null}
     </div>
   );

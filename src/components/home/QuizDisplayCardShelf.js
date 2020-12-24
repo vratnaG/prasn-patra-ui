@@ -78,6 +78,7 @@ function QuizDisplayCard(props) {
                   style={_iconStyle}
                 />
               }
+              position="left center"
             >
               <Share link={shareUrl} title={title}/>
             </Popup>
@@ -85,7 +86,7 @@ function QuizDisplayCard(props) {
         </div>
       </div>
       <div id="pp-action">
-        <div
+        <button
           id="pp-btn-primary"
           onClick={() => {
             const conf = confirm(" Ready to take test!");
@@ -94,15 +95,16 @@ function QuizDisplayCard(props) {
           }}
         >
           START
-        </div>
-        <div
+        </button>
+        <button
           id="pp-btn-secondary"
           onClick={() => {
             history.push("/result/" + props.data.ppId);
           }}
+          disabled={!props.data.completed}
         >
           Report
-        </div>
+        </button>
       </div>
     </div>
   );

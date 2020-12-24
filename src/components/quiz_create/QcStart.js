@@ -266,7 +266,7 @@ function QcStart(props) {
         <div className="right-content"></div>
       </div>
       <div className="footer-1 nav">
-        <div class="breadcrumb flat">
+        <div className="breadcrumb flat">
           <div className="active">Start</div>
         </div>
       </div></div>}
