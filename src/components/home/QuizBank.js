@@ -62,9 +62,9 @@ function QuizBank() {
   const [state, dispatch] = useReducer(reducer, initialState);
   const [showmore, setShowMore] = useState(true);
   const [skip, setSkip] = useState(0);
-
+  const _limit = CONF.itemPerPage;
   function setLimit() {
-    setSkip(skip + 10);
+    setSkip(state.data.length);
   }
   function removeItem(Id) {
     const data = state.data.filter((data) => Id != data.id);
@@ -90,17 +90,12 @@ function QuizBank() {
   useEffect(() => {
     //console.log("quiz_bank:", state);
     const bankUrl =
-      CONF.baseUrl +
-      "user/" +
-      userProfile.userId +
-      "/prasn-patra/?skip=" +
-      skip +
-      "&limit=10";
+      `${CONF.baseUrl}user/${userProfile.userId}/prasn-patra/?skip=${skip}&limit=${_limit}`;
     authFetch(bankUrl)
       .then((res) => res.json())
       .then((data) => {
         dispatch({ type: "FETCH_SUCCESS", payload: [...state.data, ...data] });
-        data.length == 10 ? null : setShowMore(false);
+        data.length == _limit ? null : setShowMore(false);
       })
       .catch((error) => {
         dispatch({ type: "FETCH_ERROR" });

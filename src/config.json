@@ -3,6 +3,7 @@
   "defaultLogo": "http://picsum.photos/100",
   "imgBaseURL": "http://prasnpatra.in/api/imagestore/",
   "uiBaseUrl": "http://prasnpatra.in/",
+  "itemPerPage": 4,
   "KEYCLOAK_URL": "http://192.168.43.66:8002",
   "KEYCLOAK_REALM": "Prasn-Patra",
   "KEYCLOAK_CLIENT_ID": "prasn-patra-ui-local"

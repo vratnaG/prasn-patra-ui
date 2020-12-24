@@ -50,7 +50,7 @@ function QuizShelf() {
   const [state, dispatch] = useReducer(reducer, initialState);
   const [showmore, setShowMore] = useState(false);
   const [skip, setSkip] = useState(0);
-  const _limit = 5;
+  const _limit = CONF.itemPerPage;
 
   function setLimit() {
     setSkip(skip + _limit);

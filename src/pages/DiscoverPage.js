@@ -40,7 +40,7 @@ function DiscoverPage() {
   const _loading = 1;
   const _noResultFound = 2;
   const _finished = 3;
-  const _limit = 5;
+  const _limit = CONF.itemPerPage;
   let _skip = 0;
   var _clearResultFirst = true;
 
