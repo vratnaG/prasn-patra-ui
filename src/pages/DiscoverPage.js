@@ -3,16 +3,13 @@ import SearchResult from "../components/discover/SearchResult";
 import axios from "axios";
 import CONF from "../config.json";
 import { useHistory } from "react-router";
-import { UserContext } from "../routes";
+import { UserContext } from "../PrasnPatraRoutes";
 import QuizDetailPage from "../components/discover/QuizDetailPage";
 import { Language } from "./LanguagePage";
 import Loading from "../components/Loading";
 const discoverTiles =[{logo: "http://picsum.photos/200", text: "GATE"}, 
 {logo: "http://picsum.photos/200", text: "RANDOM"}, 
 {logo: "http://picsum.photos/200", text: "NEET"},
-{logo: "http://picsum.photos/200", text: "UPSC"}, 
-{logo: "http://picsum.photos/200", text: "UPSC"},
-{logo: "http://picsum.photos/200", text: "UPSC"}, 
 {logo: "http://picsum.photos/200", text: "UPSC"}]
 
 
@@ -22,13 +19,13 @@ function DiscoverTiles(props){
 </div>)
 }
 function DiscoverPage() {
-  // const userProfile = useContext(UserContext);
-  const userProfile = {
-    userId: "5f4f81e2f7bb967caa4c6a46",
-    sourceUserId: "guest",
-    name: "Anand",
-    avatarUrl: "5f831e91ffdbacb6d859cd6c",
-  };
+  const userProfile = useContext(UserContext);
+  // const userProfile = {
+  //   userId: "5f4f81e2f7bb967caa4c6a46",
+  //   sourceUserId: "guest",
+  //   name: "Anand",
+  //   avatarUrl: "5f831e91ffdbacb6d859cd6c",
+  // };
 
   let _searchText = ""
   // const [searchText, setSearchText] = useState("");
@@ -142,7 +139,7 @@ function DiscoverPage() {
         </div>
       ) : null}
       {searchStatus == _noResultFound && "No search result found"}
-      {searchStatus == _loading && <Loading />}
+      {searchStatus == _loading && <div className="center-h-1" style={{width: "100%"}}><Loading /></div>}
     </div>
   ) : (
     <QuizDetailPage close={closeDetail} ppId={detail} />

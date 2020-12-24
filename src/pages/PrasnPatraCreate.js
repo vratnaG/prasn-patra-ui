@@ -64,15 +64,15 @@ function QuizCreatePage() {
   }
 
   return (
-    <div className="page-container">
-      <div className="nav header-1">
+    <div id="view">
+      <div id="home_header" className="nav header-1">
         <button onClick={() => history.push("/?view=quiz_bank")}>
           <i className="fa fa-chevron-left" />
         </button>
       </div>
-      <div className="content-container">
-        <div className="left-content"></div>
-        <div className='main-content'>
+      <div className="vspace-1"/>
+      <div id="home_tab_panel">
+        <div  className='home_tab_panel'>
           <div className="center-v-1">
             <div className="logo-container">
               <img
@@ -126,14 +126,11 @@ function QuizCreatePage() {
 
             <div className="vspace-1" />
 
-            <button className="btn-square-1" onClick={() => quiz_init()} disabled={!prasnPatra.title.trim().length}>
-              <div className="t4-3">
+            <button id="pp-btn-primary" onClick={() => quiz_init()} disabled={!prasnPatra.title.trim().length}>
                 {t("create")} <i className="fa fa-arrow-right" />
-              </div>
             </button>
           </div>
         </div>
-        <div className='right-content'></div>
       </div>
       <div className="footer-1 nav"><div>Prasn Patra</div><div>v0.0.1</div></div>
     </div>
