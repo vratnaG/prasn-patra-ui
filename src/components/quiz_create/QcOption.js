@@ -57,7 +57,7 @@ export default function QcOption(props) {
       props.nav.questionId
     ].options[props.nav.optionId]
     const err = validateOption(quesType, data)
-    if(err.error){
+    if(err && err.error){
         addToast(
           <div>
             {"Error"}

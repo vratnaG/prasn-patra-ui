@@ -20,13 +20,13 @@ export function scrollDivByIdToTop(id){
 
 export function validateOption(type, data){
   if(type == 'single-select-mcq' || type == 'multi-select-mcq'){
-    if(!(data.optionsDescription.text && data.optionsDescription.attachments.length)) return {error: 'option_desc_required'}
+    if(!(data.optionDescription.text || data.optionDescription.attachments.length)) return {error: 'option_desc_required'}
 
   }
   if(type == 'input-text' || type == 'input-number'){
     if(!data.correctAnswer) return {error: 'correct_answer_required'}
   }
-  return null
+  return 
 }
 export function validateOptions(type, data){
   if(type == 'single-select-mcq' || type == 'multi-select-mcq'){
