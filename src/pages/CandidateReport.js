@@ -20,16 +20,20 @@ function CandidateReport(props) {
   let { ppId } = useParams();
   const history = useHistory();
   useEffect(() => {
-    const evalUrl = CONF.baseUrl + "user/" + props.candidateId + "/quizbank/" + ppId + "/evaluate"
+    const evalUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra/" + ppId + "/evaluate/"
     const quizUrl = CONF.baseUrl + "user/" + userProfile.userId + "/prasn-patra/" + ppId + "/"
-    authFetch(evalUrl)
+    authFetch(evalUrl, {
+      method: 'POST',
+      body: JSON.stringify({userId: props.candidateId})
+    })
       .then((response) => response.json())
       .then((data) => {
         if (typeof data === 'string' || data instanceof String){
           setComingSoon(data);
         }
         setResult(data);
-        setReportCursor(Math.max(data.length - 1, 0));
+        const cursor = data.map(e => e.sessionId).indexOf(props.candidateInfo.id) || 0;
+        setReportCursor(cursor);
       });
 
       authFetch(quizUrl)
