@@ -64,7 +64,7 @@ function QcQuestion(props) {
       props.nav.questionId
     ]
     const err = validateOptions(questionType, data)
-    if(err.error){
+    if(err && err.error){
         addToast(
           <div>
             {"Error"}
