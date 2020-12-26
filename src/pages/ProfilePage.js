@@ -14,7 +14,9 @@ function Profiles(props) {
   const view = false;
   return (
     <div>
+      <div className="center-h-1 category">{props.data.length? "Choose Profile to continue" : "Create a profile to continue"}</div>
       <div className="vspace-0" />
+
       <div className="flex-raster-1 ">
         {props.data.map((item) => (
           <div>
