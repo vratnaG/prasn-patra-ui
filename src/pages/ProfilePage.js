@@ -166,8 +166,10 @@ export default function ProfilePage(props) {
     authFetch(url, {method: "POST", body: JSON.stringify(data)})
     .then((response) => response.json())
       .then((data) => {
-        //console.log("Created: ", data);
-        loadProfiles();
+        console.log("Created: ", data);
+        userProfile.dispatch({ type: "profile", data });
+        // loadProfiles();
+        props.onSuccess ? props.onSuccess(data) : history.push("/");
       })
       .catch((err) => {
         tost("error", "profile create", err.message);
@@ -292,8 +294,8 @@ export default function ProfilePage(props) {
 
             <div id="header_tabs">
             <div className="header_tab" onClick={close}>
-            <i style={{color:"#1098f7"}} className="fa fa-book"/> 
-            <label style={{color: "#1098f7"}}> Prasn</label><label style={{color: "grey"}}>Patra</label>
+            <i style={{color:"#1098f7"}} className="fa fa-home"/> 
+            <label > Home</label>
           </div>
               <div
                 className={manageProfile ? "header_tab" : "header_tab active"}

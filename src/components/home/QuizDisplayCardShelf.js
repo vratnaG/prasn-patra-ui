@@ -79,6 +79,8 @@ function QuizDisplayCard(props) {
                 />
               }
               position="left center"
+              modal={true}
+              closeOnDocumentClick={true}
             >
               <Share link={shareUrl} title={title}/>
             </Popup>

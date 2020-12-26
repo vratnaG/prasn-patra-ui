@@ -148,6 +148,8 @@ function SearchDisplayCard(props) {
                 />
               }
               position="left center"
+              modal={true}
+              closeOnDocumentClick={true}
             >
               <Share title={props.data.title} link={shareUrl} />
             </Popup>

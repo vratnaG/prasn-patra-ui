@@ -8,6 +8,7 @@ import imgUrlResolver from "../utilities/api";
 import DiscoverPage from "./DiscoverPage";
 import QuizBank from "../components/home/QuizBank";
 import { UserContext } from "../PrasnPatraRoutes";
+import WPPLogo from "../components/WPPLogo";
 const Tab = ({ children }) => {
   const { isActive, onClick } = useTabState();
   // const isActive = usePanelState();
@@ -43,12 +44,13 @@ export default function PrasnPatraPage(props) {
       <Tabs>
         <div id="home_header">
           <div id="header_tabs">
+          <Tab><div ><i style={{color:"#00C2FF"}} className="fa fa-globe"/> {t("Discover")}</div></Tab>
+
             <Tab>
               <div ><i style={{color:"#1098f7"}} className="fa fa-book"/> 
-                <label style={{color: "#1098f7"}}> Prasn</label><label style={{color: "grey"}}>Patra</label>
+              <WPPLogo/>
               </div>
             </Tab>
-            <Tab><div ><i style={{color:"#00C2FF"}} className="fa fa-globe"/> {t("Discover")}</div></Tab>
             <Tab><div ><i style={{color:"#F9C40A"}} className="fa fa-wrench"/> {t("CreateYours")}</div></Tab>
           </div>
           <div id="header_profile" onClick={()=> history.push("/profile")}>
@@ -63,14 +65,14 @@ export default function PrasnPatraPage(props) {
         </div>
 
         <div id="home_tab_panel">
-          <Panel>
+        <Panel>
             <div className="home_tab_panel">
-              <QuizShelf />
+              <DiscoverPage/>
             </div>
           </Panel>
           <Panel>
             <div className="home_tab_panel">
-              <DiscoverPage/>
+              <QuizShelf />
             </div>
           </Panel>
           <Panel>

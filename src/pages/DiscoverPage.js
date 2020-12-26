@@ -7,9 +7,9 @@ import { UserContext } from "../PrasnPatraRoutes";
 import QuizDetailPage from "../components/discover/QuizDetailPage";
 import { Language } from "./LanguagePage";
 import Loading from "../components/Loading";
-const discoverTiles =[{logo: "http://picsum.photos/200", text: "GATE"}, 
-{logo: "http://picsum.photos/200", text: "RANDOM"}, 
-{logo: "http://picsum.photos/200", text: "NEET"},
+const discoverTiles =[{logo: "http://picsum.photos/200", text: "Basic Skill"}, 
+{logo: "http://picsum.photos/200", text: "RRB"}, 
+{logo: "http://picsum.photos/200", text: "SSC"},
 {logo: "http://picsum.photos/200", text: "UPSC"}]
 
 
@@ -40,7 +40,12 @@ function DiscoverPage() {
   const _limit = CONF.itemPerPage;
   let _skip = 0;
   var _clearResultFirst = true;
-
+useEffect(() => {
+  getSearchResult("")
+  return () => {
+    //Console.log("Disover cleaned up")
+  }
+}, [])
   function getSearchResult(searchText) {
     if (searchStatus === _loading) return;
     setSearchStatus(_loading);
