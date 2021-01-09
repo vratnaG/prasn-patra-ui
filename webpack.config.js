@@ -8,9 +8,9 @@ module.exports = {
     publicPath: '/'
   },
   devServer: {
-    inline:false,
+    inline: false,
     port: 8080,
-    historyApiFallback: true 
+    historyApiFallback: true
   },
   module: {
     rules: [
@@ -29,6 +29,14 @@ module.exports = {
       {
         test: /\.svg$/,
         loader: "svg-inline-loader",
+      },
+      {
+        test: /\.(woff2?|eot|ttf|otf)$/,
+        loader: 'file-loader',
+        options: {
+          limit: 10000,
+          name: '[name].[hash:7].[ext]'
+        }
       }
     ],
   },

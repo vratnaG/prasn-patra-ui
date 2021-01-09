@@ -52,11 +52,11 @@ input {
   /* color: #ccc; */
   /* width: 100%; */
 }
-span {
+/* span {
   display: block;
   overflow: hidden;
   padding: 0 5px 0 0;
-}
+} */
 
 input:focus {
   border-color: black;
@@ -368,8 +368,8 @@ Tags
 ===============================================================================================
 */
 
-.primary{
-  background-color: #F0F0F0 !important;
+.primary {
+  background-color: #f0f0f0 !important;
   opacity: 0.8;
   color: white;
 }
@@ -378,18 +378,16 @@ Tags
   background-color: slategray !important;
 }
 
-.success{
-  background-color: #57B368 !important;
+.success {
+  background-color: #57b368 !important;
   opacity: 0.8;
-
 }
 
 .danger {
   background-color: red !important;
   opacity: 0.8;
-
 }
-.error{
+.error {
   background-color: coral !important;
   opacity: 0.8;
 }
@@ -397,13 +395,11 @@ Tags
 .warning {
   background-color: rgb(231, 196, 40) !important;
   opacity: 0.8;
-
 }
 
 .info {
   background-color: darkgreen !important;
   opacity: 0.8;
-
 }
 
 .light {
@@ -474,10 +470,9 @@ Meadia
   text-align: center;
 }
 
-.attach-img-1{
+.attach-img-1 {
   max-width: 100%;
 }
-
 
 .logo-container {
   position: relative;
@@ -485,14 +480,14 @@ Meadia
   height: 100px;
 }
 
-.logo-container  .top-right {
+.logo-container .top-right {
   position: absolute;
   top: -10px;
   right: -10px;
   font-size: 18px;
 }
 
-.logo-wh100 { 
+.logo-wh100 {
   width: 100px;
   height: 100px;
   /* opacity: 0.3; */
