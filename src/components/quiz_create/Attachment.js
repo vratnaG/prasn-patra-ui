@@ -66,9 +66,16 @@ function Attachment(props) {
           disabled={props.disabled?true:false}
         />
         <label for="image">{t("image")}</label>
-
-        
-          
+        <input
+          type="radio"
+          id="md_katex"
+          name="attch"
+          value="md_katex"
+          onChange={(e) => setAttachType(e.target.value)}
+          checked={attachType == "md_katex"}
+          disabled={props.disabled?true:false}
+        />
+        <label for="text">MD-Tex</label>
       </div>
 
       <div className="vspace-0" />

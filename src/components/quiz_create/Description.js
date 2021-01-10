@@ -3,9 +3,29 @@ import Attachment from "./Attachment";
 import TextArea from "./TextArea";
 import Popup from "reactjs-popup";
 import imgUrlResolver from "../../utilities/api";
+import Markdown from "../markdown/Markdown";
 function AttachmentList(props) {
   return props.data.map((item, index) => (
     <div>
+      {item.type == "md_katex" && (
+        <div className="txt-wrap">
+          <div id="pp-btn-icon-secondary"  className="close" onClick={() => props.onDelete(index)}>
+            <i className="fa fa-trash" />
+          </div>
+           <Markdown>{item.data}</Markdown>
+           <div className="vspace-0"/>
+
+          <div style={{border: "1px solid gray"}}>
+          <TextArea
+            value={item.data}
+            updateText={(value) => {
+               props.setAttchText(index, value); //console.log("text area", value),
+            }}
+            disabled={props.disabled ? true : false}
+          />
+          </div>
+        </div>
+      )}
       {item.type == "text" && (
         <div className="txt-wrap">
           <div id="pp-btn-icon-secondary"  className="close" onClick={() => props.onDelete(index)}>
